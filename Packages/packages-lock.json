@@ -1,5 +1,14 @@
 {
   "dependencies": {
+    "com.kukumberman.unity-core-template": {
+      "version": "https://github.com/kukumberman/Unity-Core-Template.git",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.1.0"
+      },
+      "hash": "b1c166160d15b2a3e9d2be46ff95206ab4c26ad7"
+    },
     "com.unity.burst": {
       "version": "1.8.27",
       "depth": 2,
@@ -66,6 +75,13 @@
     "com.unity.nuget.mono-cecil": {
       "version": "1.11.6",
       "depth": 3,
+      "source": "registry",
+      "dependencies": {},
+      "url": "https://packages.unity.com"
+    },
+    "com.unity.nuget.newtonsoft-json": {
+      "version": "3.2.2",
+      "depth": 1,
       "source": "registry",
       "dependencies": {},
       "url": "https://packages.unity.com"
