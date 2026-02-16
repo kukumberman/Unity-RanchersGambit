@@ -1,0 +1,180 @@
+using System;
+using Game.UI.Hud;
+using UnityEngine;
+using UnityEngine.UI;
+using Text = TMPro.TextMeshProUGUI;
+
+public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTableHudView
+{
+    private static readonly int kCardStackVerticalOffet = -35;
+
+    public event Action<int> OnShopCardPurchaseButtonClicked;
+    public event Action OnPickNextLuckyCardButtonClicked;
+    public event Action OnAcceptLuckyCardsButtonClicked;
+
+    [SerializeField]
+    private Text _txtMoney;
+
+    [Header("Lucky")]
+    [SerializeField]
+    private Button _btnPickNextLuckyCard;
+
+    [SerializeField]
+    private Button _btnAcceptLuckyCards;
+
+    [SerializeField]
+    private GameObject _luckyFailNotification;
+
+    [SerializeField]
+    private Transform _luckyCardCollectionParent;
+
+    [Header("Prefab")]
+    [SerializeField]
+    private CardViewUGUI _cardPrefab;
+
+    [Header("Shop")]
+    [SerializeField]
+    private ShopCardViewUGUI _shopCardPrefab;
+
+    [SerializeField]
+    private Transform _shopCardCollectionParent;
+
+    [Header("Inventory")]
+    [SerializeField]
+    private Transform _inventoryCardCollectionParent;
+
+    [Header("Farm")]
+    [SerializeField]
+    private Transform _farmCardCollectionParent;
+
+    protected override void OnEnable()
+    {
+        _btnPickNextLuckyCard.onClick.AddListener(ButtonPickNextLuckyCardClickHandler);
+        _btnAcceptLuckyCards.onClick.AddListener(ButtonAcceptLuckyCardsClickHandler);
+    }
+
+    protected override void OnDisable()
+    {
+        _btnPickNextLuckyCard.onClick.RemoveListener(ButtonPickNextLuckyCardClickHandler);
+        _btnAcceptLuckyCards.onClick.RemoveListener(ButtonAcceptLuckyCardsClickHandler);
+    }
+
+    protected override void OnModelChanged(GameTableHudModel model)
+    {
+        _txtMoney.text = string.Format("Money: {0}", model.Money);
+
+        _luckyFailNotification.SetActive(model.LuckyCardsContainsDuplicates);
+
+        SyncLuckyCards();
+        SyncShopCards();
+        SyncInventoryCards();
+        SyncFarmCards();
+    }
+
+    private void ButtonPickNextLuckyCardClickHandler()
+    {
+        OnPickNextLuckyCardButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonAcceptLuckyCardsClickHandler()
+    {
+        OnAcceptLuckyCardsButtonClicked.SafeInvoke();
+    }
+
+    private void SyncLuckyCards()
+    {
+        _btnAcceptLuckyCards.gameObject.SetActive(Model.LuckyCards.Count > 0);
+
+        _luckyCardCollectionParent.DestroyChildrens();
+
+        for (int i = 0; i < Model.LuckyCards.Count; i++)
+        {
+            var item = Instantiate(_cardPrefab, _luckyCardCollectionParent);
+
+            var staticCard = Model.CardsCollection.FindById(Model.LuckyCards[i].StaticId);
+
+            var cardModel = new CardViewModel();
+            UpdateCardViewModel(cardModel, staticCard);
+
+            item.Model = cardModel;
+
+            var pos = Vector2.zero;
+            pos.y = i * kCardStackVerticalOffet;
+
+            var rt = item.transform as RectTransform;
+            rt.anchoredPosition = pos;
+        }
+    }
+
+    private void SyncShopCards()
+    {
+        _shopCardCollectionParent.DestroyChildrens();
+
+        for (int i = 0; i < Model.ShopCards.Count; i++)
+        {
+            var item = Instantiate(_shopCardPrefab, _shopCardCollectionParent);
+
+            item.OnPurchaseButtonClicked += Item_OnPurchaseButtonClicked;
+
+            if (Model.ShopCards[i] == null)
+            {
+                item.Model = new ShopCardViewModel
+                {
+                    Index = i,
+                    CardModel = null,
+                    Price = 0,
+                };
+
+                continue;
+            }
+
+            var staticCard = Model.CardsCollection.FindById(Model.ShopCards[i].StaticId);
+
+            var priceComponent = staticCard.GetComponent<CardShopPurchasePriceMono>();
+
+            var cardModel = new CardViewModel();
+            UpdateCardViewModel(cardModel, staticCard);
+
+            item.Model = new ShopCardViewModel
+            {
+                Index = i,
+                Price = priceComponent.Amount,
+                CardModel = cardModel,
+            };
+        }
+    }
+
+    private void SyncInventoryCards()
+    {
+        _inventoryCardCollectionParent.DestroyChildrens();
+
+        for (int i = 0; i < Model.InventoryCards.Count; i++)
+        {
+            var item = Instantiate(_cardPrefab, _inventoryCardCollectionParent);
+
+            var staticCard = Model.CardsCollection.FindById(Model.InventoryCards[i].StaticId);
+
+            var cardModel = new CardViewModel();
+            UpdateCardViewModel(cardModel, staticCard);
+
+            item.Model = cardModel;
+        }
+    }
+
+    private void SyncFarmCards()
+    {
+        _farmCardCollectionParent.DestroyChildrens();
+    }
+
+    private void Item_OnPurchaseButtonClicked(int index)
+    {
+        OnShopCardPurchaseButtonClicked.SafeInvoke(index);
+    }
+
+    private void UpdateCardViewModel(CardViewModel model, StaticCardMono staticCard)
+    {
+        model.Name = staticCard.Name;
+        model.Sprite = staticCard.Sprite;
+        model.Description = "todo";
+    }
+}

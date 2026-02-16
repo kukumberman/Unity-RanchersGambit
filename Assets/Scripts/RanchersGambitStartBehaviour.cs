@@ -1,7 +1,7 @@
 using Game;
-using UnityEngine;
 using Root.Enums;
 using Root.States;
+using UnityEngine;
 
 namespace Root
 {
@@ -16,9 +16,24 @@ namespace Root
         [SerializeField]
         private StateType _initialState;
 
+        [SerializeField]
+        private bool _overrideInitialSeed;
+
+        [SerializeField]
+        private int _initialSeed;
+
+        [SerializeField]
+        private GameTableConfig _gameTableConfig;
+
         public bool OverrideInitialState => Application.isEditor ? _overrideInitialState : false;
 
         public StateType InitialState => _initialState;
+
+        public bool OverrideInitialSeed => Application.isEditor ? _overrideInitialSeed : false;
+
+        public int InitialSeed => _initialSeed;
+
+        public GameTableConfig GameTableConfig => _gameTableConfig;
 
         private void Awake()
         {

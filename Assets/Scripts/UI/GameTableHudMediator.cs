@@ -1,0 +1,133 @@
+using System;
+using System.Collections.Generic;
+using Core;
+using Game.Core.UI;
+using Game.UI.Hud;
+using Injection;
+using UnityEngine;
+
+public sealed class GameTableHudModel : Observable
+{
+    public StaticCardsCollection CardsCollection;
+
+    public int Money;
+    public bool LuckyCardsContainsDuplicates;
+    public IReadOnlyList<DynamicCard> LuckyCards;
+    public IReadOnlyList<DynamicCard> ShopCards;
+    public IReadOnlyList<DynamicCard> InventoryCards;
+}
+
+public interface IGameTableHudView : IHudWithModel<GameTableHudModel>
+{
+    event Action<int> OnShopCardPurchaseButtonClicked;
+    event Action OnPickNextLuckyCardButtonClicked;
+    event Action OnAcceptLuckyCardsButtonClicked;
+}
+
+public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
+{
+    [Inject]
+    private GameTableService _service;
+
+    [Inject]
+    private StaticCardsCollection _cardsCollection;
+
+    private GameTableHudModel _viewModel;
+
+    private MonoBehaviour _coroutineHost;
+    private Coroutine _coroutine;
+
+    protected override void Show()
+    {
+        _coroutineHost = _cardsCollection;
+
+        _view.OnShopCardPurchaseButtonClicked += View_OnShopCardPurchaseButtonClicked;
+        _view.OnPickNextLuckyCardButtonClicked += View_OnPickNextLuckyCardButtonClicked;
+        _view.OnAcceptLuckyCardsButtonClicked += View_OnAcceptLuckyCardsButtonClicked;
+
+        _service.OnSomethingChanged += Service_OnSomethingChanged;
+
+        _viewModel = new GameTableHudModel
+        {
+            CardsCollection = _cardsCollection,
+            Money = _service.Money,
+            LuckyCards = _service.LuckyCards,
+            ShopCards = _service.ShopCards,
+            InventoryCards = _service.InventoryCards,
+        };
+
+        _view.Model = _viewModel;
+    }
+
+    protected override void Hide()
+    {
+        _view.OnShopCardPurchaseButtonClicked -= View_OnShopCardPurchaseButtonClicked;
+        _view.OnPickNextLuckyCardButtonClicked -= View_OnPickNextLuckyCardButtonClicked;
+        _view.OnAcceptLuckyCardsButtonClicked -= View_OnAcceptLuckyCardsButtonClicked;
+
+        _service.OnSomethingChanged -= Service_OnSomethingChanged;
+
+        if (_coroutine != null)
+        {
+            _coroutineHost.StopCoroutine(_coroutine);
+        }
+    }
+
+    private void View_OnShopCardPurchaseButtonClicked(int index)
+    {
+        _service.BuyShopCard(index);
+    }
+
+    private void View_OnPickNextLuckyCardButtonClicked()
+    {
+        if (!_isLuckyBusy)
+        {
+            _coroutine = _cardsCollection.StartCoroutine(PickLuckyCardCoroutine());
+        }
+    }
+
+    private void View_OnAcceptLuckyCardsButtonClicked()
+    {
+        if (!_isLuckyBusy)
+        {
+            _service.AcceptLuckyCards();
+        }
+    }
+
+    private void Service_OnSomethingChanged()
+    {
+        _viewModel.Money = _service.Money;
+        _viewModel.SetChanged();
+    }
+
+    private bool _isLuckyBusy = false;
+
+    private System.Collections.IEnumerator PickLuckyCardCoroutine()
+    {
+        _isLuckyBusy = true;
+
+        _viewModel.LuckyCardsContainsDuplicates = false;
+
+        _service.PickNextLuckyCard();
+
+        var containsDuplicates = _service.CheckForLuckyDuplicates();
+
+        _viewModel.LuckyCardsContainsDuplicates = containsDuplicates;
+        _viewModel.SetChanged();
+
+        if (_service.LuckyCards.Count > 1)
+        {
+            yield return new WaitForSeconds(1f);
+        }
+
+        if (containsDuplicates)
+        {
+            _service.LuckyCollectionClear();
+        }
+
+        _viewModel.LuckyCardsContainsDuplicates = false;
+        _viewModel.SetChanged();
+
+        _isLuckyBusy = false;
+    }
+}

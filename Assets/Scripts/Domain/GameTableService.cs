@@ -1,0 +1,221 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Debug = UnityEngine.Debug;
+
+public sealed class GameTableService
+{
+    public event Action OnSomethingChanged;
+    public event Action OnShopCardPurchased;
+
+    private List<DynamicCard> _luckyCards;
+    private List<DynamicCard> _shopCards;
+    private List<DynamicCard> _cardsForSell;
+    private List<DynamicCard> _inventoryCards;
+    private List<DynamicCard> _farmCards;
+
+    private Random _rngLuckyCards;
+    private Random _rngShopCards;
+
+    private WeightedRandomWrapper<CardLuckyRandomWeightMono> _weightedRandomLuckyCards;
+    private WeightedRandomWrapper<CardShopRandomWeightMono> _weightedRandomShopCards;
+
+    private StaticCardsCollection _db;
+    private GameTableConfig _config;
+
+    private int _money;
+
+    public int Money => _money;
+
+    public IReadOnlyList<DynamicCard> LuckyCards => _luckyCards;
+    public IReadOnlyList<DynamicCard> ShopCards => _shopCards;
+    public IReadOnlyList<DynamicCard> InventoryCards => _inventoryCards;
+
+    public void StartWithSeed(int seed, StaticCardsCollection db, GameTableConfig config)
+    {
+        _db = db;
+        _config = config;
+
+        _rngLuckyCards = new Random(seed);
+        _rngShopCards = new Random(seed + 1);
+
+        _luckyCards = new();
+        _shopCards = new();
+        _cardsForSell = new();
+        _inventoryCards = new();
+        _farmCards = new();
+
+        _money = _config.StartMoney;
+
+        InitLuckyCards();
+        InitShopCards();
+
+        GenerateNewShopCards();
+    }
+
+    public void PickNextLuckyCard()
+    {
+        var randomizedStaticCard = _weightedRandomLuckyCards.Next().GetComponent<StaticCardMono>();
+
+        var newCard = new DynamicCard { Id = Guid.NewGuid(), StaticId = randomizedStaticCard.Id, };
+
+        _luckyCards.Add(newCard);
+
+        SyncSomething();
+    }
+
+    public void AcceptLuckyCards()
+    {
+        if (_luckyCards.Count == 0)
+        {
+            throw new Exception("this should never happen");
+        }
+
+        _inventoryCards.AddRange(_luckyCards);
+        _luckyCards.Clear();
+
+        SyncSomething();
+    }
+
+    public bool BuyShopCard(int index)
+    {
+        var card = _shopCards[index];
+
+        if (card == null)
+        {
+            return false;
+        }
+
+        var staticCard = _db.FindById(card.StaticId);
+
+        var priceComponent = staticCard.GetComponent<CardShopPurchasePriceMono>();
+        var price = priceComponent.Amount;
+
+        if (price > _money)
+        {
+            return false;
+        }
+
+        _money -= price;
+
+        _shopCards[index] = null;
+
+        _inventoryCards.Add(new DynamicCard { Id = Guid.NewGuid(), StaticId = staticCard.Id });
+
+        OnShopCardPurchased.SafeInvoke();
+        SyncSomething();
+
+        return true;
+    }
+
+    public void SellCard(DynamicCard card)
+    {
+        //
+    }
+
+    public void TurnStarted()
+    {
+        // 1. Фаза прибутку. Нарахування золота за всі активні карти на фермі, а також за рослини, що були переміщені заздалегідь до ларьку.
+
+        // 2. Фаза автоматичного врожаю. Поява нових карт ресурсів в інвентарі.
+    }
+
+    public void EndTurn()
+    {
+        // 5. Фаза голоду (раз на цикл). Перевірка лічильників ситості.
+        // Обов’язкове споживання їжі тваринами. Видалення з’їдених карт і списання загиблих від голоду одиниць (та отримання бустерів за них).
+
+        // 6. Фаза оновлення ринку (раз на фазу (хід).
+        // Всі карти на ринку оновлюються змінюючись іншими відповідно до шансу випадіння на ринку (орієнтуючись на попит).
+    }
+
+    public bool CheckForLuckyDuplicates()
+    {
+        if (_luckyCards.Count > 1)
+        {
+            var uniqueCards = new HashSet<string>(_luckyCards.Select(x => x.StaticId));
+
+            if (_luckyCards.Count != uniqueCards.Count)
+            {
+                //OnLuckyCardSetRejected.SafeInvoke();
+                //SyncSomething();
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public void LuckyCollectionClear()
+    {
+        _luckyCards.Clear();
+    }
+
+    private void SyncSomething()
+    {
+        OnSomethingChanged.SafeInvoke();
+    }
+
+    private void InitLuckyCards()
+    {
+        var cards = _db.FindAll<CardLuckyRandomWeightMono>().ToArray();
+        var components = cards.Select(x => x.GetComponent<CardLuckyRandomWeightMono>());
+
+        _weightedRandomLuckyCards = new WeightedRandomWrapper<CardLuckyRandomWeightMono>(
+            _rngLuckyCards
+        );
+
+        foreach (var item in components)
+        {
+            _weightedRandomLuckyCards.Add(item, item.Amount);
+        }
+    }
+
+    private void InitShopCards()
+    {
+        var types = new Type[]
+        {
+            typeof(CardShopRandomWeightMono),
+            typeof(CardShopPurchasePriceMono),
+        };
+
+        var cards = _db.FindAll(types, null).ToArray();
+        var components = cards.Select(x => x.GetComponent<CardShopRandomWeightMono>());
+
+        _weightedRandomShopCards = new WeightedRandomWrapper<CardShopRandomWeightMono>(
+            _rngShopCards
+        );
+
+        foreach (var item in components)
+        {
+            _weightedRandomShopCards.Add(item, item.Amount);
+        }
+    }
+
+    private void GenerateNewShopCards()
+    {
+        _shopCards.Clear();
+
+        for (int i = 0; i < _config.AmountOfCardsInShopPerTurn; i++)
+        {
+            var randomizedStaticCard = _weightedRandomShopCards
+                .Next()
+                .GetComponent<StaticCardMono>();
+
+            var newCard = new DynamicCard
+            {
+                Id = Guid.NewGuid(),
+                StaticId = randomizedStaticCard.Id
+            };
+
+            _shopCards.Add(newCard);
+        }
+    }
+}
+
+public class DynamicCard
+{
+    public Guid Id;
+    public string StaticId;
+}
