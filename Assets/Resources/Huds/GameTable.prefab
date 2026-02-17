@@ -287,6 +287,7 @@ GameObject:
   - component: {fileID: 5427025107440103934}
   - component: {fileID: 3297463122154138168}
   - component: {fileID: 7618015070361695376}
+  - component: {fileID: 7149057355058532989}
   m_Layer: 5
   m_Name: '[Image] Drop to sell'
   m_TagString: Untagged
@@ -352,6 +353,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &7149057355058532989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2151182135864114249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 32596c601067f8a4ab2351b95ea2ffd3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DropToSell
 --- !u!1 &2693560717675597792
 GameObject:
   m_ObjectHideFlags: 0
@@ -1194,7 +1207,7 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 4
-  m_Spacing: 20
+  m_Spacing: 10
   m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
   m_ChildControlWidth: 0
@@ -1657,6 +1670,7 @@ GameObject:
   m_Component:
   - component: {fileID: 488856589123020193}
   - component: {fileID: 3038109447685102662}
+  - component: {fileID: 6430229563332752364}
   m_Layer: 5
   m_Name: GameTable
   m_TagString: Untagged
@@ -1713,6 +1727,19 @@ MonoBehaviour:
   _shopCardCollectionParent: {fileID: 5398371602710214095}
   _inventoryCardCollectionParent: {fileID: 4924789320257299692}
   _farmCardCollectionParent: {fileID: 8300082867153903834}
+  _farmCardSlotPrefab: {fileID: 6218820531493752026, guid: ad736b91f520d3f43bc6eca7d9d368e5, type: 3}
+--- !u!114 &6430229563332752364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8868610937596036870}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc2284c779ea32044bd11ac017b7a467, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FoobarScript
 --- !u!1001 &649777058158356965
 PrefabInstance:
   m_ObjectHideFlags: 0

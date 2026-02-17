@@ -1,3 +1,4 @@
+using System;
 using Core;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,6 +6,7 @@ using Text = TMPro.TextMeshProUGUI;
 
 public sealed class CardViewModel : Observable
 {
+    public Guid Guid;
     public string Name;
     public string Description;
     public Sprite Sprite;
@@ -20,6 +22,8 @@ public sealed class CardViewUGUI : BehaviourWithModel<CardViewModel>
 
     [SerializeField]
     private Image _img;
+
+    public Guid Guid => Model.Guid;
 
     protected override void OnModelChanged(CardViewModel model)
     {

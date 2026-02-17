@@ -6,5 +6,6 @@ public sealed class GameTableConfig
 {
     public int StartMoney;
     public int AmountOfCardsInShopPerTurn;
-    //public List<string> StarterInventoryCards;
+    public int HorizontalAmountOfCardsInFarm;
+    public List<string> StarterInventoryCardIds;
 }

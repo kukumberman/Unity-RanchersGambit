@@ -48,6 +48,9 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
     [SerializeField]
     private Transform _farmCardCollectionParent;
 
+    [SerializeField]
+    private FarmCardSlotViewUGUI _farmCardSlotPrefab;
+
     protected override void OnEnable()
     {
         _btnPickNextLuckyCard.onClick.AddListener(ButtonPickNextLuckyCardClickHandler);
@@ -99,6 +102,7 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
 
             var cardModel = new CardViewModel();
             UpdateCardViewModel(cardModel, staticCard);
+            cardModel.Guid = Model.LuckyCards[i].Id;
 
             item.Model = cardModel;
 
@@ -140,6 +144,7 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
 
             var cardModel = new CardViewModel();
             UpdateCardViewModel(cardModel, staticCard);
+            cardModel.Guid = Model.ShopCards[i].Id;
 
             item.Model = new ShopCardViewModel
             {
@@ -159,10 +164,14 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
         {
             var item = Instantiate(_cardPrefab, _inventoryCardCollectionParent);
 
+            var draggable = item.gameObject.AddComponent<DraggableCard>();
+            draggable.Setup();
+
             var staticCard = Model.CardsCollection.FindById(Model.InventoryCards[i].StaticId);
 
             var cardModel = new CardViewModel();
             UpdateCardViewModel(cardModel, staticCard);
+            cardModel.Guid = Model.InventoryCards[i].Id;
 
             item.Model = cardModel;
         }
@@ -171,6 +180,12 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
     private void SyncFarmCards()
     {
         _farmCardCollectionParent.DestroyChildrens();
+
+        for (int i = 0; i < Model.FarmCards.Count; i++)
+        {
+            var item = Instantiate(_farmCardSlotPrefab, _farmCardCollectionParent);
+            item.Model = new FarmCardSlotModel { Index = i, CardModel = null, };
+        }
     }
 
     private void Item_OnPurchaseButtonClicked(int index)

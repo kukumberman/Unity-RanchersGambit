@@ -514,6 +514,8 @@ MonoBehaviour:
   _config:
     StartMoney: 100
     AmountOfCardsInShopPerTurn: 5
+    HorizontalAmountOfCardsInFarm: 10
+    StarterInventoryCardIds: []
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -762,6 +764,10 @@ MonoBehaviour:
   _config:
     StartMoney: 100
     AmountOfCardsInShopPerTurn: 5
+    HorizontalAmountOfCardsInFarm: 10
+    StarterInventoryCardIds:
+    - corn
+    - wheat
 --- !u!1 &2053505252
 GameObject:
   m_ObjectHideFlags: 0

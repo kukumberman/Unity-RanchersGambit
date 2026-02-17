@@ -30,6 +30,7 @@ public sealed class GameTableService
     public IReadOnlyList<DynamicCard> LuckyCards => _luckyCards;
     public IReadOnlyList<DynamicCard> ShopCards => _shopCards;
     public IReadOnlyList<DynamicCard> InventoryCards => _inventoryCards;
+    public IReadOnlyList<DynamicCard> FarmCards => _farmCards;
 
     public void StartWithSeed(int seed, StaticCardsCollection db, GameTableConfig config)
     {
@@ -44,6 +45,19 @@ public sealed class GameTableService
         _cardsForSell = new();
         _inventoryCards = new();
         _farmCards = new();
+
+        for (int i = 0; i < _config.HorizontalAmountOfCardsInFarm; i++)
+        {
+            _farmCards.Add(null);
+        }
+
+        for (int i = 0; i < config.StarterInventoryCardIds.Count; i++)
+        {
+            var staticCard = _db.FindById(_config.StarterInventoryCardIds[i]);
+
+            var card = new DynamicCard { Id = Guid.NewGuid(), StaticId = staticCard.Id };
+            _inventoryCards.Add(card);
+        }
 
         _money = _config.StartMoney;
 
@@ -115,9 +129,30 @@ public sealed class GameTableService
         return true;
     }
 
-    public void SellCard(DynamicCard card)
+    public bool SellInventoryCard(Guid id)
     {
-        //
+        var cardIndex = _inventoryCards.FindIndex(x => x.Id == id);
+
+        if (cardIndex == -1)
+        {
+            return false;
+        }
+
+        var card = _inventoryCards[cardIndex];
+
+        var staticCard = _db.FindById(card.StaticId);
+
+        if (!staticCard.TryGetComponent<CardSellPriceMono>(out var sell))
+        {
+            return false;
+        }
+
+        _money += sell.Amount;
+        _inventoryCards.RemoveAt(cardIndex);
+
+        OnSomethingChanged.SafeInvoke();
+
+        return true;
     }
 
     public void TurnStarted()
