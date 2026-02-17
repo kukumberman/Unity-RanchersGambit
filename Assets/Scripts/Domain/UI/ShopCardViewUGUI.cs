@@ -9,6 +9,7 @@ public sealed class ShopCardViewModel : Observable
     public int Index;
     public CardViewModel CardModel;
     public int Price;
+    public bool EnoughMoney;
 }
 
 public sealed class ShopCardViewUGUI : BehaviourWithModel<ShopCardViewModel>
@@ -47,6 +48,7 @@ public sealed class ShopCardViewUGUI : BehaviourWithModel<ShopCardViewModel>
         _btnPurchase.gameObject.SetActive(active);
 
         _txtPrice.text = string.Format("{0}", model.Price);
+        _txtPrice.color = model.EnoughMoney ? Color.black : Color.red;
     }
 
     private void ButtonPurchaseClickHandler()

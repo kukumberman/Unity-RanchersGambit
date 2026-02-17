@@ -23,7 +23,10 @@ namespace Root
         private int _initialSeed;
 
         [SerializeField]
-        private GameTableConfig _gameTableConfig;
+        private GameTableConfigProviderMono _configProviderDev;
+
+        [SerializeField]
+        private GameTableConfigProviderMono _configProviderProd;
 
         public bool OverrideInitialState => Application.isEditor ? _overrideInitialState : false;
 
@@ -33,7 +36,8 @@ namespace Root
 
         public int InitialSeed => _initialSeed;
 
-        public GameTableConfig GameTableConfig => _gameTableConfig;
+        public GameTableConfig GameTableConfig =>
+            (Application.isEditor ? _configProviderDev : _configProviderProd).Config;
 
         private void Awake()
         {

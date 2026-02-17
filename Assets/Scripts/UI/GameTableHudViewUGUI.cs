@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using Game.UI.Hud;
 using UnityEngine;
 using UnityEngine.UI;
@@ -63,8 +64,6 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
     {
         _txtMoney.text = string.Format("Money: {0}", model.Money);
 
-        _luckyFailNotification.SetActive(model.LuckyCardsContainsDuplicates);
-
         SyncLuckyCards();
         SyncShopCards();
         SyncInventoryCards();
@@ -83,7 +82,12 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
 
     private void SyncLuckyCards()
     {
-        _btnAcceptLuckyCards.gameObject.SetActive(Model.LuckyCards.Count > 0);
+        _btnAcceptLuckyCards.gameObject.SetActive(
+            Model.LuckyCards.Count > 0 && !Model.LuckyCardsContainsDuplicates
+        );
+
+        _luckyFailNotification.SetActive(Model.LuckyCardsContainsDuplicates);
+        _btnPickNextLuckyCard.gameObject.SetActive(!Model.LuckyCardsContainsDuplicates);
 
         _luckyCardCollectionParent.DestroyChildrens();
 
@@ -123,6 +127,7 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
                     Index = i,
                     CardModel = null,
                     Price = 0,
+                    EnoughMoney = false,
                 };
 
                 continue;
@@ -131,6 +136,7 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
             var staticCard = Model.CardsCollection.FindById(Model.ShopCards[i].StaticId);
 
             var priceComponent = staticCard.GetComponent<CardShopPurchasePriceMono>();
+            var price = priceComponent.Amount;
 
             var cardModel = new CardViewModel();
             UpdateCardViewModel(cardModel, staticCard);
@@ -138,8 +144,9 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
             item.Model = new ShopCardViewModel
             {
                 Index = i,
-                Price = priceComponent.Amount,
+                Price = price,
                 CardModel = cardModel,
+                EnoughMoney = Model.Money >= price,
             };
         }
     }
@@ -175,6 +182,32 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
     {
         model.Name = staticCard.Name;
         model.Sprite = staticCard.Sprite;
-        model.Description = "todo";
+        model.Description = GetCardDescription(staticCard);
+    }
+
+    private static readonly StringBuilder s_Sb = new StringBuilder(256);
+
+    private static string GetCardDescription(StaticCardMono staticCard)
+    {
+        if (staticCard.TryGetComponent<CardKindAnimalMono>(out var _))
+        {
+            s_Sb.AppendLine("Animal");
+        }
+
+        if (staticCard.TryGetComponent<CardKindFoodMono>(out var _))
+        {
+            s_Sb.AppendLine("Food");
+        }
+
+        if (staticCard.TryGetComponent<CardSellPriceMono>(out var sell))
+        {
+            s_Sb.AppendLine(string.Format("Sells for {0}", sell.Amount));
+        }
+
+        var text = s_Sb.ToString();
+
+        s_Sb.Clear();
+
+        return text;
     }
 }

@@ -53,7 +53,7 @@ public sealed class GameTableService
         GenerateNewShopCards();
     }
 
-    public void PickNextLuckyCard()
+    public PickLuckyCardResult PickNextLuckyCard()
     {
         var randomizedStaticCard = _weightedRandomLuckyCards.Next().GetComponent<StaticCardMono>();
 
@@ -61,7 +61,14 @@ public sealed class GameTableService
 
         _luckyCards.Add(newCard);
 
-        SyncSomething();
+        var containsDuplicates = CheckForLuckyDuplicates();
+
+        if (containsDuplicates)
+        {
+            _luckyCards.Clear();
+        }
+
+        return new PickLuckyCardResult { Card = newCard, ContainsDuplicates = containsDuplicates, };
     }
 
     public void AcceptLuckyCards()
@@ -129,7 +136,7 @@ public sealed class GameTableService
         // Всі карти на ринку оновлюються змінюючись іншими відповідно до шансу випадіння на ринку (орієнтуючись на попит).
     }
 
-    public bool CheckForLuckyDuplicates()
+    private bool CheckForLuckyDuplicates()
     {
         if (_luckyCards.Count > 1)
         {
@@ -137,19 +144,11 @@ public sealed class GameTableService
 
             if (_luckyCards.Count != uniqueCards.Count)
             {
-                //OnLuckyCardSetRejected.SafeInvoke();
-                //SyncSomething();
-
                 return true;
             }
         }
 
         return false;
-    }
-
-    public void LuckyCollectionClear()
-    {
-        _luckyCards.Clear();
     }
 
     private void SyncSomething()
@@ -211,6 +210,12 @@ public sealed class GameTableService
 
             _shopCards.Add(newCard);
         }
+    }
+
+    public sealed class PickLuckyCardResult
+    {
+        public DynamicCard Card;
+        public bool ContainsDuplicates;
     }
 }
 

@@ -12,7 +12,7 @@ public sealed class GameTableHudModel : Observable
 
     public int Money;
     public bool LuckyCardsContainsDuplicates;
-    public IReadOnlyList<DynamicCard> LuckyCards;
+    public List<DynamicCard> LuckyCards;
     public IReadOnlyList<DynamicCard> ShopCards;
     public IReadOnlyList<DynamicCard> InventoryCards;
 }
@@ -51,7 +51,7 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         {
             CardsCollection = _cardsCollection,
             Money = _service.Money,
-            LuckyCards = _service.LuckyCards,
+            LuckyCards = new List<DynamicCard>(_service.LuckyCards),
             ShopCards = _service.ShopCards,
             InventoryCards = _service.InventoryCards,
         };
@@ -91,6 +91,9 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         if (!_isLuckyBusy)
         {
             _service.AcceptLuckyCards();
+
+            _viewModel.LuckyCards.Clear();
+            _viewModel.SetChanged();
         }
     }
 
@@ -106,23 +109,26 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
     {
         _isLuckyBusy = true;
 
-        _viewModel.LuckyCardsContainsDuplicates = false;
+        var luckyCards = _viewModel.LuckyCards;
+        luckyCards.Clear();
+        luckyCards.AddRange(_service.LuckyCards);
 
-        _service.PickNextLuckyCard();
+        var result = _service.PickNextLuckyCard();
 
-        var containsDuplicates = _service.CheckForLuckyDuplicates();
+        luckyCards.Add(result.Card);
 
-        _viewModel.LuckyCardsContainsDuplicates = containsDuplicates;
+        _viewModel.LuckyCardsContainsDuplicates = result.ContainsDuplicates;
+        _viewModel.LuckyCards = luckyCards;
         _viewModel.SetChanged();
 
-        if (_service.LuckyCards.Count > 1)
+        if (luckyCards.Count > 1)
         {
             yield return new WaitForSeconds(1f);
         }
 
-        if (containsDuplicates)
+        if (result.ContainsDuplicates)
         {
-            _service.LuckyCollectionClear();
+            luckyCards.Clear();
         }
 
         _viewModel.LuckyCardsContainsDuplicates = false;
