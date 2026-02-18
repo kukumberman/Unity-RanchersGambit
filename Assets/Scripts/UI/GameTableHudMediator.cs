@@ -15,7 +15,7 @@ public sealed class GameTableHudModel : Observable
     public List<DynamicCard> LuckyCards;
     public IReadOnlyList<DynamicCard> ShopCards;
     public IReadOnlyList<DynamicCard> InventoryCards;
-    public IReadOnlyList<DynamicCard> FarmCards;
+    public IReadOnlyList<FarmCardSlot> FarmCards;
 }
 
 public interface IGameTableHudView : IHudWithModel<GameTableHudModel>

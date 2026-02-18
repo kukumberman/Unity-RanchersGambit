@@ -1,13 +1,14 @@
 using System;
+using System.Collections.Generic;
 using System.Text;
 using Game.UI.Hud;
 using UnityEngine;
 using UnityEngine.UI;
 using Text = TMPro.TextMeshProUGUI;
 
-public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTableHudView
+public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTableHudView
 {
-    private static readonly int kCardStackVerticalOffet = -35;
+    public static readonly int kCardStackVerticalOffet = -35;
 
     public event Action<int> OnShopCardPurchaseButtonClicked;
     public event Action OnPickNextLuckyCardButtonClicked;
@@ -183,8 +184,28 @@ public class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, IGameTa
 
         for (int i = 0; i < Model.FarmCards.Count; i++)
         {
+            var slot = Model.FarmCards[i];
             var item = Instantiate(_farmCardSlotPrefab, _farmCardCollectionParent);
-            item.Model = new FarmCardSlotModel { Index = i, CardModel = null, };
+
+            var modelList = new List<CardViewModel>();
+
+            foreach (var card in slot.Cards)
+            {
+                var staticCard = Model.CardsCollection.FindById(card.StaticId);
+
+                var cardModel = new CardViewModel();
+                UpdateCardViewModel(cardModel, staticCard);
+                cardModel.Guid = card.Id;
+
+                modelList.Add(cardModel);
+            }
+
+            item.Model = new FarmCardSlotModel
+            {
+                CardPrefab = _cardPrefab,
+                Index = i,
+                CardModels = modelList,
+            };
         }
     }
 

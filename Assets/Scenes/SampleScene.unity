@@ -768,6 +768,10 @@ MonoBehaviour:
     StarterInventoryCardIds:
     - corn
     - wheat
+    - corn
+    - cow
+    - cow
+    - cow
 --- !u!1 &2053505252
 GameObject:
   m_ObjectHideFlags: 0

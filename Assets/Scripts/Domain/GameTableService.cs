@@ -12,7 +12,7 @@ public sealed class GameTableService
     private List<DynamicCard> _shopCards;
     private List<DynamicCard> _cardsForSell;
     private List<DynamicCard> _inventoryCards;
-    private List<DynamicCard> _farmCards;
+    private List<FarmCardSlot> _farmCards;
 
     private Random _rngLuckyCards;
     private Random _rngShopCards;
@@ -30,7 +30,7 @@ public sealed class GameTableService
     public IReadOnlyList<DynamicCard> LuckyCards => _luckyCards;
     public IReadOnlyList<DynamicCard> ShopCards => _shopCards;
     public IReadOnlyList<DynamicCard> InventoryCards => _inventoryCards;
-    public IReadOnlyList<DynamicCard> FarmCards => _farmCards;
+    public IReadOnlyList<FarmCardSlot> FarmCards => _farmCards;
 
     public void StartWithSeed(int seed, StaticCardsCollection db, GameTableConfig config)
     {
@@ -48,7 +48,8 @@ public sealed class GameTableService
 
         for (int i = 0; i < _config.HorizontalAmountOfCardsInFarm; i++)
         {
-            _farmCards.Add(null);
+            var slot = new FarmCardSlot { Index = i, Cards = new() };
+            _farmCards.Add(slot);
         }
 
         for (int i = 0; i < config.StarterInventoryCardIds.Count; i++)
@@ -155,6 +156,47 @@ public sealed class GameTableService
         return true;
     }
 
+    public bool MoveCardToFarm(Guid guid, int slotIndex)
+    {
+        if (!(slotIndex >= 0 && slotIndex < _farmCards.Count))
+        {
+            throw new Exception("this should never happen");
+        }
+
+        var cardIndex = _inventoryCards.FindIndex(x => x.Id == guid);
+
+        if (cardIndex == -1)
+        {
+            return false;
+        }
+
+        var card = _inventoryCards[cardIndex];
+        var staticCard = _db.FindById(card.StaticId);
+
+        var slot = _farmCards[slotIndex];
+
+        if (
+            staticCard.TryGetComponent<CardKindAnimalMono>(out var _)
+            && FarmSlotContainsAnimal(slot)
+        )
+        {
+            return false;
+        }
+
+        if (staticCard.TryGetComponent<CardKindFoodMono>(out var _) && FarmSlotContainsFood(slot))
+        {
+            return false;
+        }
+
+        slot.Cards.Add(card);
+
+        _inventoryCards.RemoveAt(cardIndex);
+
+        OnSomethingChanged.SafeInvoke();
+
+        return true;
+    }
+
     public void TurnStarted()
     {
         // 1. Фаза прибутку. Нарахування золота за всі активні карти на фермі, а також за рослини, що були переміщені заздалегідь до ларьку.
@@ -247,6 +289,26 @@ public sealed class GameTableService
         }
     }
 
+    private bool FarmSlotContainsAnimal(FarmCardSlot slot)
+    {
+        var array = slot
+            .Cards.Select(x => _db.FindById(x.StaticId))
+            .Where(x => x.TryGetComponent<CardKindAnimalMono>(out var _))
+            .ToArray();
+
+        return array.Length > 0;
+    }
+
+    private bool FarmSlotContainsFood(FarmCardSlot slot)
+    {
+        var array = slot
+            .Cards.Select(x => _db.FindById(x.StaticId))
+            .Where(x => x.TryGetComponent<CardKindFoodMono>(out var _))
+            .ToArray();
+
+        return array.Length > 0;
+    }
+
     public sealed class PickLuckyCardResult
     {
         public DynamicCard Card;
@@ -258,4 +320,10 @@ public class DynamicCard
 {
     public Guid Id;
     public string StaticId;
+}
+
+public sealed class FarmCardSlot
+{
+    public int Index;
+    public List<DynamicCard> Cards;
 }

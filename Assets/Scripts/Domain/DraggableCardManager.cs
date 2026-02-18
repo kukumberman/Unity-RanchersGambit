@@ -4,7 +4,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
-using UnityEngine.UIElements;
 
 public sealed class DraggableCardManager : MonoBehaviour
 {
@@ -85,9 +84,9 @@ public sealed class DraggableCardManager : MonoBehaviour
         item.HighlightOutline(true);
     }
 
-    private void OnExit(DropCardReceiver building)
+    private void OnExit(DropCardReceiver item)
     {
-        building.HighlightOutline(false);
+        item.HighlightOutline(false);
     }
 
     public void BeginDrag(BaseEventData data)
@@ -124,13 +123,27 @@ public sealed class DraggableCardManager : MonoBehaviour
             {
                 service.SellInventoryCard(id);
             }
+            else if (_currentItem is DropToFarm dropToFarm)
+            {
+                var success = service.MoveCardToFarm(id, dropToFarm.SlotIndex);
+
+                if (!success)
+                {
+                    RestorePosition();
+                }
+            }
         }
         else
         {
-            _draggableObject.transform.position = _originalPosition;
+            RestorePosition();
         }
 
         _isDragging = false;
         _draggableObject = null;
+    }
+
+    private void RestorePosition()
+    {
+        _draggableObject.transform.position = _originalPosition;
     }
 }
