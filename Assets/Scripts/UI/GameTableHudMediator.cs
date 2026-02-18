@@ -11,6 +11,7 @@ public sealed class GameTableHudModel : Observable
     public StaticCardsCollection CardsCollection;
 
     public int Money;
+    public int SellProfit;
     public bool LuckyCardsContainsDuplicates;
     public List<DynamicCard> LuckyCards;
     public IReadOnlyList<DynamicCard> ShopCards;
@@ -23,6 +24,7 @@ public interface IGameTableHudView : IHudWithModel<GameTableHudModel>
     event Action<int> OnShopCardPurchaseButtonClicked;
     event Action OnPickNextLuckyCardButtonClicked;
     event Action OnAcceptLuckyCardsButtonClicked;
+    event Action OnEndTurnButtonClicked;
 }
 
 public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
@@ -45,6 +47,7 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         _view.OnShopCardPurchaseButtonClicked += View_OnShopCardPurchaseButtonClicked;
         _view.OnPickNextLuckyCardButtonClicked += View_OnPickNextLuckyCardButtonClicked;
         _view.OnAcceptLuckyCardsButtonClicked += View_OnAcceptLuckyCardsButtonClicked;
+        _view.OnEndTurnButtonClicked += View_OnEndTurnButtonClicked;
 
         _service.OnSomethingChanged += Service_OnSomethingChanged;
 
@@ -66,6 +69,7 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         _view.OnShopCardPurchaseButtonClicked -= View_OnShopCardPurchaseButtonClicked;
         _view.OnPickNextLuckyCardButtonClicked -= View_OnPickNextLuckyCardButtonClicked;
         _view.OnAcceptLuckyCardsButtonClicked -= View_OnAcceptLuckyCardsButtonClicked;
+        _view.OnEndTurnButtonClicked -= View_OnEndTurnButtonClicked;
 
         _service.OnSomethingChanged -= Service_OnSomethingChanged;
 
@@ -99,9 +103,15 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         }
     }
 
+    private void View_OnEndTurnButtonClicked()
+    {
+        _service.EndTurn();
+    }
+
     private void Service_OnSomethingChanged()
     {
         _viewModel.Money = _service.Money;
+        _viewModel.SellProfit = _service.CalculateSellProfit();
         _viewModel.SetChanged();
     }
 

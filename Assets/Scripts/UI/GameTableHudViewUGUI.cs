@@ -13,9 +13,16 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     public event Action<int> OnShopCardPurchaseButtonClicked;
     public event Action OnPickNextLuckyCardButtonClicked;
     public event Action OnAcceptLuckyCardsButtonClicked;
+    public event Action OnEndTurnButtonClicked;
 
     [SerializeField]
     private Text _txtMoney;
+
+    [SerializeField]
+    private Button _btnEndTurn;
+
+    [SerializeField]
+    private Text _txtSellProfit;
 
     [Header("Lucky")]
     [SerializeField]
@@ -54,12 +61,14 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
 
     protected override void OnEnable()
     {
+        _btnEndTurn.onClick.AddListener(ButtonEndTurnClickHandler);
         _btnPickNextLuckyCard.onClick.AddListener(ButtonPickNextLuckyCardClickHandler);
         _btnAcceptLuckyCards.onClick.AddListener(ButtonAcceptLuckyCardsClickHandler);
     }
 
     protected override void OnDisable()
     {
+        _btnEndTurn.onClick.RemoveListener(ButtonEndTurnClickHandler);
         _btnPickNextLuckyCard.onClick.RemoveListener(ButtonPickNextLuckyCardClickHandler);
         _btnAcceptLuckyCards.onClick.RemoveListener(ButtonAcceptLuckyCardsClickHandler);
     }
@@ -67,11 +76,17 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     protected override void OnModelChanged(GameTableHudModel model)
     {
         _txtMoney.text = string.Format("Money: {0}", model.Money);
+        _txtSellProfit.text = string.Format("Sell profit: {0}", model.SellProfit);
 
         SyncLuckyCards();
         SyncShopCards();
         SyncInventoryCards();
         SyncFarmCards();
+    }
+
+    private void ButtonEndTurnClickHandler()
+    {
+        OnEndTurnButtonClicked.SafeInvoke();
     }
 
     private void ButtonPickNextLuckyCardClickHandler()
@@ -238,6 +253,11 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
         if (staticCard.TryGetComponent<CardSellPriceMono>(out var sell))
         {
             s_Sb.AppendLine(string.Format("Sells for {0}", sell.Amount));
+        }
+
+        if (staticCard.TryGetComponent<CardProducesMoneyEndTurnMono>(out var endTurn))
+        {
+            s_Sb.AppendLine(string.Format("Produces {0}", endTurn.Amount));
         }
 
         var text = s_Sb.ToString();

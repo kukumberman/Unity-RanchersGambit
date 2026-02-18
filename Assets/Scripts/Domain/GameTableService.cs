@@ -143,15 +143,16 @@ public sealed class GameTableService
 
         var staticCard = _db.FindById(card.StaticId);
 
-        if (!staticCard.TryGetComponent<CardSellPriceMono>(out var sell))
+        if (!staticCard.TryGetComponent<CardSellPriceMono>(out var _))
         {
             return false;
         }
 
-        _money += sell.Amount;
+        _cardsForSell.Add(card);
+
         _inventoryCards.RemoveAt(cardIndex);
 
-        OnSomethingChanged.SafeInvoke();
+        SyncSomething();
 
         return true;
     }
@@ -192,25 +193,33 @@ public sealed class GameTableService
 
         _inventoryCards.RemoveAt(cardIndex);
 
-        OnSomethingChanged.SafeInvoke();
+        SyncSomething();
 
         return true;
     }
 
-    public void TurnStarted()
+    private void TurnStarted()
     {
-        // 1. Фаза прибутку. Нарахування золота за всі активні карти на фермі, а також за рослини, що були переміщені заздалегідь до ларьку.
+        // 1. Р¤Р°Р·Р° РїСЂРёР±СѓС‚РєСѓ. РќР°СЂР°С…СѓРІР°РЅРЅСЏ Р·РѕР»РѕС‚Р° Р·Р° РІСЃС– Р°РєС‚РёРІРЅС– РєР°СЂС‚Рё РЅР° С„РµСЂРјС–, Р° С‚Р°РєРѕР¶ Р·Р° СЂРѕСЃР»РёРЅРё, С‰Рѕ Р±СѓР»Рё РїРµСЂРµРјС–С‰РµРЅС– Р·Р°Р·РґР°Р»РµРіС–РґСЊ РґРѕ Р»Р°СЂСЊРєСѓ.
+        GenerateFarmProfit();
+        SellCards();
 
-        // 2. Фаза автоматичного врожаю. Поява нових карт ресурсів в інвентарі.
+        // 2. Р¤Р°Р·Р° Р°РІС‚РѕРјР°С‚РёС‡РЅРѕРіРѕ РІСЂРѕР¶Р°СЋ. РџРѕСЏРІР° РЅРѕРІРёС… РєР°СЂС‚ СЂРµСЃСѓСЂСЃС–РІ РІ С–РЅРІРµРЅС‚Р°СЂС–.
     }
 
     public void EndTurn()
     {
-        // 5. Фаза голоду (раз на цикл). Перевірка лічильників ситості.
-        // Обов’язкове споживання їжі тваринами. Видалення з’їдених карт і списання загиблих від голоду одиниць (та отримання бустерів за них).
+        // 5. Р¤Р°Р·Р° РіРѕР»РѕРґСѓ (СЂР°Р· РЅР° С†РёРєР»). РџРµСЂРµРІС–СЂРєР° Р»С–С‡РёР»СЊРЅРёРєС–РІ СЃРёС‚РѕСЃС‚С–.
+        // РћР±РѕРІвЂ™СЏР·РєРѕРІРµ СЃРїРѕР¶РёРІР°РЅРЅСЏ С—Р¶С– С‚РІР°СЂРёРЅР°РјРё. Р’РёРґР°Р»РµРЅРЅСЏ Р·вЂ™С—РґРµРЅРёС… РєР°СЂС‚ С– СЃРїРёСЃР°РЅРЅСЏ Р·Р°РіРёР±Р»РёС… РІС–Рґ РіРѕР»РѕРґСѓ РѕРґРёРЅРёС†СЊ (С‚Р° РѕС‚СЂРёРјР°РЅРЅСЏ Р±СѓСЃС‚РµСЂС–РІ Р·Р° РЅРёС…).
+        ApplyStarving();
 
-        // 6. Фаза оновлення ринку (раз на фазу (хід).
-        // Всі карти на ринку оновлюються змінюючись іншими відповідно до шансу випадіння на ринку (орієнтуючись на попит).
+        // 6. Р¤Р°Р·Р° РѕРЅРѕРІР»РµРЅРЅСЏ СЂРёРЅРєСѓ (СЂР°Р· РЅР° С„Р°Р·Сѓ (С…С–Рґ).
+        // Р’СЃС– РєР°СЂС‚Рё РЅР° СЂРёРЅРєСѓ РѕРЅРѕРІР»СЋСЋС‚СЊСЃСЏ Р·РјС–РЅСЋСЋС‡РёСЃСЊ С–РЅС€РёРјРё РІС–РґРїРѕРІС–РґРЅРѕ РґРѕ С€Р°РЅСЃСѓ РІРёРїР°РґС–РЅРЅСЏ РЅР° СЂРёРЅРєСѓ (РѕСЂС–С”РЅС‚СѓСЋС‡РёСЃСЊ РЅР° РїРѕРїРёС‚).
+        GenerateNewShopCards();
+
+        TurnStarted();
+
+        SyncSomething();
     }
 
     private bool CheckForLuckyDuplicates()
@@ -226,6 +235,40 @@ public sealed class GameTableService
         }
 
         return false;
+    }
+
+    private void ApplyStarving()
+    {
+        //
+    }
+
+    private void GenerateFarmProfit()
+    {
+        int amount = 0;
+
+        foreach (var slot in _farmCards)
+        {
+            foreach (var card in slot.Cards)
+            {
+                var staticCard = _db.FindById(card.StaticId);
+
+                if (staticCard.TryGetComponent<CardProducesMoneyEndTurnMono>(out var component))
+                {
+                    amount += component.Amount;
+                }
+            }
+        }
+
+        _money += amount;
+    }
+
+    private void SellCards()
+    {
+        var amount = CalculateSellProfit();
+
+        _cardsForSell.Clear();
+
+        _money += amount;
     }
 
     private void SyncSomething()
@@ -307,6 +350,27 @@ public sealed class GameTableService
             .ToArray();
 
         return array.Length > 0;
+    }
+
+    public int CalculateSellProfit()
+    {
+        int amount = 0;
+
+        foreach (var card in _cardsForSell)
+        {
+            var staticCard = _db.FindById(card.StaticId);
+
+            if (staticCard.TryGetComponent<CardSellPriceMono>(out var sell))
+            {
+                amount += sell.Amount;
+            }
+            else
+            {
+                throw new Exception("this should never happen");
+            }
+        }
+
+        return amount;
     }
 
     public sealed class PickLuckyCardResult

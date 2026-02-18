@@ -51,6 +51,7 @@ GameObject:
   - component: {fileID: 8919053385474700181}
   - component: {fileID: 3328178920917340056}
   - component: {fileID: 122851404217662894}
+  - component: {fileID: 7575673651691492574}
   m_Layer: 0
   m_Name: wheat
   m_TagString: Untagged
@@ -152,6 +153,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75d2a081505c34e42abd0440aa34b962, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindFoodMono
+--- !u!114 &7575673651691492574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2421815729324355102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
+  Amount: 1
 --- !u!1 &4278255782655039743
 GameObject:
   m_ObjectHideFlags: 0
@@ -166,6 +180,7 @@ GameObject:
   - component: {fileID: 5537713443557433768}
   - component: {fileID: 3384595301152194381}
   - component: {fileID: 3184834217655308416}
+  - component: {fileID: 838542591418632259}
   m_Layer: 0
   m_Name: cow
   m_TagString: Untagged
@@ -254,6 +269,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+--- !u!114 &838542591418632259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4278255782655039743}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
+  Amount: 5
 --- !u!1 &4764524497035536109
 GameObject:
   m_ObjectHideFlags: 0
@@ -269,6 +297,7 @@ GameObject:
   - component: {fileID: 3232556889131355423}
   - component: {fileID: 5104402914325312303}
   - component: {fileID: 6402464773066327518}
+  - component: {fileID: 4995959573053627827}
   m_Layer: 0
   m_Name: corn
   m_TagString: Untagged
@@ -370,6 +399,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75d2a081505c34e42abd0440aa34b962, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindFoodMono
+--- !u!114 &4995959573053627827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4764524497035536109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
+  Amount: 1
 --- !u!1 &5479918234624752242
 GameObject:
   m_ObjectHideFlags: 0
@@ -383,6 +425,7 @@ GameObject:
   - component: {fileID: 8514621360655156920}
   - component: {fileID: 6469829533129784698}
   - component: {fileID: 4108450670520573445}
+  - component: {fileID: 6254630426504986180}
   m_Layer: 0
   m_Name: honeypot
   m_TagString: Untagged
@@ -458,6 +501,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75d2a081505c34e42abd0440aa34b962, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindFoodMono
+--- !u!114 &6254630426504986180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5479918234624752242}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
+  Amount: 1
 --- !u!1 &5495704333063177246
 GameObject:
   m_ObjectHideFlags: 0
@@ -473,6 +529,7 @@ GameObject:
   - component: {fileID: 1555237202405406146}
   - component: {fileID: 5672522601684772657}
   - component: {fileID: 2783597755635188536}
+  - component: {fileID: 3435462167234531230}
   m_Layer: 0
   m_Name: carrot
   m_TagString: Untagged
@@ -574,6 +631,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75d2a081505c34e42abd0440aa34b962, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindFoodMono
+--- !u!114 &3435462167234531230
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5495704333063177246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
+  Amount: 1
 --- !u!1 &5606112994799513388
 GameObject:
   m_ObjectHideFlags: 0
@@ -669,6 +739,7 @@ GameObject:
   - component: {fileID: 9028665665997071510}
   - component: {fileID: 3833132505157836368}
   - component: {fileID: 7331880364180057089}
+  - component: {fileID: 3551913286279092379}
   m_Layer: 0
   m_Name: rabbit
   m_TagString: Untagged
@@ -757,6 +828,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+--- !u!114 &3551913286279092379
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6920062226407809131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
+  Amount: 5
 --- !u!1 &7508826776255830534
 GameObject:
   m_ObjectHideFlags: 0
@@ -771,6 +855,7 @@ GameObject:
   - component: {fileID: 120667725734188175}
   - component: {fileID: 3072031385767295581}
   - component: {fileID: 3735622684897494485}
+  - component: {fileID: 4111306899469867597}
   m_Layer: 0
   m_Name: chicken
   m_TagString: Untagged
@@ -859,6 +944,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+--- !u!114 &4111306899469867597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7508826776255830534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
+  Amount: 5
 --- !u!1 &8805593701366613534
 GameObject:
   m_ObjectHideFlags: 0
@@ -873,6 +971,7 @@ GameObject:
   - component: {fileID: 4005019367325564175}
   - component: {fileID: 7163566815165128250}
   - component: {fileID: 6686257993821597721}
+  - component: {fileID: 76739547365642667}
   m_Layer: 0
   m_Name: sheep
   m_TagString: Untagged
@@ -961,6 +1060,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+--- !u!114 &76739547365642667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8805593701366613534}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
+  Amount: 5
 --- !u!1 &8955688847069635213
 GameObject:
   m_ObjectHideFlags: 0
@@ -975,6 +1087,7 @@ GameObject:
   - component: {fileID: 8220358382921325841}
   - component: {fileID: 7865157386391642874}
   - component: {fileID: 7799226334309623952}
+  - component: {fileID: 2851946778944601053}
   m_Layer: 0
   m_Name: pig
   m_TagString: Untagged
@@ -1063,3 +1176,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+--- !u!114 &2851946778944601053
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8955688847069635213}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
+  Amount: 5
