@@ -516,6 +516,10 @@ MonoBehaviour:
     AmountOfCardsInShopPerTurn: 5
     HorizontalAmountOfCardsInFarm: 10
     StarterInventoryCardIds: []
+    TurnsPerCycle: 5
+    Cycles:
+    - Fee: 100
+    - Fee: 200
 --- !u!1 &832575517
 GameObject:
   m_ObjectHideFlags: 0
@@ -772,6 +776,12 @@ MonoBehaviour:
     - cow
     - cow
     - cow
+    - honeypot
+    TurnsPerCycle: 5
+    Cycles:
+    - Fee: 50
+    - Fee: 100
+    - Fee: 150
 --- !u!1 &2053505252
 GameObject:
   m_ObjectHideFlags: 0

@@ -24,6 +24,22 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     [SerializeField]
     private Text _txtSellProfit;
 
+    [SerializeField]
+    private Text _txtRemainingDebt;
+
+    [SerializeField]
+    private Text _txtCurrentFeeAndTurns;
+
+    [Header("Table state")]
+    [SerializeField]
+    private GameObject _stateWhenEnded;
+
+    [SerializeField]
+    private GameObject _stateFailed;
+
+    [SerializeField]
+    private GameObject _stateSuccess;
+
     [Header("Lucky")]
     [SerializeField]
     private Button _btnPickNextLuckyCard;
@@ -77,6 +93,16 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     {
         _txtMoney.text = string.Format("Money: {0}", model.Money);
         _txtSellProfit.text = string.Format("Sell profit: {0}", model.SellProfit);
+        _txtRemainingDebt.text = string.Format("Remaining debt: {0}", model.RemainingDebt);
+        _txtCurrentFeeAndTurns.text = string.Format(
+            "Fee: {0} (in {1} turns)",
+            model.CurrentFee,
+            model.RemainingTurns
+        );
+
+        _stateWhenEnded.SetActive(model.CurrentTableState != GameTableState.Playing);
+        _stateFailed.SetActive(model.CurrentTableState == GameTableState.Failed);
+        _stateSuccess.SetActive(model.CurrentTableState == GameTableState.Success);
 
         SyncLuckyCards();
         SyncShopCards();

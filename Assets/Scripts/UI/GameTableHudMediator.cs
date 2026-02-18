@@ -10,8 +10,12 @@ public sealed class GameTableHudModel : Observable
 {
     public StaticCardsCollection CardsCollection;
 
+    public GameTableState CurrentTableState;
     public int Money;
     public int SellProfit;
+    public int RemainingDebt;
+    public int CurrentFee;
+    public int RemainingTurns;
     public bool LuckyCardsContainsDuplicates;
     public List<DynamicCard> LuckyCards;
     public IReadOnlyList<DynamicCard> ShopCards;
@@ -54,12 +58,13 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         _viewModel = new GameTableHudModel
         {
             CardsCollection = _cardsCollection,
-            Money = _service.Money,
             LuckyCards = new List<DynamicCard>(_service.LuckyCards),
             ShopCards = _service.ShopCards,
             InventoryCards = _service.InventoryCards,
             FarmCards = _service.FarmCards,
         };
+
+        ViewModelInitNumbers();
 
         _view.Model = _viewModel;
     }
@@ -110,9 +115,19 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
 
     private void Service_OnSomethingChanged()
     {
+        ViewModelInitNumbers();
+
+        _viewModel.SetChanged();
+    }
+
+    private void ViewModelInitNumbers()
+    {
+        _viewModel.CurrentTableState = _service.CurrentState;
         _viewModel.Money = _service.Money;
         _viewModel.SellProfit = _service.CalculateSellProfit();
-        _viewModel.SetChanged();
+        _viewModel.RemainingDebt = _service.RemainingDebt;
+        _viewModel.RemainingTurns = _service.RemainingTurns;
+        _viewModel.CurrentFee = _service.CurrentFee;
     }
 
     private bool _isLuckyBusy = false;

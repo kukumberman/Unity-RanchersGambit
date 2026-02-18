@@ -24,8 +24,19 @@ public sealed class GameTableService
     private GameTableConfig _config;
 
     private int _money;
+    private int _totalDebt;
+    private int _remainingDebt;
+    private int _currentFee;
+    private int _remainingTurns;
+
+    private GameTableState _currentState;
+    private int _cycleIndex;
 
     public int Money => _money;
+    public int RemainingDebt => _remainingDebt;
+    public int CurrentFee => _currentFee;
+    public int RemainingTurns => _remainingTurns;
+    public GameTableState CurrentState => _currentState;
 
     public IReadOnlyList<DynamicCard> LuckyCards => _luckyCards;
     public IReadOnlyList<DynamicCard> ShopCards => _shopCards;
@@ -52,7 +63,7 @@ public sealed class GameTableService
             _farmCards.Add(slot);
         }
 
-        for (int i = 0; i < config.StarterInventoryCardIds.Count; i++)
+        for (int i = 0; i < _config.StarterInventoryCardIds.Count; i++)
         {
             var staticCard = _db.FindById(_config.StarterInventoryCardIds[i]);
 
@@ -60,7 +71,14 @@ public sealed class GameTableService
             _inventoryCards.Add(card);
         }
 
+        _currentState = GameTableState.Playing;
+        _cycleIndex = 0;
+
         _money = _config.StartMoney;
+        _totalDebt = _config.Cycles.Aggregate(0, (acc, item) => acc + item.Fee);
+        _remainingDebt = _totalDebt;
+        _remainingTurns = _config.TurnsPerCycle;
+        _currentFee = _config.Cycles[_cycleIndex].Fee;
 
         InitLuckyCards();
         InitShopCards();
@@ -209,6 +227,10 @@ public sealed class GameTableService
 
     public void EndTurn()
     {
+        ThrowIfNotPlaying();
+
+        _remainingTurns -= 1;
+
         // 5. Фаза голоду (раз на цикл). Перевірка лічильників ситості.
         // Обов’язкове споживання їжі тваринами. Видалення з’їдених карт і списання загиблих від голоду одиниць (та отримання бустерів за них).
         ApplyStarving();
@@ -216,6 +238,31 @@ public sealed class GameTableService
         // 6. Фаза оновлення ринку (раз на фазу (хід).
         // Всі карти на ринку оновлюються змінюючись іншими відповідно до шансу випадіння на ринку (орієнтуючись на попит).
         GenerateNewShopCards();
+
+        if (_remainingTurns == 0)
+        {
+            if (_currentFee > _money)
+            {
+                _currentState = GameTableState.Failed;
+                SyncSomething();
+                return;
+            }
+
+            _money -= _currentFee;
+            _remainingDebt -= _currentFee;
+
+            _cycleIndex += 1;
+
+            if (_cycleIndex == _config.Cycles.Length)
+            {
+                _currentState = GameTableState.Success;
+                SyncSomething();
+                return;
+            }
+
+            _remainingTurns = _config.TurnsPerCycle;
+            _currentFee = _config.Cycles[_cycleIndex].Fee;
+        }
 
         TurnStarted();
 
@@ -239,7 +286,59 @@ public sealed class GameTableService
 
     private void ApplyStarving()
     {
-        //
+        if (!(_remainingTurns == 0))
+        {
+            return;
+        }
+
+        foreach (var slot in _farmCards)
+        {
+            ApplyStarvingAtFarmSlot(slot);
+        }
+    }
+
+    private void ApplyStarvingAtFarmSlot(FarmCardSlot slot)
+    {
+        var cardsToRemove = new List<DynamicCard>();
+
+        for (int i = slot.Cards.Count - 1; i >= 0; i--)
+        {
+            var card = slot.Cards[i];
+            var staticCard = _db.FindById(card.StaticId);
+
+            if (staticCard.TryGetComponent<CardKindAnimalMono>(out var _))
+            {
+                var prevCard = slot.GetCardOrNull(i - 1);
+
+                var consumed = false;
+
+                if (prevCard != null)
+                {
+                    cardsToRemove.Add(prevCard);
+                    consumed = true;
+                }
+
+                if (!consumed)
+                {
+                    var nextCard = slot.GetCardOrNull(i + 1);
+                    if (nextCard != null)
+                    {
+                        cardsToRemove.Add(nextCard);
+                        consumed = true;
+                    }
+                }
+
+                if (!consumed)
+                {
+                    cardsToRemove.Add(card);
+                }
+            }
+        }
+
+        foreach (var item in cardsToRemove)
+        {
+            slot.Cards.Remove(item);
+        }
     }
 
     private void GenerateFarmProfit()
@@ -332,6 +431,14 @@ public sealed class GameTableService
         }
     }
 
+    private void ThrowIfNotPlaying()
+    {
+        if (_currentState != GameTableState.Playing)
+        {
+            throw new Exception("this should never happen");
+        }
+    }
+
     private bool FarmSlotContainsAnimal(FarmCardSlot slot)
     {
         var array = slot
@@ -390,4 +497,21 @@ public sealed class FarmCardSlot
 {
     public int Index;
     public List<DynamicCard> Cards;
+
+    public DynamicCard GetCardOrNull(int index)
+    {
+        if (index >= 0 && index < Cards.Count)
+        {
+            return Cards[index];
+        }
+
+        return null;
+    }
+}
+
+public enum GameTableState
+{
+    Playing,
+    Failed,
+    Success,
 }
