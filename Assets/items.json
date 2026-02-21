@@ -1,0 +1,27 @@
+[
+  {
+    "id": "item_0",
+    "name": "Item 0",
+    "lucky_weight": "90"
+  },
+  {
+    "id": "item_1",
+    "name": "Item 1",
+    "lucky_weight": "10"
+  },
+  {
+    "id": "item_2",
+    "name": "Item 2",
+    "lucky_weight": "1000"
+  },
+  {
+    "id": "item_3",
+    "name": "Item 3",
+    "lucky_weight": ""
+  },
+  {
+    "id": "item_4",
+    "name": "Item 4",
+    "lucky_weight": "1"
+  }
+]
