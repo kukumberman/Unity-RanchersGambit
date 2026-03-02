@@ -2722,6 +2722,7 @@ RectTransform:
   - {fileID: 8300082867153903834}
   - {fileID: 6180597833380601665}
   - {fileID: 4924789320257299692}
+  - {fileID: 7268984681158653532}
   - {fileID: 1345667147943279865}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -2760,6 +2761,7 @@ MonoBehaviour:
   _inventoryCardCollectionParent: {fileID: 4924789320257299692}
   _farmCardCollectionParent: {fileID: 8300082867153903834}
   _farmCardSlotPrefab: {fileID: 6218820531493752026, guid: ad736b91f520d3f43bc6eca7d9d368e5, type: 3}
+  _producableCardsCollection: {fileID: 1751262973770787201}
 --- !u!114 &6430229563332752364
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2772,6 +2774,92 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bc2284c779ea32044bd11ac017b7a467, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FoobarScript
+--- !u!1 &9040142648656518152
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7268984681158653532}
+  - component: {fileID: 1751262973770787201}
+  m_Layer: 5
+  m_Name: '[ProducableCardsCollectionViewUGUI]'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &7268984681158653532
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9040142648656518152}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2612526499147798313}
+  m_Father: {fileID: 488856589123020193}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1751262973770787201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9040142648656518152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a2bbe2c7f78e714b9f5164849c5733c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ProducableCardsCollectionViewUGUI
+  _parent: {fileID: 2612526499147798313}
+  _prefab: {fileID: 466286071044194001, guid: 747c8ad86e7db4e49ac83e1636f06345, type: 3}
+--- !u!1 &9085776258903899765
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2612526499147798313}
+  m_Layer: 5
+  m_Name: '[Vertical] Parent'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2612526499147798313
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9085776258903899765}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7268984681158653532}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 1, y: 1}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -50, y: -75}
+  m_SizeDelta: {x: 150, y: 200}
+  m_Pivot: {x: 1, y: 1}
 --- !u!1001 &649777058158356965
 PrefabInstance:
   m_ObjectHideFlags: 0

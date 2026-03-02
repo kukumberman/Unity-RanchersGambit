@@ -822,6 +822,7 @@ MonoBehaviour:
     - cow
     - cow
     - honeypot
+    - chicken
     TurnsPerCycle: 5
     Cycles:
     - Fee: 50

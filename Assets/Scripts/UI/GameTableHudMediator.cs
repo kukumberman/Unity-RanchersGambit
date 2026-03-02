@@ -21,6 +21,7 @@ public sealed class GameTableHudModel : Observable
     public IReadOnlyList<DynamicCard> ShopCards;
     public IReadOnlyList<DynamicCard> InventoryCards;
     public IReadOnlyList<FarmCardSlot> FarmCards;
+    public IReadOnlyList<DynamicCard> ProducedCards;
 }
 
 public interface IGameTableHudView : IHudWithModel<GameTableHudModel>
@@ -62,6 +63,7 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
             ShopCards = _service.ShopCards,
             InventoryCards = _service.InventoryCards,
             FarmCards = _service.FarmCards,
+            ProducedCards = _service.ProducedCards,
         };
 
         ViewModelInitNumbers();

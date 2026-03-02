@@ -75,6 +75,10 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     [SerializeField]
     private FarmCardSlotViewUGUI _farmCardSlotPrefab;
 
+    [Space]
+    [SerializeField]
+    private ProducableCardsCollectionViewUGUI _producableCardsCollection;
+
     protected override void OnEnable()
     {
         _btnEndTurn.onClick.AddListener(ButtonEndTurnClickHandler);
@@ -108,6 +112,7 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
         SyncShopCards();
         SyncInventoryCards();
         SyncFarmCards();
+        SyncProducableCards();
     }
 
     private void ButtonEndTurnClickHandler()
@@ -248,6 +253,27 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
                 CardModels = modelList,
             };
         }
+    }
+
+    private void SyncProducableCards()
+    {
+        var collectionModel = new ProducableCardsCollectionModel
+        {
+            CardModels = new List<CardViewModel>()
+        };
+
+        for (int i = 0; i < Model.ProducedCards.Count; i++)
+        {
+            var staticCard = Model.CardsCollection.FindById(Model.ProducedCards[i].StaticId);
+
+            var cardModel = new CardViewModel();
+            UpdateCardViewModel(cardModel, staticCard);
+            cardModel.Guid = Model.ProducedCards[i].Id;
+
+            collectionModel.CardModels.Add(cardModel);
+        }
+
+        _producableCardsCollection.Model = collectionModel;
     }
 
     private void Item_OnPurchaseButtonClicked(int index)

@@ -13,6 +13,7 @@ public sealed class GameTableService
     private List<DynamicCard> _cardsForSell;
     private List<DynamicCard> _inventoryCards;
     private List<FarmCardSlot> _farmCards;
+    private List<DynamicCard> _producedCards;
 
     private Random _rngLuckyCards;
     private Random _rngShopCards;
@@ -42,6 +43,7 @@ public sealed class GameTableService
     public IReadOnlyList<DynamicCard> ShopCards => _shopCards;
     public IReadOnlyList<DynamicCard> InventoryCards => _inventoryCards;
     public IReadOnlyList<FarmCardSlot> FarmCards => _farmCards;
+    public IReadOnlyList<DynamicCard> ProducedCards => _producedCards;
 
     public void StartWithSeed(int seed, StaticCardsCollection db, GameTableConfig config)
     {
@@ -56,6 +58,9 @@ public sealed class GameTableService
         _cardsForSell = new();
         _inventoryCards = new();
         _farmCards = new();
+        _producedCards = new();
+
+        new CardValidator(_db).Validate();
 
         for (int i = 0; i < _config.HorizontalAmountOfCardsInFarm; i++)
         {
@@ -355,6 +360,18 @@ public sealed class GameTableService
                 {
                     amount += component.Amount;
                 }
+
+                if (staticCard.TryGetComponent<CardProducesCardEndTurnMono>(out var producable))
+                {
+                    foreach (var id in producable.Ids)
+                    {
+                        var newCard = _db.FindById(id);
+
+                        _producedCards.Add(
+                            new DynamicCard { Id = Guid.NewGuid(), StaticId = newCard.Id, }
+                        );
+                    }
+                }
             }
         }
 
@@ -514,4 +531,49 @@ public enum GameTableState
     Playing,
     Failed,
     Success,
+}
+
+public sealed class CardValidator
+{
+    private readonly StaticCardsCollection _db;
+
+    public CardValidator(StaticCardsCollection db)
+    {
+        _db = db;
+    }
+
+    public void Validate()
+    {
+        ValidateProducables();
+    }
+
+    private void ValidateProducables()
+    {
+        var types = new Type[] { typeof(CardProducesCardEndTurnMono) };
+        var cards = _db.FindAll(types, null);
+
+        foreach (var card in cards)
+        {
+            var component = card.GetComponent<CardProducesCardEndTurnMono>();
+
+            for (int i = 0; i < component.Ids.Count; i++)
+            {
+                string id = component.Ids[i];
+
+                try
+                {
+                    var _ = _db.FindById(id);
+                }
+                catch (KeyNotFoundException)
+                {
+                    Debug.LogErrorFormat(
+                        card.gameObject,
+                        "<b>CardProducesCardEndTurnMono</b> Card with id `{0}` at index {1} not found",
+                        id,
+                        i
+                    );
+                }
+            }
+        }
+    }
 }

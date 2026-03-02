@@ -166,6 +166,67 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
   Amount: 1
+--- !u!1 &3219435198152440244
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3087647054443259522}
+  - component: {fileID: 5686326191512567227}
+  - component: {fileID: 1649711763829656354}
+  m_Layer: 0
+  m_Name: egg
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3087647054443259522
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3219435198152440244}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5272436247265483977}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5686326191512567227
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3219435198152440244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 541851eafea6bd842bb03280e5755476, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
+  Id: egg
+  Sprite: {fileID: 21300000, guid: 016e81f7eb152e3409436aacda6ca4a7, type: 3}
+  Name: Egg
+--- !u!114 &1649711763829656354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3219435198152440244}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardBaseSellPriceMono
+  Amount: 50
 --- !u!1 &4278255782655039743
 GameObject:
   m_ObjectHideFlags: 0
@@ -180,7 +241,7 @@ GameObject:
   - component: {fileID: 5537713443557433768}
   - component: {fileID: 3384595301152194381}
   - component: {fileID: 3184834217655308416}
-  - component: {fileID: 838542591418632259}
+  - component: {fileID: 8615335957162247657}
   m_Layer: 0
   m_Name: cow
   m_TagString: Untagged
@@ -269,7 +330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
---- !u!114 &838542591418632259
+--- !u!114 &8615335957162247657
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -278,10 +339,45 @@ MonoBehaviour:
   m_GameObject: {fileID: 4278255782655039743}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Script: {fileID: 11500000, guid: 754541a8908e59f4b8614fd8eb67658d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
-  Amount: 5
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesCardEndTurnMono
+  Ids:
+  - milk
+  - milk
+--- !u!1 &4287426189677076825
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5272436247265483977}
+  m_Layer: 0
+  m_Name: Producables
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5272436247265483977
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4287426189677076825}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 3087647054443259522}
+  - {fileID: 7848017228407117582}
+  m_Father: {fileID: 2337942261162263648}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &4764524497035536109
 GameObject:
   m_ObjectHideFlags: 0
@@ -412,6 +508,67 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
   Amount: 1
+--- !u!1 &4766801330388566316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7848017228407117582}
+  - component: {fileID: 5198278448127259773}
+  - component: {fileID: 6515055129415822907}
+  m_Layer: 0
+  m_Name: milk
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7848017228407117582
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4766801330388566316}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5272436247265483977}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5198278448127259773
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4766801330388566316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 541851eafea6bd842bb03280e5755476, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
+  Id: milk
+  Sprite: {fileID: 21300000, guid: 3b3ff42a4e1eba34e99df74e575703f6, type: 3}
+  Name: Milk
+--- !u!114 &6515055129415822907
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4766801330388566316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardBaseSellPriceMono
+  Amount: 50
 --- !u!1 &5479918234624752242
 GameObject:
   m_ObjectHideFlags: 0
@@ -676,6 +833,7 @@ Transform:
   m_Children:
   - {fileID: 5882004590208387602}
   - {fileID: 847545243553832775}
+  - {fileID: 5272436247265483977}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3077097158478317923
@@ -855,7 +1013,7 @@ GameObject:
   - component: {fileID: 120667725734188175}
   - component: {fileID: 3072031385767295581}
   - component: {fileID: 3735622684897494485}
-  - component: {fileID: 4111306899469867597}
+  - component: {fileID: 8340264832944029216}
   m_Layer: 0
   m_Name: chicken
   m_TagString: Untagged
@@ -944,7 +1102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
---- !u!114 &4111306899469867597
+--- !u!114 &8340264832944029216
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -953,10 +1111,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 7508826776255830534}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3d020075c276abd4ea86ee9a61cf3917, type: 3}
+  m_Script: {fileID: 11500000, guid: 754541a8908e59f4b8614fd8eb67658d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardProducesMoneyEndTurnMono
-  Amount: 5
+  m_EditorClassIdentifier: Assembly-CSharp::CardProducesCardEndTurnMono
+  Ids:
+  - egg
 --- !u!1 &8805593701366613534
 GameObject:
   m_ObjectHideFlags: 0
