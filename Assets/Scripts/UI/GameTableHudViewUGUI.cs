@@ -44,15 +44,6 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     [SerializeField]
     private Button _btnPickNextLuckyCard;
 
-    [SerializeField]
-    private Button _btnAcceptLuckyCards;
-
-    [SerializeField]
-    private GameObject _luckyFailNotification;
-
-    [SerializeField]
-    private Transform _luckyCardCollectionParent;
-
     [Header("Prefab")]
     [SerializeField]
     private CardViewUGUI _cardPrefab;
@@ -79,18 +70,25 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     [SerializeField]
     private ProducableCardsCollectionViewUGUI _producableCardsCollection;
 
+    [SerializeField]
+    private LuckyCardsCollectionViewUGUI _luckyCardsCollection;
+
     protected override void OnEnable()
     {
         _btnEndTurn.onClick.AddListener(ButtonEndTurnClickHandler);
         _btnPickNextLuckyCard.onClick.AddListener(ButtonPickNextLuckyCardClickHandler);
-        _btnAcceptLuckyCards.onClick.AddListener(ButtonAcceptLuckyCardsClickHandler);
+
+        _luckyCardsCollection.OnSaveButtonClicked += LuckyCardsCollection_OnSaveButtonClicked;
+        _luckyCardsCollection.OnSeekButtonClicked += LuckyCardsCollection_OnSeekButtonClicked;
     }
 
     protected override void OnDisable()
     {
         _btnEndTurn.onClick.RemoveListener(ButtonEndTurnClickHandler);
         _btnPickNextLuckyCard.onClick.RemoveListener(ButtonPickNextLuckyCardClickHandler);
-        _btnAcceptLuckyCards.onClick.RemoveListener(ButtonAcceptLuckyCardsClickHandler);
+
+        _luckyCardsCollection.OnSaveButtonClicked -= LuckyCardsCollection_OnSaveButtonClicked;
+        _luckyCardsCollection.OnSeekButtonClicked -= LuckyCardsCollection_OnSeekButtonClicked;
     }
 
     protected override void OnModelChanged(GameTableHudModel model)
@@ -125,40 +123,39 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
         OnPickNextLuckyCardButtonClicked.SafeInvoke();
     }
 
-    private void ButtonAcceptLuckyCardsClickHandler()
+    private void LuckyCardsCollection_OnSaveButtonClicked()
     {
         OnAcceptLuckyCardsButtonClicked.SafeInvoke();
     }
 
+    private void LuckyCardsCollection_OnSeekButtonClicked()
+    {
+        OnPickNextLuckyCardButtonClicked.SafeInvoke();
+    }
+
     private void SyncLuckyCards()
     {
-        _btnAcceptLuckyCards.gameObject.SetActive(
-            Model.LuckyCards.Count > 0 && !Model.LuckyCardsContainsDuplicates
-        );
+        var collectionModel = new LuckyCardsCollectionModel
+        {
+            CardModels = new List<CardViewModel>(),
+        };
 
-        _luckyFailNotification.SetActive(Model.LuckyCardsContainsDuplicates);
-        _btnPickNextLuckyCard.gameObject.SetActive(!Model.LuckyCardsContainsDuplicates);
-
-        _luckyCardCollectionParent.DestroyChildrens();
+        collectionModel.LuckyCardsContainsDuplicates = Model.LuckyCardsContainsDuplicates;
 
         for (int i = 0; i < Model.LuckyCards.Count; i++)
         {
-            var item = Instantiate(_cardPrefab, _luckyCardCollectionParent);
-
             var staticCard = Model.CardsCollection.FindById(Model.LuckyCards[i].StaticId);
 
             var cardModel = new CardViewModel();
             UpdateCardViewModel(cardModel, staticCard);
             cardModel.Guid = Model.LuckyCards[i].Id;
 
-            item.Model = cardModel;
-
-            var pos = Vector2.zero;
-            pos.y = i * kCardStackVerticalOffet;
-
-            var rt = item.transform as RectTransform;
-            rt.anchoredPosition = pos;
+            collectionModel.CardModels.Add(cardModel);
         }
+
+        _luckyCardsCollection.Model = collectionModel;
+
+        _luckyCardsCollection.gameObject.SetActive(Model.LuckyCards.Count > 0);
     }
 
     private void SyncShopCards()
