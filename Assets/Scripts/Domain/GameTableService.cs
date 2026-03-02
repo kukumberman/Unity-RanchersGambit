@@ -220,15 +220,7 @@ public sealed class GameTableService
 
         var slot = _farmCards[slotIndex];
 
-        if (
-            staticCard.TryGetComponent<CardKindAnimalMono>(out var _)
-            && FarmSlotContainsAnimal(slot)
-        )
-        {
-            return false;
-        }
-
-        if (staticCard.TryGetComponent<CardKindFoodMono>(out var _) && FarmSlotContainsFood(slot))
+        if (slot.Cards.Count >= _config.VerticalAmountOfCardsInFarmSlot)
         {
             return false;
         }
@@ -377,50 +369,6 @@ public sealed class GameTableService
         }
     }
 
-    private void ApplyStarvingAtFarmSlot(FarmCardSlot slot)
-    {
-        var cardsToRemove = new List<DynamicCard>();
-
-        for (int i = slot.Cards.Count - 1; i >= 0; i--)
-        {
-            var card = slot.Cards[i];
-            var staticCard = _db.FindById(card.StaticId);
-
-            if (staticCard.TryGetComponent<CardKindAnimalMono>(out var _))
-            {
-                var prevCard = slot.GetCardOrNull(i - 1);
-
-                var consumed = false;
-
-                if (prevCard != null)
-                {
-                    cardsToRemove.Add(prevCard);
-                    consumed = true;
-                }
-
-                if (!consumed)
-                {
-                    var nextCard = slot.GetCardOrNull(i + 1);
-                    if (nextCard != null)
-                    {
-                        cardsToRemove.Add(nextCard);
-                        consumed = true;
-                    }
-                }
-
-                if (!consumed)
-                {
-                    cardsToRemove.Add(card);
-                }
-            }
-        }
-
-        foreach (var item in cardsToRemove)
-        {
-            slot.Cards.Remove(item);
-        }
-    }
-
     private void GenerateFarmProfit()
     {
         int amount = 0;
@@ -482,6 +430,98 @@ public sealed class GameTableService
         _cardsForSell.Clear();
 
         _money += amount;
+    }
+
+    private bool IsAnimal(DynamicCard card, out CardKindAnimalMono animal)
+    {
+        return _db.FindById(card.StaticId).TryGetComponent(out animal);
+    }
+
+    private bool IsFood(DynamicCard card)
+    {
+        return _db.FindById(card.StaticId).TryGetComponent<CardKindFoodMono>(out var _);
+    }
+
+    private void ApplyStarvingAtFarmSlot(FarmCardSlot slot)
+    {
+        // Herbivore eats CardKindFoodMono (if present) or dies
+        // Predator eats Herbivore (if present) or eats Predator (if present) or dies
+
+        var foods = slot.Cards.Where(x => IsFood(x)).Reverse().ToList();
+        var animals = slot.Cards.Where(x => IsAnimal(x, out var _)).Reverse().ToList();
+
+        var result = new List<DynamicCard>();
+
+        var visited = new HashSet<Guid>();
+
+        foreach (var card in (slot.Cards as IEnumerable<DynamicCard>).Reverse())
+        {
+            var survived = false;
+
+            if (visited.Contains(card.Id))
+            {
+                continue;
+            }
+
+            visited.Add(card.Id);
+
+            var staticCard = _db.FindById(card.StaticId);
+
+            if (staticCard.TryGetComponent<CardKindAnimalMono>(out var animal))
+            {
+                if (animal.AnimalType == AnimalType.Herbivore)
+                {
+                    if (foods.Count > 0)
+                    {
+                        var food = foods[0];
+                        foods.RemoveAt(0);
+                        visited.Add(food.Id);
+                        survived = true;
+                    }
+                }
+                else if (animal.AnimalType == AnimalType.Predator)
+                {
+                    var herbivore = animals.FirstOrDefault(x =>
+                        IsAnimal(x, out var temp) && temp.AnimalType == AnimalType.Herbivore
+                    );
+
+                    if (herbivore != null)
+                    {
+                        animals.Remove(herbivore);
+                        visited.Add(herbivore.Id);
+                        survived = true;
+                    }
+                    else
+                    {
+                        var otherPredator = animals.FirstOrDefault(x =>
+                            IsAnimal(x, out var temp)
+                            && x != card
+                            && temp.AnimalType == AnimalType.Predator
+                        );
+
+                        if (otherPredator != null)
+                        {
+                            animals.Remove(otherPredator);
+                            visited.Add(otherPredator.Id);
+                            survived = true;
+                        }
+                    }
+                }
+            }
+            else
+            {
+                survived = true;
+            }
+
+            if (survived)
+            {
+                result.Add(card);
+            }
+        }
+
+        slot.Cards.Clear();
+        result.Reverse();
+        slot.Cards.AddRange(result);
     }
 
     private void SyncSomething()
@@ -556,26 +596,6 @@ public sealed class GameTableService
     private void ConsumeLuckyAttempt()
     {
         _remainingLuckyAttempts -= 1;
-    }
-
-    private bool FarmSlotContainsAnimal(FarmCardSlot slot)
-    {
-        var array = slot
-            .Cards.Select(x => _db.FindById(x.StaticId))
-            .Where(x => x.TryGetComponent<CardKindAnimalMono>(out var _))
-            .ToArray();
-
-        return array.Length > 0;
-    }
-
-    private bool FarmSlotContainsFood(FarmCardSlot slot)
-    {
-        var array = slot
-            .Cards.Select(x => _db.FindById(x.StaticId))
-            .Where(x => x.TryGetComponent<CardKindFoodMono>(out var _))
-            .ToArray();
-
-        return array.Length > 0;
     }
 
     private MarketOverstockType GetCurrentOverstockType(string staticCardId)

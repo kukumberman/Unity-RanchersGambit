@@ -560,6 +560,7 @@ MonoBehaviour:
     StartMoney: 100
     AmountOfCardsInShopPerTurn: 5
     HorizontalAmountOfCardsInFarm: 10
+    VerticalAmountOfCardsInFarmSlot: 10
     LuckyAttemptsPerTurn: 1
     MarketSurplus:
       AmountBeforeOverstock: 1
@@ -819,12 +820,15 @@ MonoBehaviour:
     StartMoney: 1000
     AmountOfCardsInShopPerTurn: 5
     HorizontalAmountOfCardsInFarm: 10
+    VerticalAmountOfCardsInFarmSlot: 5
     LuckyAttemptsPerTurn: 1
     MarketSurplus:
       AmountBeforeOverstock: 1
       MultiplierA: 0.7
       MultiplierB: 0.1
     StarterInventoryCardIds:
+    - wolf
+    - lion
     - corn
     - wheat
     - corn
@@ -838,7 +842,7 @@ MonoBehaviour:
     - cow
     - honeypot
     - chicken
-    TurnsPerCycle: 5
+    TurnsPerCycle: 1
     Cycles:
     - Fee: 50
     - Fee: 100

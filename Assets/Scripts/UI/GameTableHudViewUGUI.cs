@@ -291,9 +291,9 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
 
     private string GetCardDescription(StaticCardMono staticCard)
     {
-        if (staticCard.TryGetComponent<CardKindAnimalMono>(out var _))
+        if (staticCard.TryGetComponent<CardKindAnimalMono>(out var animal))
         {
-            s_Sb.AppendLine("Animal");
+            s_Sb.AppendLine(animal.AnimalType.ToString());
         }
 
         if (staticCard.TryGetComponent<CardKindFoodMono>(out var _))

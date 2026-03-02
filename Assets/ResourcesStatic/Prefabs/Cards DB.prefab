@@ -330,6 +330,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+  AnimalType: 0
 --- !u!114 &8615335957162247657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -378,6 +379,67 @@ Transform:
   - {fileID: 7848017228407117582}
   m_Father: {fileID: 2337942261162263648}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &4542839802505350059
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 799735164252234288}
+  - component: {fileID: 8038464982654699526}
+  - component: {fileID: 2630111116085926818}
+  m_Layer: 0
+  m_Name: lion
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &799735164252234288
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4542839802505350059}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6725558474492123873}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8038464982654699526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4542839802505350059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 541851eafea6bd842bb03280e5755476, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
+  Id: lion
+  Sprite: {fileID: 21300000, guid: 8a8eab5a0249abc4aab6616d7f5f2ef7, type: 3}
+  Name: Lion
+--- !u!114 &2630111116085926818
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4542839802505350059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+  AnimalType: 1
 --- !u!1 &4764524497035536109
 GameObject:
   m_ObjectHideFlags: 0
@@ -569,6 +631,39 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardBaseSellPriceMono
   Amount: 50
+--- !u!1 &4773206941729837228
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6725558474492123873}
+  m_Layer: 0
+  m_Name: Predator
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6725558474492123873
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4773206941729837228}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1121779810602733912}
+  - {fileID: 799735164252234288}
+  m_Father: {fileID: 2337942261162263648}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5479918234624752242
 GameObject:
   m_ObjectHideFlags: 0
@@ -834,6 +929,7 @@ Transform:
   - {fileID: 5882004590208387602}
   - {fileID: 847545243553832775}
   - {fileID: 5272436247265483977}
+  - {fileID: 6725558474492123873}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &3077097158478317923
@@ -883,6 +979,67 @@ Transform:
   - {fileID: 221445529949119868}
   m_Father: {fileID: 2337942261162263648}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6672733937909783126
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1121779810602733912}
+  - component: {fileID: 6429830253918856471}
+  - component: {fileID: 5338368006636936786}
+  m_Layer: 0
+  m_Name: wolf
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1121779810602733912
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6672733937909783126}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6725558474492123873}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6429830253918856471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6672733937909783126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 541851eafea6bd842bb03280e5755476, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
+  Id: wolf
+  Sprite: {fileID: 21300000, guid: 80acdb75aae014842b5a47235866f2ef, type: 3}
+  Name: Wolf
+--- !u!114 &5338368006636936786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6672733937909783126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+  AnimalType: 1
 --- !u!1 &6920062226407809131
 GameObject:
   m_ObjectHideFlags: 0
@@ -986,6 +1143,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+  AnimalType: 0
 --- !u!114 &3551913286279092379
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1102,6 +1260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+  AnimalType: 0
 --- !u!114 &8340264832944029216
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1219,6 +1378,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+  AnimalType: 0
 --- !u!114 &76739547365642667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1335,6 +1495,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a389b7572e5b91e47957d65cc84629e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardKindAnimalMono
+  AnimalType: 0
 --- !u!114 &2851946778944601053
 MonoBehaviour:
   m_ObjectHideFlags: 0
