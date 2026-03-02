@@ -561,6 +561,10 @@ MonoBehaviour:
     AmountOfCardsInShopPerTurn: 5
     HorizontalAmountOfCardsInFarm: 10
     LuckyAttemptsPerTurn: 1
+    MarketSurplus:
+      AmountBeforeOverstock: 1
+      MultiplierA: 0.7
+      MultiplierB: 0.1
     StarterInventoryCardIds: []
     TurnsPerCycle: 5
     Cycles:
@@ -812,14 +816,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameTableConfigProviderMono
   _config:
-    StartMoney: 100
+    StartMoney: 1000
     AmountOfCardsInShopPerTurn: 5
     HorizontalAmountOfCardsInFarm: 10
     LuckyAttemptsPerTurn: 1
+    MarketSurplus:
+      AmountBeforeOverstock: 1
+      MultiplierA: 0.7
+      MultiplierB: 0.1
     StarterInventoryCardIds:
     - corn
     - wheat
     - corn
+    - cow
+    - cow
+    - cow
+    - cow
+    - cow
     - cow
     - cow
     - cow
@@ -830,6 +843,7 @@ MonoBehaviour:
     - Fee: 50
     - Fee: 100
     - Fee: 150
+    - Fee: 200
 --- !u!1 &2053505252
 GameObject:
   m_ObjectHideFlags: 0

@@ -289,7 +289,7 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
 
     private static readonly StringBuilder s_Sb = new StringBuilder(256);
 
-    private static string GetCardDescription(StaticCardMono staticCard)
+    private string GetCardDescription(StaticCardMono staticCard)
     {
         if (staticCard.TryGetComponent<CardKindAnimalMono>(out var _))
         {
@@ -303,7 +303,16 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
 
         if (staticCard.TryGetComponent<CardSellPriceMono>(out var sell))
         {
-            s_Sb.AppendLine(string.Format("Sells for {0}", sell.Amount));
+            var priceInfo = Model.FuncPriceConverter(sell);
+            s_Sb.AppendLine(
+                priceInfo.OverstockType == MarketOverstockType.None
+                    ? string.Format("Sells for {0}", priceInfo.ResultingPrice)
+                    : string.Format(
+                        "Sells for {0} ({1})",
+                        priceInfo.ResultingPrice,
+                        priceInfo.OverstockType
+                    )
+            );
         }
 
         if (staticCard.TryGetComponent<CardProducesMoneyEndTurnMono>(out var endTurn))

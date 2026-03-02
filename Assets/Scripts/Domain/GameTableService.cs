@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Debug = UnityEngine.Debug;
+using Mathf = UnityEngine.Mathf;
 
 public sealed class GameTableService
 {
@@ -14,6 +15,10 @@ public sealed class GameTableService
     private List<DynamicCard> _inventoryCards;
     private List<FarmCardSlot> _farmCards;
     private List<DynamicCard> _producedCards;
+
+    private Dictionary<string, int> _mapStaticIdToSellCountPerTurn;
+    private Dictionary<string, int> _mapStaticIdToSellCountPerCycle;
+    private Dictionary<string, MarketOverstockType> _mapStaticIdToOverstock;
 
     private Random _rngLuckyCards;
     private Random _rngShopCards;
@@ -61,6 +66,10 @@ public sealed class GameTableService
         _inventoryCards = new();
         _farmCards = new();
         _producedCards = new();
+
+        _mapStaticIdToSellCountPerTurn = new();
+        _mapStaticIdToSellCountPerCycle = new();
+        _mapStaticIdToOverstock = new();
 
         new CardValidator(_db).Validate();
 
@@ -233,6 +242,53 @@ public sealed class GameTableService
         return true;
     }
 
+    private void PerTurnUpdateMarketPrices()
+    {
+        foreach (var kvp in _mapStaticIdToSellCountPerTurn)
+        {
+            var amountThesholdReached = kvp.Value > _config.MarketSurplus.AmountBeforeOverstock;
+
+            var currentOverstock = GetCurrentOverstockType(kvp.Key);
+
+            if (amountThesholdReached)
+            {
+                if (currentOverstock == MarketOverstockType.None)
+                {
+                    _mapStaticIdToOverstock[kvp.Key] = MarketOverstockType.A;
+                }
+                else if (currentOverstock == MarketOverstockType.A)
+                {
+                    _mapStaticIdToOverstock[kvp.Key] = MarketOverstockType.B;
+                }
+            }
+        }
+
+        _mapStaticIdToSellCountPerTurn.Clear();
+    }
+
+    private void PerCycleUpdateMarketPrices()
+    {
+        var listOfIdsToReset = new List<string>();
+
+        foreach (var kvp in _mapStaticIdToOverstock)
+        {
+            if (
+                !_mapStaticIdToSellCountPerCycle.ContainsKey(kvp.Key)
+                && kvp.Value != MarketOverstockType.None
+            )
+            {
+                listOfIdsToReset.Add(kvp.Key);
+            }
+        }
+
+        foreach (var id in listOfIdsToReset)
+        {
+            _mapStaticIdToOverstock[id] = MarketOverstockType.None;
+        }
+
+        _mapStaticIdToSellCountPerCycle.Clear();
+    }
+
     private void TurnStarted()
     {
         // 1. Фаза прибутку. Нарахування золота за всі активні карти на фермі, а також за рослини, що були переміщені заздалегідь до ларьку.
@@ -240,6 +296,9 @@ public sealed class GameTableService
         SellCards();
 
         // 2. Фаза автоматичного врожаю. Поява нових карт ресурсів в інвентарі.
+
+
+        PerTurnUpdateMarketPrices();
     }
 
     public void EndTurn()
@@ -279,6 +338,8 @@ public sealed class GameTableService
 
             _remainingTurns = _config.TurnsPerCycle;
             _currentFee = _config.Cycles[_cycleIndex].Fee;
+
+            PerCycleUpdateMarketPrices();
         }
 
         _remainingLuckyAttempts = _config.LuckyAttemptsPerTurn;
@@ -396,6 +457,17 @@ public sealed class GameTableService
     {
         var amount = CalculateSellProfit();
 
+        foreach (var card in _cardsForSell)
+        {
+            var staticCard = _db.FindById(card.StaticId);
+
+            _mapStaticIdToSellCountPerTurn.TryGetValue(staticCard.Id, out var perTurnCount);
+            _mapStaticIdToSellCountPerTurn[staticCard.Id] = perTurnCount + 1;
+
+            _mapStaticIdToSellCountPerCycle.TryGetValue(staticCard.Id, out var perCycleCount);
+            _mapStaticIdToSellCountPerCycle[staticCard.Id] = perCycleCount + 1;
+        }
+
         _cardsForSell.Clear();
 
         _money += amount;
@@ -495,6 +567,51 @@ public sealed class GameTableService
         return array.Length > 0;
     }
 
+    private MarketOverstockType GetCurrentOverstockType(string staticCardId)
+    {
+        if (!_mapStaticIdToOverstock.ContainsKey(staticCardId))
+        {
+            _mapStaticIdToOverstock.Add(staticCardId, MarketOverstockType.None);
+        }
+
+        return _mapStaticIdToOverstock[staticCardId];
+    }
+
+    public CardPriceInfo CalculatePriceInfo(CardSellPriceMono component)
+    {
+        var staticCard = component.GetComponent<StaticCardMono>();
+
+        var overstockType = GetCurrentOverstockType(staticCard.Id);
+
+        if (overstockType == MarketOverstockType.A)
+        {
+            return new CardPriceInfo
+            {
+                OverstockType = MarketOverstockType.A,
+                ResultingPrice = Mathf.CeilToInt(
+                    component.Amount * _config.MarketSurplus.MultiplierA
+                ),
+            };
+        }
+
+        if (overstockType == MarketOverstockType.B)
+        {
+            return new CardPriceInfo
+            {
+                OverstockType = MarketOverstockType.B,
+                ResultingPrice = Mathf.CeilToInt(
+                    component.Amount * _config.MarketSurplus.MultiplierB
+                ),
+            };
+        }
+
+        return new CardPriceInfo
+        {
+            OverstockType = MarketOverstockType.None,
+            ResultingPrice = component.Amount
+        };
+    }
+
     public int CalculateSellProfit()
     {
         int amount = 0;
@@ -505,7 +622,8 @@ public sealed class GameTableService
 
             if (staticCard.TryGetComponent<CardSellPriceMono>(out var sell))
             {
-                amount += sell.Amount;
+                var priceInfo = CalculatePriceInfo(sell);
+                amount += priceInfo.ResultingPrice;
             }
             else
             {
@@ -550,6 +668,19 @@ public enum GameTableState
     Playing,
     Failed,
     Success,
+}
+
+public enum MarketOverstockType
+{
+    None,
+    A,
+    B,
+}
+
+public struct CardPriceInfo
+{
+    public MarketOverstockType OverstockType;
+    public int ResultingPrice;
 }
 
 public sealed class CardValidator
