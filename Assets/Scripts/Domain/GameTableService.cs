@@ -296,7 +296,7 @@ public sealed class GameTableService
         SellCards();
 
         // 2. Фаза автоматичного врожаю. Поява нових карт ресурсів в інвентарі.
-
+        GenerateProducableProfit();
 
         PerTurnUpdateMarketPrices();
     }
@@ -435,6 +435,19 @@ public sealed class GameTableService
                 {
                     amount += component.Amount;
                 }
+            }
+        }
+
+        _money += amount;
+    }
+
+    private void GenerateProducableProfit()
+    {
+        foreach (var slot in _farmCards)
+        {
+            foreach (var card in slot.Cards)
+            {
+                var staticCard = _db.FindById(card.StaticId);
 
                 if (staticCard.TryGetComponent<CardProducesCardEndTurnMono>(out var producable))
                 {
@@ -449,8 +462,6 @@ public sealed class GameTableService
                 }
             }
         }
-
-        _money += amount;
     }
 
     private void SellCards()
