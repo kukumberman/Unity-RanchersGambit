@@ -29,6 +29,7 @@ public sealed class GameTableService
     private int _remainingDebt;
     private int _currentFee;
     private int _remainingTurns;
+    private int _remainingLuckyAttempts;
 
     private GameTableState _currentState;
     private int _cycleIndex;
@@ -38,6 +39,7 @@ public sealed class GameTableService
     public int CurrentFee => _currentFee;
     public int RemainingTurns => _remainingTurns;
     public GameTableState CurrentState => _currentState;
+    public bool LuckyAttemptAvailable => _remainingLuckyAttempts > 0;
 
     public IReadOnlyList<DynamicCard> LuckyCards => _luckyCards;
     public IReadOnlyList<DynamicCard> ShopCards => _shopCards;
@@ -84,6 +86,7 @@ public sealed class GameTableService
         _remainingDebt = _totalDebt;
         _remainingTurns = _config.TurnsPerCycle;
         _currentFee = _config.Cycles[_cycleIndex].Fee;
+        _remainingLuckyAttempts = _config.LuckyAttemptsPerTurn;
 
         InitLuckyCards();
         InitShopCards();
@@ -93,6 +96,11 @@ public sealed class GameTableService
 
     public PickLuckyCardResult PickNextLuckyCard()
     {
+        if (_remainingLuckyAttempts == 0)
+        {
+            throw new InvalidOperationException("this should never happen");
+        }
+
         var randomizedStaticCard = _weightedRandomLuckyCards.Next().GetComponent<StaticCardMono>();
 
         var newCard = new DynamicCard { Id = Guid.NewGuid(), StaticId = randomizedStaticCard.Id, };
@@ -104,6 +112,8 @@ public sealed class GameTableService
         if (containsDuplicates)
         {
             _luckyCards.Clear();
+
+            ConsumeLuckyAttempt();
         }
 
         return new PickLuckyCardResult { Card = newCard, ContainsDuplicates = containsDuplicates, };
@@ -118,6 +128,8 @@ public sealed class GameTableService
 
         _inventoryCards.AddRange(_luckyCards);
         _luckyCards.Clear();
+
+        ConsumeLuckyAttempt();
 
         SyncSomething();
     }
@@ -268,6 +280,8 @@ public sealed class GameTableService
             _remainingTurns = _config.TurnsPerCycle;
             _currentFee = _config.Cycles[_cycleIndex].Fee;
         }
+
+        _remainingLuckyAttempts = _config.LuckyAttemptsPerTurn;
 
         TurnStarted();
 
@@ -454,6 +468,11 @@ public sealed class GameTableService
         {
             throw new Exception("this should never happen");
         }
+    }
+
+    private void ConsumeLuckyAttempt()
+    {
+        _remainingLuckyAttempts -= 1;
     }
 
     private bool FarmSlotContainsAnimal(FarmCardSlot slot)

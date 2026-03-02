@@ -17,6 +17,7 @@ public sealed class GameTableHudModel : Observable
     public int CurrentFee;
     public int RemainingTurns;
     public bool LuckyCardsContainsDuplicates;
+    public bool LuckyAttemptAvailable;
     public List<DynamicCard> LuckyCards;
     public IReadOnlyList<DynamicCard> ShopCards;
     public IReadOnlyList<DynamicCard> InventoryCards;
@@ -130,6 +131,7 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         _viewModel.RemainingDebt = _service.RemainingDebt;
         _viewModel.RemainingTurns = _service.RemainingTurns;
         _viewModel.CurrentFee = _service.CurrentFee;
+        _viewModel.LuckyAttemptAvailable = _service.LuckyAttemptAvailable;
     }
 
     private bool _isLuckyBusy = false;
@@ -161,6 +163,7 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         }
 
         _viewModel.LuckyCardsContainsDuplicates = false;
+        _viewModel.LuckyAttemptAvailable = _service.LuckyAttemptAvailable;
         _viewModel.SetChanged();
 
         _isLuckyBusy = false;

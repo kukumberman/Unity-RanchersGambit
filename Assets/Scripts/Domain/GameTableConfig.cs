@@ -7,6 +7,7 @@ public sealed class GameTableConfig
     public int StartMoney;
     public int AmountOfCardsInShopPerTurn;
     public int HorizontalAmountOfCardsInFarm;
+    public int LuckyAttemptsPerTurn;
     public List<string> StarterInventoryCardIds;
     public int TurnsPerCycle;
     public GameCycle[] Cycles;

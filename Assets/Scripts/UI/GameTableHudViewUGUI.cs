@@ -93,6 +93,8 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
 
     protected override void OnModelChanged(GameTableHudModel model)
     {
+        _btnPickNextLuckyCard.gameObject.SetActive(model.LuckyAttemptAvailable);
+
         _txtMoney.text = string.Format("Money: {0}", model.Money);
         _txtSellProfit.text = string.Format("Sell profit: {0}", model.SellProfit);
         _txtRemainingDebt.text = string.Format("Remaining debt: {0}", model.RemainingDebt);

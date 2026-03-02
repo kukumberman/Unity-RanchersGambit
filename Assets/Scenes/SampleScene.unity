@@ -560,6 +560,7 @@ MonoBehaviour:
     StartMoney: 100
     AmountOfCardsInShopPerTurn: 5
     HorizontalAmountOfCardsInFarm: 10
+    LuckyAttemptsPerTurn: 1
     StarterInventoryCardIds: []
     TurnsPerCycle: 5
     Cycles:
@@ -814,6 +815,7 @@ MonoBehaviour:
     StartMoney: 100
     AmountOfCardsInShopPerTurn: 5
     HorizontalAmountOfCardsInFarm: 10
+    LuckyAttemptsPerTurn: 1
     StarterInventoryCardIds:
     - corn
     - wheat
