@@ -9,8 +9,8 @@ public sealed class DraggableCardManager : MonoBehaviour
 {
     private bool _isDragging = false;
     private GameObject _draggableObject;
-    private Vector2 _offset;
-    private Vector2 _originalPosition;
+    private Vector3 _offset;
+    private Vector3 _originalPosition;
 
     private Vector2 _currentMousePosition;
 
@@ -19,12 +19,27 @@ public sealed class DraggableCardManager : MonoBehaviour
 
     private DropCardReceiver _currentItem;
 
+    private Canvas _canvas;
+    private Camera _camera;
+
+    private void Awake()
+    {
+        _canvas = GetComponentInParent<Canvas>();
+        _camera = _canvas.worldCamera;
+
+        if (_canvas.renderMode == RenderMode.WorldSpace && _camera == null)
+        {
+            Debug.LogError("Camera is required when RenderMode is WorldSpace");
+        }
+    }
+
     private void Update()
     {
         if (_isDragging)
         {
             var position = Mouse.current.position.value;
-            _draggableObject.transform.position = position + _offset;
+            var worldPosition = ScreenToWorld(position) + _offset;
+            _draggableObject.transform.position = worldPosition;
 
             var distance = Vector2.Distance(position, _currentMousePosition);
 
@@ -102,7 +117,8 @@ public sealed class DraggableCardManager : MonoBehaviour
         _draggableObject = evt.pointerDrag;
         _originalPosition = _draggableObject.transform.position;
 
-        _offset = _draggableObject.transform.position - (Vector3)evt.position;
+        var cursorWorldPosition = ScreenToWorld(evt.position);
+        _offset = _draggableObject.transform.position - cursorWorldPosition;
 
         _currentMousePosition = evt.position;
 
@@ -145,5 +161,17 @@ public sealed class DraggableCardManager : MonoBehaviour
     private void RestorePosition()
     {
         _draggableObject.transform.position = _originalPosition;
+    }
+
+    private Vector3 ScreenToWorld(Vector3 screenPosition)
+    {
+        RectTransformUtility.ScreenPointToWorldPointInRectangle(
+            _canvas.transform as RectTransform,
+            screenPosition,
+            _camera,
+            out var worldPoint
+        );
+
+        return worldPoint;
     }
 }
