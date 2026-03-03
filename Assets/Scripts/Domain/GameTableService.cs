@@ -447,6 +447,11 @@ public sealed class GameTableService
         // Herbivore eats CardKindFoodMono (if present) or dies
         // Predator eats Herbivore (if present) or eats Predator (if present) or dies
 
+        if (slot.Cards.Count == 0)
+        {
+            return;
+        }
+
         var foods = slot.Cards.Where(x => IsFood(x)).Reverse().ToList();
         var animals = slot.Cards.Where(x => IsAnimal(x, out var _)).Reverse().ToList();
 
@@ -507,10 +512,18 @@ public sealed class GameTableService
                         }
                     }
                 }
+
+                animals.Remove(card);
+            }
+            else if (staticCard.TryGetComponent<CardKindFoodMono>(out var _))
+            {
+                survived = true;
+
+                foods.Remove(card);
             }
             else
             {
-                survived = true;
+                throw new InvalidOperationException("this should never happen");
             }
 
             if (survived)
