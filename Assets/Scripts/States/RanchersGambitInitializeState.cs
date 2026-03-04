@@ -1,3 +1,4 @@
+using Game.Core.UI;
 using Game.Domain;
 using Game.Enums;
 using Game.Managers;
@@ -10,6 +11,9 @@ namespace Root.States
 {
     public sealed class RanchersGambitInitializeState : GameState
     {
+        [Inject]
+        private GameView2 _gameView2;
+
         [Inject]
         private RanchersGambitStartBehaviour _game;
 
@@ -42,6 +46,10 @@ namespace Root.States
             hudManagerContainer.Active = hudManagerContainer.UGUI;
             hudManagerContainer.Active.Orientation = HudOrientation.Default;
 
+            _context.InstallByName(
+                "HudManager_UGUI_WorldSpace",
+                new HudManager(new HudFactoryUGUI(_gameView2.CanvasWorldSpace))
+            );
             _context.Install(hudManagerContainer);
             _context.Install(hudManagerContainer.Active);
 

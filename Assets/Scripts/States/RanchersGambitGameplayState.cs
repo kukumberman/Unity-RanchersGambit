@@ -14,6 +14,9 @@ namespace Root.States
         [Inject]
         private HudManager _hudManager;
 
+        [Inject("HudManager_UGUI_WorldSpace")]
+        private HudManager _hudManagerWorldSpace;
+
         [Inject]
         private StaticCardsCollection _cardsCollection;
 
@@ -22,8 +25,12 @@ namespace Root.States
 
         private GameTableService _service;
 
+        private HudManager _preferredHudManager;
+
         public override void Initialize()
         {
+            _preferredHudManager = _game.UseWorldSpaceCanvas ? _hudManagerWorldSpace : _hudManager;
+
             _cardsCollection.Setup();
 
             _service = new GameTableService();
@@ -34,7 +41,7 @@ namespace Root.States
 
             _service.StartWithSeed(seed, _cardsCollection, _game.GameTableConfig);
 
-            _hudManager.ShowAdditional<GameTableHudMediator>();
+            _preferredHudManager.ShowAdditional<GameTableHudMediator>();
 
             _hudManager.ShowAdditional<GameplayHudMediator>();
         }
@@ -43,7 +50,7 @@ namespace Root.States
         {
             _hudManager.HideAdditional<GameplayHudMediator>();
 
-            _hudManager.HideAdditional<GameTableHudMediator>();
+            _preferredHudManager.HideAdditional<GameTableHudMediator>();
         }
     }
 }

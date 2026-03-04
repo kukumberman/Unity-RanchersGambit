@@ -28,6 +28,8 @@ namespace Root
         [SerializeField]
         private GameTableConfigProviderMono _configProviderProd;
 
+        public bool UseWorldSpaceCanvas;
+
         public bool OverrideInitialState => Application.isEditor ? _overrideInitialState : false;
 
         public StateType InitialState => _initialState;

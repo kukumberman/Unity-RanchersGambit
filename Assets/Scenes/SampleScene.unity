@@ -129,6 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 205142760}
   - component: {fileID: 205142759}
+  - component: {fileID: 205142761}
   - component: {fileID: 205142758}
   - component: {fileID: 205142757}
   m_Layer: 0
@@ -157,6 +158,7 @@ MonoBehaviour:
   _initialSeed: 0
   _configProviderDev: {fileID: 1749885164}
   _configProviderProd: {fileID: 786831865}
+  UseWorldSpaceCanvas: 1
 --- !u!114 &205142758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -186,7 +188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Kukumberman.CoreTemplate::Game.UI.GameView
   Camera: {fileID: 330585545}
-  Canvas: {fileID: 1164879401}
+  Canvas: {fileID: 2053505255}
   Document: {fileID: 0}
 --- !u!4 &205142760
 Transform:
@@ -203,6 +205,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &205142761
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 205142756}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ae688917fc7421b4b9e136a5aed85f42, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameView2
+  CanvasWorldSpace: {fileID: 1164879401}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
