@@ -8,7 +8,7 @@ public sealed class ShopCardViewModel : Observable
 {
     public int Index;
     public CardViewModel CardModel;
-    public int Price;
+    public CardPriceInfo PriceInfo;
     public bool EnoughMoney;
 }
 
@@ -47,12 +47,21 @@ public sealed class ShopCardViewUGUI : BehaviourWithModel<ShopCardViewModel>
         _card.gameObject.SetActive(active);
         _btnPurchase.gameObject.SetActive(active);
 
-        _txtPrice.text = string.Format("{0}", model.Price);
+        _txtPrice.text = GetPriceText();
         _txtPrice.color = model.EnoughMoney ? Color.black : Color.red;
     }
 
     private void ButtonPurchaseClickHandler()
     {
         OnPurchaseButtonClicked.SafeInvoke(Model.Index);
+    }
+
+    private string GetPriceText()
+    {
+        var priceInfo = Model.PriceInfo;
+
+        return priceInfo.OverstockType == MarketOverstockType.None
+            ? string.Format("{0}", priceInfo.ResultingPrice)
+            : string.Format("{0} ({1})", priceInfo.ResultingPrice, priceInfo.OverstockType);
     }
 }

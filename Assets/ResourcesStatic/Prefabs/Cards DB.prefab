@@ -1149,7 +1149,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ae334cb7cb8d044da4110087d0b264a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardShopRandomChanceMono
-  Amount: 1000
+  Amount: 10000
 --- !u!114 &3735622684897494485
 MonoBehaviour:
   m_ObjectHideFlags: 0

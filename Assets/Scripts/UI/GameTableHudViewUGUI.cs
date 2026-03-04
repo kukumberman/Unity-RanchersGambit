@@ -176,7 +176,11 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
                 {
                     Index = i,
                     CardModel = null,
-                    Price = 0,
+                    PriceInfo = new CardPriceInfo
+                    {
+                        OverstockType = MarketOverstockType.None,
+                        ResultingPrice = 0
+                    },
                     EnoughMoney = false,
                 };
 
@@ -186,7 +190,7 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
             var staticCard = Model.CardsCollection.FindById(Model.ShopCards[i].StaticId);
 
             var priceComponent = staticCard.GetComponent<CardShopPurchasePriceMono>();
-            var price = priceComponent.Amount;
+            var priceInfo = Model.FuncPurchasePriceConverter(priceComponent);
 
             var cardModel = new CardViewModel();
             UpdateCardViewModel(cardModel, staticCard);
@@ -195,9 +199,9 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
             item.Model = new ShopCardViewModel
             {
                 Index = i,
-                Price = price,
+                PriceInfo = priceInfo,
                 CardModel = cardModel,
-                EnoughMoney = Model.Money >= price,
+                EnoughMoney = Model.Money >= priceInfo.ResultingPrice,
             };
         }
     }
@@ -303,7 +307,7 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
 
         if (staticCard.TryGetComponent<CardSellPriceMono>(out var sell))
         {
-            var priceInfo = Model.FuncPriceConverter(sell);
+            var priceInfo = Model.FuncSellPriceConverter(sell);
             s_Sb.AppendLine(
                 priceInfo.OverstockType == MarketOverstockType.None
                     ? string.Format("Sells for {0}", priceInfo.ResultingPrice)

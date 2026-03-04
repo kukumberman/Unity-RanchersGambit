@@ -24,7 +24,8 @@ public sealed class GameTableHudModel : Observable
     public IReadOnlyList<FarmCardSlot> FarmCards;
     public IReadOnlyList<DynamicCard> ProducedCards;
 
-    public Func<CardSellPriceMono, CardPriceInfo> FuncPriceConverter;
+    public Func<CardSellPriceMono, CardPriceInfo> FuncSellPriceConverter;
+    public Func<CardShopPurchasePriceMono, CardPriceInfo> FuncPurchasePriceConverter;
 }
 
 public interface IGameTableHudView : IHudWithModel<GameTableHudModel>
@@ -67,7 +68,8 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
             InventoryCards = _service.InventoryCards,
             FarmCards = _service.FarmCards,
             ProducedCards = _service.ProducedCards,
-            FuncPriceConverter = _service.CalculatePriceInfo,
+            FuncSellPriceConverter = _service.CalculateSellPriceInfo,
+            FuncPurchasePriceConverter = _service.CalculatePurchasePriceInfo,
         };
 
         ViewModelInitNumbers();

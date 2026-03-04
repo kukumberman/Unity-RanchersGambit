@@ -16,6 +16,7 @@ public sealed class GameTableService
     private List<FarmCardSlot> _farmCards;
     private List<DynamicCard> _producedCards;
 
+    private Dictionary<MarketOverstockType, float> _mapOverstockTypeToPriceMultiplier;
     private Dictionary<string, int> _mapStaticIdToSellCountPerTurn;
     private Dictionary<string, int> _mapStaticIdToSellCountPerCycle;
     private Dictionary<string, MarketOverstockType> _mapStaticIdToOverstock;
@@ -67,6 +68,12 @@ public sealed class GameTableService
         _farmCards = new();
         _producedCards = new();
 
+        _mapOverstockTypeToPriceMultiplier = new()
+        {
+            { MarketOverstockType.None, 1f },
+            { MarketOverstockType.A, _config.MarketSurplus.MultiplierA },
+            { MarketOverstockType.B, _config.MarketSurplus.MultiplierB },
+        };
         _mapStaticIdToSellCountPerTurn = new();
         _mapStaticIdToSellCountPerCycle = new();
         _mapStaticIdToOverstock = new();
@@ -163,7 +170,7 @@ public sealed class GameTableService
         var staticCard = _db.FindById(card.StaticId);
 
         var priceComponent = staticCard.GetComponent<CardShopPurchasePriceMono>();
-        var price = priceComponent.Amount;
+        var price = CalculatePurchasePriceInfo(priceComponent).ResultingPrice;
 
         if (price > _money)
         {
@@ -631,38 +638,39 @@ public sealed class GameTableService
         return _mapStaticIdToOverstock[staticCardId];
     }
 
-    public CardPriceInfo CalculatePriceInfo(CardSellPriceMono component)
+    public CardPriceInfo CalculatePurchasePriceInfo(CardShopPurchasePriceMono component)
+    {
+        var staticCard = component.GetComponent<StaticCardMono>();
+
+        var overstockType = MarketOverstockType.None;
+
+        if (staticCard.TryGetComponent<CardProducesCardEndTurnMono>(out var producableComponent))
+        {
+            // todo Dima: there might be bug in the future if single card produces two different cards
+            overstockType = GetCurrentOverstockType(producableComponent.Ids[0]);
+        }
+
+        var multiplier = _mapOverstockTypeToPriceMultiplier[overstockType];
+
+        return new CardPriceInfo
+        {
+            OverstockType = overstockType,
+            ResultingPrice = Mathf.CeilToInt(component.Amount * multiplier),
+        };
+    }
+
+    public CardPriceInfo CalculateSellPriceInfo(CardSellPriceMono component)
     {
         var staticCard = component.GetComponent<StaticCardMono>();
 
         var overstockType = GetCurrentOverstockType(staticCard.Id);
 
-        if (overstockType == MarketOverstockType.A)
-        {
-            return new CardPriceInfo
-            {
-                OverstockType = MarketOverstockType.A,
-                ResultingPrice = Mathf.CeilToInt(
-                    component.Amount * _config.MarketSurplus.MultiplierA
-                ),
-            };
-        }
-
-        if (overstockType == MarketOverstockType.B)
-        {
-            return new CardPriceInfo
-            {
-                OverstockType = MarketOverstockType.B,
-                ResultingPrice = Mathf.CeilToInt(
-                    component.Amount * _config.MarketSurplus.MultiplierB
-                ),
-            };
-        }
+        var multiplier = _mapOverstockTypeToPriceMultiplier[overstockType];
 
         return new CardPriceInfo
         {
-            OverstockType = MarketOverstockType.None,
-            ResultingPrice = component.Amount
+            OverstockType = overstockType,
+            ResultingPrice = Mathf.CeilToInt(component.Amount * multiplier),
         };
     }
 
@@ -676,7 +684,7 @@ public sealed class GameTableService
 
             if (staticCard.TryGetComponent<CardSellPriceMono>(out var sell))
             {
-                var priceInfo = CalculatePriceInfo(sell);
+                var priceInfo = CalculateSellPriceInfo(sell);
                 amount += priceInfo.ResultingPrice;
             }
             else
