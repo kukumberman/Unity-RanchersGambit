@@ -582,6 +582,7 @@ MonoBehaviour:
       MultiplierA: 0.7
       MultiplierB: 0.1
     StarterInventoryCardIds: []
+    StarterProducableCardIds: []
     TurnsPerCycle: 5
     Cycles:
     - Fee: 100
@@ -958,6 +959,15 @@ MonoBehaviour:
     - cow
     - honeypot
     - chicken
+    StarterProducableCardIds:
+    - milk
+    - milk
+    - milk
+    - milk
+    - egg
+    - egg
+    - egg
+    - egg
     TurnsPerCycle: 1
     Cycles:
     - Fee: 50

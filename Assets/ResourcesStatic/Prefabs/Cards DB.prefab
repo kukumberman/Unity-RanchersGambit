@@ -48,7 +48,6 @@ GameObject:
   - component: {fileID: 310196169040769868}
   - component: {fileID: 2631395746420938068}
   - component: {fileID: 3211347650578345889}
-  - component: {fileID: 8919053385474700181}
   - component: {fileID: 3328178920917340056}
   - component: {fileID: 122851404217662894}
   - component: {fileID: 7575673651691492574}
@@ -115,19 +114,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardShopRandomChanceMono
   Amount: 1000
---- !u!114 &8919053385474700181
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2421815729324355102}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardSellPriceMono
-  Amount: 50
 --- !u!114 &3328178920917340056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -237,7 +223,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3247348746879164887}
   - component: {fileID: 2828866413541224180}
-  - component: {fileID: 5377693495707677543}
   - component: {fileID: 5537713443557433768}
   - component: {fileID: 3384595301152194381}
   - component: {fileID: 3184834217655308416}
@@ -279,19 +264,6 @@ MonoBehaviour:
   Id: cow
   Sprite: {fileID: 21300000, guid: e2eda96ee5fd00147ad62f6e46ecb7ae, type: 3}
   Name: Cow
---- !u!114 &5377693495707677543
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4278255782655039743}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardSellPriceMono
-  Amount: 50
 --- !u!114 &5537713443557433768
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -452,7 +424,6 @@ GameObject:
   - component: {fileID: 4908389379436320770}
   - component: {fileID: 1854609609894354742}
   - component: {fileID: 485434687845752475}
-  - component: {fileID: 3232556889131355423}
   - component: {fileID: 5104402914325312303}
   - component: {fileID: 6402464773066327518}
   - component: {fileID: 4995959573053627827}
@@ -519,19 +490,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardShopRandomChanceMono
   Amount: 1000
---- !u!114 &3232556889131355423
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4764524497035536109}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardSellPriceMono
-  Amount: 50
 --- !u!114 &5104402914325312303
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -675,7 +633,6 @@ GameObject:
   - component: {fileID: 5261994090172011770}
   - component: {fileID: 4821311629931737767}
   - component: {fileID: 8514621360655156920}
-  - component: {fileID: 6469829533129784698}
   - component: {fileID: 4108450670520573445}
   - component: {fileID: 6254630426504986180}
   m_Layer: 0
@@ -728,19 +685,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardLuckyRandomChanceMono
   Amount: 500
---- !u!114 &6469829533129784698
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5479918234624752242}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardSellPriceMono
-  Amount: 1000
 --- !u!114 &4108450670520573445
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -778,7 +722,6 @@ GameObject:
   - component: {fileID: 49805169837128501}
   - component: {fileID: 1831628286551518816}
   - component: {fileID: 7155788656907435921}
-  - component: {fileID: 1555237202405406146}
   - component: {fileID: 5672522601684772657}
   - component: {fileID: 2783597755635188536}
   - component: {fileID: 3435462167234531230}
@@ -845,19 +788,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CardShopRandomChanceMono
   Amount: 1000
---- !u!114 &1555237202405406146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5495704333063177246}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardBaseSellPriceMono
-  Amount: 50
 --- !u!114 &5672522601684772657
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1050,7 +980,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1471443844559847460}
   - component: {fileID: 5349350534464054636}
-  - component: {fileID: 6455533636957552469}
   - component: {fileID: 9028665665997071510}
   - component: {fileID: 3833132505157836368}
   - component: {fileID: 7331880364180057089}
@@ -1092,19 +1021,6 @@ MonoBehaviour:
   Id: rabbit
   Sprite: {fileID: 21300000, guid: 3f55b35cf9c96e8448120585cccf002c, type: 3}
   Name: Rabbit
---- !u!114 &6455533636957552469
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6920062226407809131}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardSellPriceMono
-  Amount: 50
 --- !u!114 &9028665665997071510
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1167,7 +1083,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8490604085159552436}
   - component: {fileID: 7287399777990592116}
-  - component: {fileID: 1088935603470347963}
   - component: {fileID: 120667725734188175}
   - component: {fileID: 3072031385767295581}
   - component: {fileID: 3735622684897494485}
@@ -1209,19 +1124,6 @@ MonoBehaviour:
   Id: chicken
   Sprite: {fileID: 21300000, guid: e4417b78f696f884c8ef3d14aaed0918, type: 3}
   Name: Chicken
---- !u!114 &1088935603470347963
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7508826776255830534}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardSellPriceMono
-  Amount: 50
 --- !u!114 &120667725734188175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1285,7 +1187,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6030686195818470280}
   - component: {fileID: 4705683965449773987}
-  - component: {fileID: 6368941816798152329}
   - component: {fileID: 4005019367325564175}
   - component: {fileID: 7163566815165128250}
   - component: {fileID: 6686257993821597721}
@@ -1327,19 +1228,6 @@ MonoBehaviour:
   Id: sheep
   Sprite: {fileID: 21300000, guid: 9fb466299262f394daf5ec60bc4308b3, type: 3}
   Name: Sheep
---- !u!114 &6368941816798152329
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8805593701366613534}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardSellPriceMono
-  Amount: 50
 --- !u!114 &4005019367325564175
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1402,7 +1290,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1408032494336891410}
   - component: {fileID: 5379408151727307749}
-  - component: {fileID: 3526354987598419435}
   - component: {fileID: 8220358382921325841}
   - component: {fileID: 7865157386391642874}
   - component: {fileID: 7799226334309623952}
@@ -1444,19 +1331,6 @@ MonoBehaviour:
   Id: pig
   Sprite: {fileID: 21300000, guid: 3a306cfadfe973e4c9ff202e4081d0b5, type: 3}
   Name: Pig
---- !u!114 &3526354987598419435
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8955688847069635213}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7e7e40f917bc5594a8d4c6f11726c658, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CardSellPriceMono
-  Amount: 50
 --- !u!114 &8220358382921325841
 MonoBehaviour:
   m_ObjectHideFlags: 0

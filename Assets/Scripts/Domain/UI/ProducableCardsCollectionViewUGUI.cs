@@ -25,6 +25,9 @@ public sealed class ProducableCardsCollectionViewUGUI
             var item = Instantiate(_prefab, _parent);
             item.Model = model.CardModels[i];
 
+            var draggable = item.gameObject.AddComponent<DraggableCard>();
+            draggable.Setup();
+
             var pos = Vector2.zero;
             pos.y = i * GameTableHudViewUGUI.kCardStackVerticalOffet;
 

@@ -137,7 +137,12 @@ public sealed class DraggableCardManager : MonoBehaviour
 
             if (_currentItem is DropToSell)
             {
-                service.SellInventoryCard(id);
+                var success = service.SellProducableCard(id);
+
+                if (!success)
+                {
+                    RestorePosition();
+                }
             }
             else if (_currentItem is DropToFarm dropToFarm)
             {

@@ -87,6 +87,14 @@ public sealed class GameTableService
             _inventoryCards.Add(card);
         }
 
+        for (int i = 0; i < _config.StarterProducableCardIds.Count; i++)
+        {
+            var staticCard = _db.FindById(_config.StarterProducableCardIds[i]);
+
+            var card = new DynamicCard { Id = Guid.NewGuid(), StaticId = staticCard.Id };
+            _producedCards.Add(card);
+        }
+
         _currentState = GameTableState.Playing;
         _cycleIndex = 0;
 
@@ -174,16 +182,18 @@ public sealed class GameTableService
         return true;
     }
 
-    public bool SellInventoryCard(Guid id)
+    public bool SellProducableCard(Guid id)
     {
-        var cardIndex = _inventoryCards.FindIndex(x => x.Id == id);
+        var list = _producedCards;
+
+        var cardIndex = list.FindIndex(x => x.Id == id);
 
         if (cardIndex == -1)
         {
             return false;
         }
 
-        var card = _inventoryCards[cardIndex];
+        var card = list[cardIndex];
 
         var staticCard = _db.FindById(card.StaticId);
 
@@ -194,7 +204,7 @@ public sealed class GameTableService
 
         _cardsForSell.Add(card);
 
-        _inventoryCards.RemoveAt(cardIndex);
+        list.RemoveAt(cardIndex);
 
         SyncSomething();
 

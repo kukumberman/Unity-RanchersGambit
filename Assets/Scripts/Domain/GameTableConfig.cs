@@ -11,6 +11,7 @@ public sealed class GameTableConfig
     public int LuckyAttemptsPerTurn;
     public MarketSurplus MarketSurplus;
     public List<string> StarterInventoryCardIds;
+    public List<string> StarterProducableCardIds;
     public int TurnsPerCycle;
     public GameCycle[] Cycles;
 }
