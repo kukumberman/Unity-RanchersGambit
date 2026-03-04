@@ -27,6 +27,7 @@ public sealed class ProducableCardsCollectionViewUGUI
 
             var draggable = item.gameObject.AddComponent<DraggableCard>();
             draggable.Setup();
+            draggable.Collection = DraggableCard.CollectionType.Producable;
 
             var pos = Vector2.zero;
             pos.y = i * GameTableHudViewUGUI.kCardStackVerticalOffet;

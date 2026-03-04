@@ -1,16 +1,26 @@
 using System.Collections.Generic;
+using System.Text;
 using Injection;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
+using Text = TMPro.TextMeshProUGUI;
 
 public sealed class DraggableCardManager : MonoBehaviour
 {
+    [SerializeField]
+    private Transform _overlayParent;
+
+    [SerializeField]
+    private Text _debugText;
+
     private bool _isDragging = false;
     private GameObject _draggableObject;
     private Vector3 _offset;
     private Vector3 _originalPosition;
+    private Transform _originalParent;
+    private int _originalChildIndex;
 
     private Vector2 _currentMousePosition;
 
@@ -21,6 +31,8 @@ public sealed class DraggableCardManager : MonoBehaviour
 
     private Canvas _canvas;
     private Camera _camera;
+
+    private StringBuilder _sb = new StringBuilder(256);
 
     private void Awake()
     {
@@ -58,6 +70,15 @@ public sealed class DraggableCardManager : MonoBehaviour
         EventSystem.current.RaycastAll(_pointerEventData, _results);
 
         DropCardReceiver component = null;
+
+        if (_debugText != null && _debugText.enabled)
+        {
+            StringifyDebugText();
+
+            var text = _sb.ToString();
+            _sb.Clear();
+            _debugText.text = text;
+        }
 
         foreach (RaycastResult result in _results)
         {
@@ -116,6 +137,9 @@ public sealed class DraggableCardManager : MonoBehaviour
         _isDragging = true;
         _draggableObject = evt.pointerDrag;
         _originalPosition = _draggableObject.transform.position;
+        _originalParent = _draggableObject.transform.parent;
+        _originalChildIndex = _draggableObject.transform.GetSiblingIndex();
+        _draggableObject.transform.SetParent(_overlayParent);
 
         var cursorWorldPosition = ScreenToWorld(evt.position);
         _offset = _draggableObject.transform.position - cursorWorldPosition;
@@ -143,6 +167,10 @@ public sealed class DraggableCardManager : MonoBehaviour
                 {
                     RestorePosition();
                 }
+                else
+                {
+                    Destroy(_draggableObject);
+                }
             }
             else if (_currentItem is DropToFarm dropToFarm)
             {
@@ -151,6 +179,10 @@ public sealed class DraggableCardManager : MonoBehaviour
                 if (!success)
                 {
                     RestorePosition();
+                }
+                else
+                {
+                    Destroy(_draggableObject);
                 }
             }
         }
@@ -165,6 +197,8 @@ public sealed class DraggableCardManager : MonoBehaviour
 
     private void RestorePosition()
     {
+        _draggableObject.transform.SetParent(_originalParent);
+        _draggableObject.transform.SetSiblingIndex(_originalChildIndex);
         _draggableObject.transform.position = _originalPosition;
     }
 
@@ -178,5 +212,15 @@ public sealed class DraggableCardManager : MonoBehaviour
         );
 
         return worldPoint;
+    }
+
+    private void StringifyDebugText()
+    {
+        _sb.AppendLine($"{_results.Count}");
+
+        for (int i = 0; i < _results.Count; i++)
+        {
+            _sb.AppendLine($"{i}: {_results[i].gameObject.name}");
+        }
     }
 }

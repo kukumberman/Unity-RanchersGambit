@@ -220,19 +220,41 @@ public sealed class GameTableService
 
     public bool MoveCardToFarm(Guid guid, int slotIndex)
     {
+        if (MoveCardToFarm_Internal(guid, slotIndex, _inventoryCards))
+        {
+            return true;
+        }
+
+        var currentSlot = _farmCards.Find(slot => slot.Cards.FindIndex(x => x.Id == guid) != -1);
+
+        if (currentSlot == null)
+        {
+            return false;
+        }
+
+        if (MoveCardToFarm_Internal(guid, slotIndex, currentSlot.Cards))
+        {
+            return true;
+        }
+
+        return false;
+    }
+
+    public bool MoveCardToFarm_Internal(Guid guid, int slotIndex, List<DynamicCard> list)
+    {
         if (!(slotIndex >= 0 && slotIndex < _farmCards.Count))
         {
             throw new Exception("this should never happen");
         }
 
-        var cardIndex = _inventoryCards.FindIndex(x => x.Id == guid);
+        var cardIndex = list.FindIndex(x => x.Id == guid);
 
         if (cardIndex == -1)
         {
             return false;
         }
 
-        var card = _inventoryCards[cardIndex];
+        var card = list[cardIndex];
         var staticCard = _db.FindById(card.StaticId);
 
         var slot = _farmCards[slotIndex];
@@ -244,7 +266,7 @@ public sealed class GameTableService
 
         slot.Cards.Add(card);
 
-        _inventoryCards.RemoveAt(cardIndex);
+        list.RemoveAt(cardIndex);
 
         SyncSomething();
 

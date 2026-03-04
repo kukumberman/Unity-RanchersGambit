@@ -216,6 +216,7 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
 
             var draggable = item.gameObject.AddComponent<DraggableCard>();
             draggable.Setup();
+            draggable.Collection = DraggableCard.CollectionType.Inventory;
 
             var staticCard = Model.CardsCollection.FindById(Model.InventoryCards[i].StaticId);
 

@@ -3,6 +3,8 @@ using UnityEngine.EventSystems;
 
 public sealed class DraggableCard : MonoBehaviour
 {
+    public CollectionType Collection { get; set; }
+
     public void Setup()
     {
         var manager = FindAnyObjectByType<DraggableCardManager>();
@@ -19,5 +21,12 @@ public sealed class DraggableCard : MonoBehaviour
 
         eventTrigger.triggers.Add(entryBeginDrag);
         eventTrigger.triggers.Add(entryEndDrag);
+    }
+
+    public enum CollectionType
+    {
+        Inventory,
+        Producable,
+        Farm,
     }
 }

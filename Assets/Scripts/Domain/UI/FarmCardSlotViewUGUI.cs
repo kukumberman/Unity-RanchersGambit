@@ -15,9 +15,17 @@ public sealed class FarmCardSlotViewUGUI : BehaviourWithModel<FarmCardSlotModel>
     [SerializeField]
     private Transform _content;
 
+    [SerializeField]
+    private DropToFarm _dropReceiver;
+
     private List<CardViewUGUI> _cards = new();
 
-    private DropToFarm _dropReceiver;
+    private RectTransform _drop;
+
+    private void Awake()
+    {
+        _drop = _dropReceiver.transform as RectTransform;
+    }
 
     protected override void OnModelChanged(FarmCardSlotModel model)
     {
@@ -28,6 +36,10 @@ public sealed class FarmCardSlotViewUGUI : BehaviourWithModel<FarmCardSlotModel>
         for (int i = 0; i < Model.CardModels.Count; i++)
         {
             var item = Instantiate(Model.CardPrefab, _content);
+
+            var draggable = item.gameObject.AddComponent<DraggableCard>();
+            draggable.Setup();
+            draggable.Collection = DraggableCard.CollectionType.Farm;
 
             item.Model = Model.CardModels[i];
 
@@ -40,15 +52,31 @@ public sealed class FarmCardSlotViewUGUI : BehaviourWithModel<FarmCardSlotModel>
             _cards.Add(item);
         }
 
-        var dropTarget =
-            Model.CardModels.Count == 0 ? gameObject : _cards[_cards.Count - 1].gameObject;
+        _dropReceiver.SlotIndex = Model.Index;
 
-        if (_dropReceiver != null)
+        RefreshDropSize();
+    }
+
+    private void RefreshDropSize()
+    {
+        var padding = new Vector2(10, 10);
+
+        if (_cards.Count == 0)
         {
-            Destroy(_dropReceiver);
+            _drop.localPosition = Vector3.zero;
+            _drop.sizeDelta = (transform as RectTransform).sizeDelta + padding;
+
+            return;
         }
 
-        _dropReceiver = dropTarget.AddComponent<DropToFarm>();
-        _dropReceiver.SlotIndex = Model.Index;
+        var firstChild = _cards[0].transform as RectTransform;
+        var lastChild = _cards[_cards.Count - 1].transform as RectTransform;
+
+        var bounds = new Bounds();
+        bounds.Encapsulate(new Bounds(firstChild.localPosition, firstChild.rect.size));
+        bounds.Encapsulate(new Bounds(lastChild.localPosition, lastChild.rect.size));
+
+        _drop.localPosition = bounds.center;
+        _drop.sizeDelta = (Vector2)bounds.size + padding;
     }
 }
