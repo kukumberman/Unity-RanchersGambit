@@ -158,6 +158,11 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
         _luckyCardsCollection.Model = collectionModel;
 
         _luckyCardsCollection.gameObject.SetActive(Model.LuckyCards.Count > 0);
+
+        if (_luckyCardsCollection.gameObject.activeSelf)
+        {
+            LuckyCollectionLookAtCamera();
+        }
     }
 
     private void SyncShopCards()
@@ -283,6 +288,34 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     private void Item_OnPurchaseButtonClicked(int index)
     {
         OnShopCardPurchaseButtonClicked.SafeInvoke(index);
+    }
+
+    private void LuckyCollectionLookAtCamera()
+    {
+        // todo: probably expand semi transparent black background to cover full area of wide screen
+        // or avoid all related problems just by moving entire widget to its own hud under "screen space overlay" canvas
+
+        var canvas = gameObject.GetComponentInParent<Canvas>();
+
+        if (canvas.renderMode != RenderMode.WorldSpace)
+        {
+            return;
+        }
+
+        var camera = canvas.worldCamera;
+
+        var canvasPixelSize = canvas.renderingDisplaySize;
+        var canvasWorldSize = canvasPixelSize * canvas.transform.localScale;
+
+        float fov = camera.fieldOfView * Mathf.Deg2Rad;
+        float distance = canvasWorldSize.y / (2f * Mathf.Tan(fov / 2f));
+
+        var camTransform = camera.transform;
+        var container = _luckyCardsCollection.transform;
+
+        container.position = camTransform.position + camTransform.forward * distance;
+        container.up = camTransform.up;
+        container.forward = camTransform.forward;
     }
 
     private void UpdateCardViewModel(CardViewModel model, StaticCardMono staticCard)
