@@ -14,6 +14,7 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     public event Action OnPickNextLuckyCardButtonClicked;
     public event Action OnAcceptLuckyCardsButtonClicked;
     public event Action OnEndTurnButtonClicked;
+    public event Action OnInventoryButtonClicked;
 
     [SerializeField]
     private Text _txtMoney;
@@ -59,6 +60,9 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     [SerializeField]
     private Transform _inventoryCardCollectionParent;
 
+    [SerializeField]
+    private Button _btnInventory;
+
     [Header("Farm")]
     [SerializeField]
     private Transform _farmCardCollectionParent;
@@ -77,6 +81,7 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     {
         _btnEndTurn.onClick.AddListener(ButtonEndTurnClickHandler);
         _btnPickNextLuckyCard.onClick.AddListener(ButtonPickNextLuckyCardClickHandler);
+        _btnInventory.onClick.AddListener(ButtonInventoryClickHandler);
 
         _luckyCardsCollection.OnSaveButtonClicked += LuckyCardsCollection_OnSaveButtonClicked;
         _luckyCardsCollection.OnSeekButtonClicked += LuckyCardsCollection_OnSeekButtonClicked;
@@ -86,6 +91,7 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     {
         _btnEndTurn.onClick.RemoveListener(ButtonEndTurnClickHandler);
         _btnPickNextLuckyCard.onClick.RemoveListener(ButtonPickNextLuckyCardClickHandler);
+        _btnInventory.onClick.RemoveListener(ButtonInventoryClickHandler);
 
         _luckyCardsCollection.OnSaveButtonClicked -= LuckyCardsCollection_OnSaveButtonClicked;
         _luckyCardsCollection.OnSeekButtonClicked -= LuckyCardsCollection_OnSeekButtonClicked;
@@ -123,6 +129,11 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
     private void ButtonPickNextLuckyCardClickHandler()
     {
         OnPickNextLuckyCardButtonClicked.SafeInvoke();
+    }
+
+    private void ButtonInventoryClickHandler()
+    {
+        OnInventoryButtonClicked.SafeInvoke();
     }
 
     private void LuckyCardsCollection_OnSaveButtonClicked()
@@ -318,7 +329,7 @@ public sealed class GameTableHudViewUGUI : BaseHudWithModel<GameTableHudModel>, 
         container.forward = camTransform.forward;
     }
 
-    private void UpdateCardViewModel(CardViewModel model, StaticCardMono staticCard)
+    public void UpdateCardViewModel(CardViewModel model, StaticCardMono staticCard)
     {
         model.Name = staticCard.Name;
         model.Sprite = staticCard.Sprite;

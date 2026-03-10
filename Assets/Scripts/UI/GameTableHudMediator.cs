@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Core;
 using Game.Core.UI;
+using Game.Managers;
 using Game.UI.Hud;
 using Injection;
 using UnityEngine;
@@ -34,6 +35,7 @@ public interface IGameTableHudView : IHudWithModel<GameTableHudModel>
     event Action OnPickNextLuckyCardButtonClicked;
     event Action OnAcceptLuckyCardsButtonClicked;
     event Action OnEndTurnButtonClicked;
+    event Action OnInventoryButtonClicked;
 }
 
 public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
@@ -44,10 +46,15 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
     [Inject]
     private StaticCardsCollection _cardsCollection;
 
+    [Inject]
+    private HudManager _hudManager;
+
     private GameTableHudModel _viewModel;
 
     private MonoBehaviour _coroutineHost;
     private Coroutine _coroutine;
+
+    private ProducableInventoryHudMediator _inventoryHud;
 
     protected override void Show()
     {
@@ -57,6 +64,7 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         _view.OnPickNextLuckyCardButtonClicked += View_OnPickNextLuckyCardButtonClicked;
         _view.OnAcceptLuckyCardsButtonClicked += View_OnAcceptLuckyCardsButtonClicked;
         _view.OnEndTurnButtonClicked += View_OnEndTurnButtonClicked;
+        _view.OnInventoryButtonClicked += View_OnInventoryButtonClicked;
 
         _service.OnSomethingChanged += Service_OnSomethingChanged;
 
@@ -83,6 +91,7 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
         _view.OnPickNextLuckyCardButtonClicked -= View_OnPickNextLuckyCardButtonClicked;
         _view.OnAcceptLuckyCardsButtonClicked -= View_OnAcceptLuckyCardsButtonClicked;
         _view.OnEndTurnButtonClicked -= View_OnEndTurnButtonClicked;
+        _view.OnInventoryButtonClicked -= View_OnInventoryButtonClicked;
 
         _service.OnSomethingChanged -= Service_OnSomethingChanged;
 
@@ -119,6 +128,21 @@ public sealed class GameTableHudMediator : Mediator<IGameTableHudView>
     private void View_OnEndTurnButtonClicked()
     {
         _service.EndTurn();
+    }
+
+    private void View_OnInventoryButtonClicked()
+    {
+        _inventoryHud = _hudManager.ShowAdditional<ProducableInventoryHudMediator>();
+
+        _inventoryHud.OnCloseClicked += InventoryHud_OnCloseClicked;
+    }
+
+    private void InventoryHud_OnCloseClicked()
+    {
+        _inventoryHud.OnCloseClicked -= InventoryHud_OnCloseClicked;
+        _inventoryHud = null;
+
+        _hudManager.HideAdditional<ProducableInventoryHudMediator>();
     }
 
     private void Service_OnSomethingChanged()
