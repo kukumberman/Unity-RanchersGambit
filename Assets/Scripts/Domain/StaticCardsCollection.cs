@@ -8,6 +8,8 @@ public class StaticCardsCollection : MonoBehaviour
     private List<StaticCardMono> _allCards;
     private Dictionary<string, StaticCardMono> _map;
 
+    public IReadOnlyList<StaticCardMono> AllCards => _allCards;
+
     public void Setup()
     {
         _allCards = new List<StaticCardMono>(69);
