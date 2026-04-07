@@ -1595,7 +1595,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &656019523
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5670,6 +5670,35 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2135637388}
   m_CullTransparentMesh: 1
+--- !u!1001 &8500650252117063918
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2059566195168413966, guid: 3ea1b430e7113be4e89789f0600ffb00, type: 3}
+      propertyPath: m_Name
+      value: '[StaticCardCollection]'
+      objectReference: {fileID: 0}
+    - target: {fileID: 7540961012928001828, guid: 3ea1b430e7113be4e89789f0600ffb00, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7540961012928001828, guid: 3ea1b430e7113be4e89789f0600ffb00, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7540961012928001828, guid: 3ea1b430e7113be4e89789f0600ffb00, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 3ea1b430e7113be4e89789f0600ffb00, type: 3}
 --- !u!1001 &8990657534197033487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5775,3 +5804,4 @@ SceneRoots:
   - {fileID: 1042519740}
   - {fileID: 403753531}
   - {fileID: 101617114}
+  - {fileID: 8500650252117063918}
