@@ -37,10 +37,7 @@ namespace MayansBane
         private void Awake()
         {
             _camera = Camera.main;
-        }
 
-        private void Start()
-        {
             _parent = transform;
 
             _parent.DestroyChildrens();

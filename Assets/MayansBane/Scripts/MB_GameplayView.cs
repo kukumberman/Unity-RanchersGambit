@@ -42,7 +42,12 @@ namespace MayansBane
         private MB_ArrowView _arrowView;
 
         [SerializeField]
+        private MB_CellCollectionView _cellCollectionView;
+
+        [SerializeField]
         private StaticCardsCollection _cardsCollection;
+
+        private MB_GameTableService _service;
 
         private List<MB_CardView> _cards = new();
 
@@ -55,6 +60,10 @@ namespace MayansBane
         private MB_CardView _currentItem;
         private MB_CardView _selectedCard;
 
+        private MB_CellItemView _cellUnderMouseCursor;
+
+        private MB_CellCollectionModel _cellCollectionModel;
+
         private void Start()
         {
             PrimeTweenConfig.SetTweensCapacity(1000);
@@ -62,6 +71,8 @@ namespace MayansBane
             _camera = Camera.main;
 
             _cardsCollection.Setup();
+
+            _service = new MB_GameTableService(_cardsCollection);
 
             _pointerEventData = new PointerEventData(EventSystem.current);
 
@@ -77,6 +88,28 @@ namespace MayansBane
             UpdateSelection();
 
             UpdateArrowVisibility();
+
+            _cellCollectionModel = new MB_CellCollectionModel
+            {
+                ItemModels = new MB_CellItemModel[_service.Cells.Count],
+            };
+
+            for (int i = 0; i < _cellCollectionModel.ItemModels.Length; i++)
+            {
+                var itemModel = new MB_CellItemModel { Index = i, IsHovering = false, };
+
+                UpdateCellItemModel(itemModel);
+
+                _cellCollectionModel.ItemModels[i] = itemModel;
+            }
+
+            _cellCollectionView.OnCellClicked += CellCollectionView_OnCellClicked;
+            _cellCollectionView.OnCellMouseEnter += CellCollectionView_OnCellMouseEnter;
+            _cellCollectionView.OnCellMouseExit += CellCollectionView_OnCellMouseExit;
+
+            _cellCollectionView.Model = _cellCollectionModel;
+
+            _service.OnCardUsed += Service_OnCardUsed;
         }
 
         private void Update()
@@ -108,20 +141,6 @@ namespace MayansBane
                 if (_currentItem != null && _selectedCard == null)
                 {
                     SetSelectedCard(_currentItem);
-                }
-                else if (_selectedCard != null)
-                {
-                    Debug.Log("todo: click over cell");
-
-                    _cards.RemoveAt(_selectedCard.Index);
-                    Destroy(_selectedCard.gameObject);
-
-                    UpdateCardIndices();
-
-                    SetCurrentInteraction(null);
-                    SetSelectedCard(null);
-
-                    UpdateCards();
                 }
             }
             else if (Mouse.current.rightButton.wasPressedThisFrame)
@@ -232,7 +251,7 @@ namespace MayansBane
 
             if (active)
             {
-                var staticCard = _currentItem.ModelRef.StaticCard;
+                var staticCard = _currentItem.ModelRef.DynamicCard.StaticCard;
 
                 _imgSelectedCard.sprite = staticCard.Sprite;
                 _txtDescription.text = staticCard.Id;
@@ -241,15 +260,16 @@ namespace MayansBane
 
         private void AddCard(bool update = true)
         {
-            var randomIndex = _cards.Count % _cardsCollection.AllCards.Count;
-            var staticCard = _cardsCollection.AllCards[randomIndex];
+            var card = _service.AddCard();
+
+            var staticCard = card.StaticCard;
 
             var item = Instantiate(_cardPrefab, _cardsParent);
             item.Model = new MB_CardViewModel
             {
                 Index = _cards.Count,
                 Sprite = staticCard.Sprite,
-                StaticCard = staticCard,
+                DynamicCard = card,
             };
 
             _cards.Add(item);
@@ -354,11 +374,98 @@ namespace MayansBane
             _selectedCard = card;
 
             UpdateArrowVisibility();
+
+            if (_selectedCard == null)
+            {
+                UpdateCellHoverState(false);
+            }
         }
 
         private void UpdateArrowVisibility()
         {
             _arrowView.gameObject.SetActive(_selectedCard != null);
+        }
+
+        private void UpdateCells()
+        {
+            foreach (var model in _cellCollectionModel.ItemModels)
+            {
+                UpdateCellItemModel(model);
+
+                model.SetChanged();
+            }
+        }
+
+        private void UpdateCellItemModel(MB_CellItemModel model)
+        {
+            var cell = _service.Cells[model.Index];
+
+            model.IconSprite =
+                cell.Card != null
+                    ? cell.Card.StaticCard.GetComponent<MB_StaticCard>().CellSprite
+                    : null;
+        }
+
+        private void CellCollectionView_OnCellClicked(MB_CellItemView cell)
+        {
+            if (_selectedCard == null)
+            {
+                return;
+            }
+
+            var success = _service.UseCard(_selectedCard.ModelRef.DynamicCard.Guid, cell.Index);
+
+            if (!success)
+            {
+                Debug.Log("`_service.UseCard` returned false");
+            }
+
+            UpdateCells();
+
+            UpdateCardIndices();
+
+            SetCurrentInteraction(null);
+            SetSelectedCard(null);
+
+            UpdateCards();
+        }
+
+        private void CellCollectionView_OnCellMouseEnter(MB_CellItemView cell)
+        {
+            if (_selectedCard != null)
+            {
+                _cellUnderMouseCursor = cell;
+
+                UpdateCellHoverState(true);
+            }
+        }
+
+        private void CellCollectionView_OnCellMouseExit(MB_CellItemView cell)
+        {
+            if (_cellUnderMouseCursor != null)
+            {
+                UpdateCellHoverState(false);
+
+                _cellUnderMouseCursor = null;
+            }
+        }
+
+        private void Service_OnCardUsed(MB_DynamicCard dynamicCard)
+        {
+            var cardView = _cards.Find(x => x.ModelRef.DynamicCard.Guid == dynamicCard.Guid);
+
+            _cards.Remove(cardView);
+
+            Destroy(cardView.gameObject);
+        }
+
+        private void UpdateCellHoverState(bool isHovering)
+        {
+            var itemModel = _cellCollectionModel.ItemModels[_cellUnderMouseCursor.Index];
+
+            itemModel.IsHovering = isHovering;
+
+            itemModel.SetChanged();
         }
     }
 }

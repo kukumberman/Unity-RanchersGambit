@@ -15,7 +15,7 @@ namespace MayansBane
 
         public int Index;
         public Sprite Sprite;
-        public StaticCardMono StaticCard;
+        public MB_DynamicCard DynamicCard;
         public bool IsHovering;
         public SplineTransform Spline;
     }
