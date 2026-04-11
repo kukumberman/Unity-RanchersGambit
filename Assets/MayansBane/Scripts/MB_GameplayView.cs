@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -45,6 +46,9 @@ namespace MayansBane
         private MB_CellCollectionView _cellCollectionView;
 
         [SerializeField]
+        private MB_HistoryCollectionView _historyCollectionView;
+
+        [SerializeField]
         private StaticCardsCollection _cardsCollection;
 
         private MB_GameTableService _service;
@@ -63,6 +67,7 @@ namespace MayansBane
         private MB_CellItemView _cellUnderMouseCursor;
 
         private MB_CellCollectionModel _cellCollectionModel;
+        private MB_HistoryCollectionModel _historyCollectionModel;
 
         private void Start()
         {
@@ -108,6 +113,13 @@ namespace MayansBane
             _cellCollectionView.OnCellMouseExit += CellCollectionView_OnCellMouseExit;
 
             _cellCollectionView.Model = _cellCollectionModel;
+
+            _historyCollectionModel = new MB_HistoryCollectionModel
+            {
+                ItemModels = new List<MB_HistoryItemModel>(),
+            };
+
+            _historyCollectionView.Model = _historyCollectionModel;
 
             _service.OnCardUsed += Service_OnCardUsed;
         }
@@ -457,6 +469,8 @@ namespace MayansBane
             _cards.Remove(cardView);
 
             Destroy(cardView.gameObject);
+
+            UpdateHistory();
         }
 
         private void UpdateCellHoverState(bool isHovering)
@@ -466,6 +480,26 @@ namespace MayansBane
             itemModel.IsHovering = isHovering;
 
             itemModel.SetChanged();
+        }
+
+        private void UpdateHistory()
+        {
+            var items = _service.History.TakeLast(_historyCollectionView.MaxCount).ToArray();
+
+            _historyCollectionModel.ItemModels.Clear();
+
+            for (int i = 0; i < items.Length; i++)
+            {
+                var sprite = items[i].Card.StaticCard.GetComponent<MB_StaticCard>().CellSprite;
+
+                _historyCollectionModel.ItemModels.Add(
+                    new MB_HistoryItemModel { IconSprite = sprite }
+                );
+            }
+
+            _historyCollectionModel.ItemModels.Reverse();
+
+            _historyCollectionModel.SetChanged();
         }
     }
 }

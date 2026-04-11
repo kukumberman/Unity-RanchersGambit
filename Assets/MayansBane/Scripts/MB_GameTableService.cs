@@ -9,11 +9,13 @@ namespace MayansBane
         public event Action<MB_DynamicCard> OnCardUsed;
 
         private Cell[] _cells;
+        private List<HistoryItem> _history;
         private List<MB_DynamicCard> _cards;
 
         private readonly StaticCardsCollection _cardsCollection;
 
         public IReadOnlyList<Cell> Cells => _cells;
+        public IReadOnlyList<HistoryItem> History => _history;
 
         public MB_GameTableService(StaticCardsCollection cardsCollection)
         {
@@ -25,6 +27,8 @@ namespace MayansBane
             {
                 _cells[i] = new Cell { Card = null };
             }
+
+            _history = new List<HistoryItem>();
 
             _cards = new List<MB_DynamicCard>();
         }
@@ -68,6 +72,8 @@ namespace MayansBane
 
             cell.Card = card;
 
+            _history.Add(new HistoryItem { CellIndex = cellIndex, Card = card, });
+
             OnCardUsed.SafeInvoke(card);
 
             return true;
@@ -80,6 +86,12 @@ namespace MayansBane
 
         public class Cell
         {
+            public MB_DynamicCard Card;
+        }
+
+        public class HistoryItem
+        {
+            public int CellIndex;
             public MB_DynamicCard Card;
         }
     }
