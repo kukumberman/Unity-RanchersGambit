@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 980438370498056499}
   - component: {fileID: 8946266054126284036}
+  - component: {fileID: 4363039431574790235}
   m_Layer: 0
   m_Name: dancer
   m_TagString: Untagged
@@ -47,6 +48,19 @@ MonoBehaviour:
   Id: dancer
   Sprite: {fileID: 21300000, guid: b29f9b0a41e2eb844b0f4490cc84ed46, type: 3}
   Name: 
+--- !u!114 &4363039431574790235
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 244419427890411396}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 92c52216be35da74d8ba52a7202312d5, type: 3}
 --- !u!1 &698105230987927687
 GameObject:
   m_ObjectHideFlags: 0
@@ -57,6 +71,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1182847851165092197}
   - component: {fileID: 29074782213519183}
+  - component: {fileID: 2245666368760970722}
   m_Layer: 0
   m_Name: ajav
   m_TagString: Untagged
@@ -94,6 +109,19 @@ MonoBehaviour:
   Id: ajav
   Sprite: {fileID: 21300000, guid: fd06d9712c627c043a2b978e28b35e90, type: 3}
   Name: 
+--- !u!114 &2245666368760970722
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 698105230987927687}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: ddd6b5def8a29a04aa220c23f39eca9a, type: 3}
 --- !u!1 &986257803057336721
 GameObject:
   m_ObjectHideFlags: 0
@@ -104,6 +132,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8098441029364423184}
   - component: {fileID: 525661689915057124}
+  - component: {fileID: 3989086906289428256}
   m_Layer: 0
   m_Name: holcan 6
   m_TagString: Untagged
@@ -141,6 +170,19 @@ MonoBehaviour:
   Id: holcan 6
   Sprite: {fileID: 21300000, guid: 2e0c5cec4a712694e9406d9061391572, type: 3}
   Name: 
+--- !u!114 &3989086906289428256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 986257803057336721}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: acab2f9548ea8de42b785a440ab70205, type: 3}
 --- !u!1 &1443306673485021335
 GameObject:
   m_ObjectHideFlags: 0
@@ -151,6 +193,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1266796707439706433}
   - component: {fileID: 7819568062653630598}
+  - component: {fileID: 3559193466717625698}
   m_Layer: 0
   m_Name: holcan 10
   m_TagString: Untagged
@@ -188,6 +231,19 @@ MonoBehaviour:
   Id: holcan 10
   Sprite: {fileID: 21300000, guid: e4eea3e3d512c474995014d6df0720e6, type: 3}
   Name: 
+--- !u!114 &3559193466717625698
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1443306673485021335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 6ae6781b32a48374ab4de896dbb2731f, type: 3}
 --- !u!1 &2059566195168413966
 GameObject:
   m_ObjectHideFlags: 0
@@ -258,6 +314,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2497487459807850277}
   - component: {fileID: 2264225469023839465}
+  - component: {fileID: 8938744576359071823}
   m_Layer: 0
   m_Name: trader
   m_TagString: Untagged
@@ -295,6 +352,19 @@ MonoBehaviour:
   Id: trader
   Sprite: {fileID: 21300000, guid: ce8cb57e9b6cb82409e56ecbce171118, type: 3}
   Name: 
+--- !u!114 &8938744576359071823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2204862284519611262}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 75d1530b80632b54b9f18c0e27555029, type: 3}
 --- !u!1 &3049825612159564350
 GameObject:
   m_ObjectHideFlags: 0
@@ -305,6 +375,7 @@ GameObject:
   m_Component:
   - component: {fileID: 475179329796093176}
   - component: {fileID: 485096488062962444}
+  - component: {fileID: 2893937368090606086}
   m_Layer: 0
   m_Name: idol
   m_TagString: Untagged
@@ -342,6 +413,19 @@ MonoBehaviour:
   Id: idol
   Sprite: {fileID: 21300000, guid: e61f29e491eff7a4ab2be66cb757770f, type: 3}
   Name: 
+--- !u!114 &2893937368090606086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3049825612159564350}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 58d9c0830f41c5343b1a67d29db68f57, type: 3}
 --- !u!1 &3125172377086580920
 GameObject:
   m_ObjectHideFlags: 0
@@ -352,6 +436,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1448963318498358188}
   - component: {fileID: 5662297373473397252}
+  - component: {fileID: 7973511862082200636}
   m_Layer: 0
   m_Name: holcan 2
   m_TagString: Untagged
@@ -389,6 +474,19 @@ MonoBehaviour:
   Id: holcan 2
   Sprite: {fileID: 21300000, guid: d4851d828bf254c45967dc8918959948, type: 3}
   Name: 
+--- !u!114 &7973511862082200636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3125172377086580920}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 197ad4fe50b0b8f42bcd19c114b9f32b, type: 3}
 --- !u!1 &3346085667507868643
 GameObject:
   m_ObjectHideFlags: 0
@@ -399,6 +497,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1357305125399287525}
   - component: {fileID: 2916090081740938397}
+  - component: {fileID: 8658758018568669351}
   m_Layer: 0
   m_Name: holcan 5
   m_TagString: Untagged
@@ -436,6 +535,19 @@ MonoBehaviour:
   Id: holcan 5
   Sprite: {fileID: 21300000, guid: 3719121502d57f64f850fd1381a82be4, type: 3}
   Name: 
+--- !u!114 &8658758018568669351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3346085667507868643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 957cc931ba4fdc04584ddb2c31b76c24, type: 3}
 --- !u!1 &3515989157394229969
 GameObject:
   m_ObjectHideFlags: 0
@@ -446,6 +558,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1676521532671385381}
   - component: {fileID: 7450700216743679808}
+  - component: {fileID: 6984758926310171970}
   m_Layer: 0
   m_Name: holcan 9
   m_TagString: Untagged
@@ -483,6 +596,19 @@ MonoBehaviour:
   Id: holcan 9
   Sprite: {fileID: 21300000, guid: 5b7076222ab84f74db5dc3f5717541c3, type: 3}
   Name: 
+--- !u!114 &6984758926310171970
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3515989157394229969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 495f5b7a2cab58c46b63767dc4d50d6e, type: 3}
 --- !u!1 &5212212501365737110
 GameObject:
   m_ObjectHideFlags: 0
@@ -493,6 +619,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5927341650846090417}
   - component: {fileID: 6540630118387606600}
+  - component: {fileID: 1336033184028219271}
   m_Layer: 0
   m_Name: stella
   m_TagString: Untagged
@@ -530,6 +657,19 @@ MonoBehaviour:
   Id: stella
   Sprite: {fileID: 21300000, guid: a9530c8905ff98e478241dde5979f116, type: 3}
   Name: 
+--- !u!114 &1336033184028219271
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5212212501365737110}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: ac338bbc2d4a9b8468f54cd662b75e0f, type: 3}
 --- !u!1 &5440118574131904486
 GameObject:
   m_ObjectHideFlags: 0
@@ -540,6 +680,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8539128623798395338}
   - component: {fileID: 786642105338148263}
+  - component: {fileID: 895023306076650838}
   m_Layer: 0
   m_Name: shaman
   m_TagString: Untagged
@@ -577,6 +718,19 @@ MonoBehaviour:
   Id: shaman
   Sprite: {fileID: 21300000, guid: e6a618bc1d539fc429397a3c136f1e6f, type: 3}
   Name: 
+--- !u!114 &895023306076650838
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5440118574131904486}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 4e2662ae98062344b89d23b0f9aa3b50, type: 3}
 --- !u!1 &5534979819775139831
 GameObject:
   m_ObjectHideFlags: 0
@@ -587,6 +741,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7382125606289584272}
   - component: {fileID: 4593489816298172929}
+  - component: {fileID: 8024845261728243398}
   m_Layer: 0
   m_Name: holcan 3
   m_TagString: Untagged
@@ -624,6 +779,19 @@ MonoBehaviour:
   Id: holcan 3
   Sprite: {fileID: 21300000, guid: 675f517b3f00a6a4b93fb1c16f66e016, type: 3}
   Name: 
+--- !u!114 &8024845261728243398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5534979819775139831}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: a81434adef38b3f4794afda1515f9c91, type: 3}
 --- !u!1 &8136319410152464626
 GameObject:
   m_ObjectHideFlags: 0
@@ -634,6 +802,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7378081951264165210}
   - component: {fileID: 325248245066282140}
+  - component: {fileID: 5998179654305556141}
   m_Layer: 0
   m_Name: holcan 7
   m_TagString: Untagged
@@ -671,6 +840,19 @@ MonoBehaviour:
   Id: holcan 7
   Sprite: {fileID: 21300000, guid: 7cecb01968e579e4a8b1ae6979f1daf6, type: 3}
   Name: 
+--- !u!114 &5998179654305556141
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8136319410152464626}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 3717b68775018b547ae850d6b4f358b7, type: 3}
 --- !u!1 &8750171422197870694
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,6 +863,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6298167425904316867}
   - component: {fileID: 1388096509914395557}
+  - component: {fileID: 9150023465261744948}
   m_Layer: 0
   m_Name: holcan 8
   m_TagString: Untagged
@@ -718,6 +901,19 @@ MonoBehaviour:
   Id: holcan 8
   Sprite: {fileID: 21300000, guid: f5847509bd7e17044a2930b44bdd222f, type: 3}
   Name: 
+--- !u!114 &9150023465261744948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8750171422197870694}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 60be0a345a74ef84db6ef9be6f065ac0, type: 3}
 --- !u!1 &8787337403591650129
 GameObject:
   m_ObjectHideFlags: 0
@@ -728,6 +924,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7762655789754325635}
   - component: {fileID: 1429274325166318501}
+  - component: {fileID: 5830610754946369459}
   m_Layer: 0
   m_Name: holcan 4
   m_TagString: Untagged
@@ -765,6 +962,19 @@ MonoBehaviour:
   Id: holcan 4
   Sprite: {fileID: 21300000, guid: 44ea8bdb43799684ebfc25568ebfadc9, type: 3}
   Name: 
+--- !u!114 &5830610754946369459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8787337403591650129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 7e6015fc268ae684d951ee23883db341, type: 3}
 --- !u!1 &8801767025108681863
 GameObject:
   m_ObjectHideFlags: 0
@@ -775,6 +985,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9192556997150030361}
   - component: {fileID: 3676679565524658126}
+  - component: {fileID: 7692225220487888962}
   m_Layer: 0
   m_Name: holcan 1
   m_TagString: Untagged
@@ -812,3 +1023,16 @@ MonoBehaviour:
   Id: holcan 1
   Sprite: {fileID: 21300000, guid: 4c97a770ef908d14e8bb875f1b750ae5, type: 3}
   Name: 
+--- !u!114 &7692225220487888962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8801767025108681863}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
+  CellSprite: {fileID: 21300000, guid: 3236422b507366548b1af97c1d3346c9, type: 3}
