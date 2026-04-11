@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Mono.Cecil.Cil;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -40,6 +39,9 @@ namespace MayansBane
         private AnimationCurve _curve;
 
         [SerializeField]
+        private MB_ArrowView _arrowView;
+
+        [SerializeField]
         private StaticCardsCollection _cardsCollection;
 
         private List<MB_CardView> _cards = new();
@@ -51,6 +53,7 @@ namespace MayansBane
         private readonly List<RaycastResult> _results = new List<RaycastResult>();
 
         private MB_CardView _currentItem;
+        private MB_CardView _selectedCard;
 
         private void Start()
         {
@@ -72,6 +75,8 @@ namespace MayansBane
             UpdateCards();
 
             UpdateSelection();
+
+            UpdateArrowVisibility();
         }
 
         private void Update()
@@ -85,10 +90,56 @@ namespace MayansBane
 
             var distance = Vector2.Distance(position, _currentMousePosition);
 
-            if (distance > 1f)
+            if (distance > 1f && _selectedCard == null)
             {
                 _currentMousePosition = position;
                 HandleRaycast();
+            }
+
+            HandleCardSelection();
+
+            HandleArrow();
+        }
+
+        private void HandleCardSelection()
+        {
+            if (Mouse.current.leftButton.wasPressedThisFrame)
+            {
+                if (_currentItem != null && _selectedCard == null)
+                {
+                    SetSelectedCard(_currentItem);
+                }
+                else if (_selectedCard != null)
+                {
+                    Debug.Log("todo: click over cell");
+
+                    _cards.RemoveAt(_selectedCard.Index);
+                    Destroy(_selectedCard.gameObject);
+
+                    UpdateCardIndices();
+
+                    SetCurrentInteraction(null);
+                    SetSelectedCard(null);
+
+                    UpdateCards();
+                }
+            }
+            else if (Mouse.current.rightButton.wasPressedThisFrame)
+            {
+                if (_selectedCard != null)
+                {
+                    SetSelectedCard(null);
+                }
+            }
+        }
+
+        private void HandleArrow()
+        {
+            if (_selectedCard != null)
+            {
+                var from = _selectedCard.ArrowStartPosition;
+                var to = Mouse.current.position.value;
+                _arrowView.HandleUpdate(from, to);
             }
         }
 
@@ -209,6 +260,15 @@ namespace MayansBane
             }
         }
 
+        private void UpdateCardIndices()
+        {
+            for (int i = 0; i < _cards.Count; i++)
+            {
+                var card = _cards[i];
+                card.ModelRef.Index = i;
+            }
+        }
+
         private void UpdateCards()
         {
             var childCount = _cards.Count;
@@ -287,6 +347,18 @@ namespace MayansBane
                 Position = position,
                 Rotation = rotation
             };
+        }
+
+        private void SetSelectedCard(MB_CardView card)
+        {
+            _selectedCard = card;
+
+            UpdateArrowVisibility();
+        }
+
+        private void UpdateArrowVisibility()
+        {
+            _arrowView.gameObject.SetActive(_selectedCard != null);
         }
     }
 }

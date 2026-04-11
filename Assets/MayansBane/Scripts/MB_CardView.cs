@@ -23,6 +23,9 @@ namespace MayansBane
     public sealed class MB_CardView : BehaviourWithModel<MB_CardViewModel>
     {
         [SerializeField]
+        private Transform _arrowStartPoint;
+
+        [SerializeField]
         private Image _img;
 
         private Sequence _enterTween;
@@ -31,6 +34,8 @@ namespace MayansBane
         public int Index => Model.Index;
 
         public MB_CardViewModel ModelRef => Model;
+
+        public Vector3 ArrowStartPosition => _arrowStartPoint.position;
 
         protected override void OnModelChanged(MB_CardViewModel model)
         {
