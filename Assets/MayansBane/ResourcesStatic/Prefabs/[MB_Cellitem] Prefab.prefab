@@ -153,7 +153,7 @@ MonoBehaviour:
     useUnscaledTime: 0
     _useFixedUpdate: 0
     _updateType: 0
-  _particlePrefab: {fileID: 5122528508374442469, guid: 294e9d90f335a1e4183dfda1bdbb38ee, type: 3}
+  _particlePrefab: {fileID: 5122528508374442469, guid: 722c77e8d530559448127e686cd6db22, type: 3}
 --- !u!1 &4357220932130481578
 GameObject:
   m_ObjectHideFlags: 0
