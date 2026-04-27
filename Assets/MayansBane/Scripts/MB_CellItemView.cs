@@ -1,5 +1,7 @@
 using System;
+using System.Collections;
 using Core;
+using PrimeTween;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -32,6 +34,12 @@ namespace MayansBane
         [SerializeField]
         private Image _imgIcon;
 
+        [SerializeField]
+        private TweenSettings _tweenSettings;
+
+        [SerializeField]
+        private GameObject _particlePrefab;
+
         public int Index => Model.Index;
 
         protected override void OnEnable()
@@ -51,6 +59,21 @@ namespace MayansBane
             var notEmpty = model.IconSprite != null;
 
             _img.color = model.IsHovering ? (notEmpty ? Color.red : Color.green) : Color.white;
+
+            var activeStateBefore = _imgIcon.gameObject.activeSelf;
+            var activeStateAfter = notEmpty;
+            var activeStateChanged = activeStateAfter != activeStateBefore;
+
+            if (activeStateChanged && notEmpty)
+            {
+                var color = _imgIcon.color;
+                color.a = 0;
+                _imgIcon.color = color;
+
+                Tween.Alpha(_imgIcon, new TweenSettings<float>(0, 1, _tweenSettings));
+
+                StartCoroutine(SpawnParticleCoroutine());
+            }
 
             _imgIcon.gameObject.SetActive(notEmpty);
 
@@ -73,6 +96,15 @@ namespace MayansBane
         void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
         {
             OnMouseExit.SafeInvoke(this);
+        }
+
+        private IEnumerator SpawnParticleCoroutine()
+        {
+            var instance = Instantiate(_particlePrefab, transform);
+
+            Destroy(instance, 2f);
+
+            yield return null;
         }
     }
 }

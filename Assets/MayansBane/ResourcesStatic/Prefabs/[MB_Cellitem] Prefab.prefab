@@ -137,6 +137,23 @@ MonoBehaviour:
   _btn: {fileID: 2843830475489235044}
   _img: {fileID: 7127906615403327208}
   _imgIcon: {fileID: 6013694861655520570}
+  _tweenSettings:
+    duration: 0.2
+    ease: 0
+    customEase:
+      serializedVersion: 2
+      m_Curve: []
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    cycles: 1
+    cycleMode: 0
+    startDelay: 0.2
+    endDelay: 0
+    useUnscaledTime: 0
+    _useFixedUpdate: 0
+    _updateType: 0
+  _particlePrefab: {fileID: 5122528508374442469, guid: 294e9d90f335a1e4183dfda1bdbb38ee, type: 3}
 --- !u!1 &4357220932130481578
 GameObject:
   m_ObjectHideFlags: 0
