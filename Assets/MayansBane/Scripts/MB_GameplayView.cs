@@ -281,6 +281,7 @@ namespace MayansBane
             {
                 Index = _cards.Count,
                 Sprite = staticCard.Sprite,
+                Name = staticCard.Name,
                 DynamicCard = card,
             };
 

@@ -2,6 +2,7 @@ using Core;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.UI;
+using Text = TMPro.TextMeshProUGUI;
 
 namespace MayansBane
 {
@@ -15,6 +16,7 @@ namespace MayansBane
 
         public int Index;
         public Sprite Sprite;
+        public string Name;
         public MB_DynamicCard DynamicCard;
         public bool IsHovering;
         public SplineTransform Spline;
@@ -28,6 +30,9 @@ namespace MayansBane
         [SerializeField]
         private Image _img;
 
+        [SerializeField]
+        private Text _txtName;
+
         private Sequence _enterTween;
         private Sequence _exitTween;
 
@@ -40,6 +45,7 @@ namespace MayansBane
         protected override void OnModelChanged(MB_CardViewModel model)
         {
             _img.sprite = model.Sprite;
+            _txtName.text = model.Name;
         }
 
         public void MoveOnSpline()

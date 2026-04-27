@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: dancer
   Sprite: {fileID: 21300000, guid: b29f9b0a41e2eb844b0f4490cc84ed46, type: 3}
-  Name: 
+  Name: DANCER
 --- !u!114 &4363039431574790235
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -108,7 +108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: ajav
   Sprite: {fileID: 21300000, guid: fd06d9712c627c043a2b978e28b35e90, type: 3}
-  Name: 
+  Name: AJAV
 --- !u!114 &2245666368760970722
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -169,7 +169,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 6
   Sprite: {fileID: 21300000, guid: 2e0c5cec4a712694e9406d9061391572, type: 3}
-  Name: 
+  Name: HOLCAN 7
 --- !u!114 &3989086906289428256
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,7 +230,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 10
   Sprite: {fileID: 21300000, guid: e4eea3e3d512c474995014d6df0720e6, type: 3}
-  Name: 
+  Name: HOLCAN 10
 --- !u!114 &3559193466717625698
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -351,7 +351,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: trader
   Sprite: {fileID: 21300000, guid: ce8cb57e9b6cb82409e56ecbce171118, type: 3}
-  Name: 
+  Name: TRADER
 --- !u!114 &8938744576359071823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -412,7 +412,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: idol
   Sprite: {fileID: 21300000, guid: e61f29e491eff7a4ab2be66cb757770f, type: 3}
-  Name: 
+  Name: IDOL
 --- !u!114 &2893937368090606086
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -473,7 +473,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 2
   Sprite: {fileID: 21300000, guid: d4851d828bf254c45967dc8918959948, type: 3}
-  Name: 
+  Name: HOLCAN 2
 --- !u!114 &7973511862082200636
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -534,7 +534,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 5
   Sprite: {fileID: 21300000, guid: 3719121502d57f64f850fd1381a82be4, type: 3}
-  Name: 
+  Name: HOLCAN 5
 --- !u!114 &8658758018568669351
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -595,7 +595,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 9
   Sprite: {fileID: 21300000, guid: 5b7076222ab84f74db5dc3f5717541c3, type: 3}
-  Name: 
+  Name: HOLCAN 9
 --- !u!114 &6984758926310171970
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -656,7 +656,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: stella
   Sprite: {fileID: 21300000, guid: a9530c8905ff98e478241dde5979f116, type: 3}
-  Name: 
+  Name: STELLA
 --- !u!114 &1336033184028219271
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -717,7 +717,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: shaman
   Sprite: {fileID: 21300000, guid: e6a618bc1d539fc429397a3c136f1e6f, type: 3}
-  Name: 
+  Name: SHAMAN
 --- !u!114 &895023306076650838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -778,7 +778,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 3
   Sprite: {fileID: 21300000, guid: 675f517b3f00a6a4b93fb1c16f66e016, type: 3}
-  Name: 
+  Name: HOLCAN 3
 --- !u!114 &8024845261728243398
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -839,7 +839,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 7
   Sprite: {fileID: 21300000, guid: 7cecb01968e579e4a8b1ae6979f1daf6, type: 3}
-  Name: 
+  Name: HOLCAN 7
 --- !u!114 &5998179654305556141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -900,7 +900,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 8
   Sprite: {fileID: 21300000, guid: f5847509bd7e17044a2930b44bdd222f, type: 3}
-  Name: 
+  Name: HOLCAN 8
 --- !u!114 &9150023465261744948
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -961,7 +961,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 4
   Sprite: {fileID: 21300000, guid: 44ea8bdb43799684ebfc25568ebfadc9, type: 3}
-  Name: 
+  Name: HOLCAN 4
 --- !u!114 &5830610754946369459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1022,7 +1022,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardMono
   Id: holcan 1
   Sprite: {fileID: 21300000, guid: 4c97a770ef908d14e8bb875f1b750ae5, type: 3}
-  Name: 
+  Name: HOLCAN 1
 --- !u!114 &7692225220487888962
 MonoBehaviour:
   m_ObjectHideFlags: 0
