@@ -1,1 +1,1 @@
-py script.py --config "./config.json" --out "../Assets/" --json "items.json"
+py script.py unused --config "./config.json" --out "../Assets/" --json "items.json"

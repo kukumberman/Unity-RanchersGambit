@@ -4,9 +4,14 @@ import urllib.request
 import json
 import csv
 import io
-
+from collections import defaultdict
 
 URL_FORMAT = "https://docs.google.com/spreadsheets/d/{key}/gviz/tq?tqx=out:csv&sheet={sheet_name}"
+URL_FORMAT_CSV = (
+    "https://docs.google.com/spreadsheets/export?format=csv&id={id}&gid={gid}"
+)
+
+CMD_SAVE_I18N = "save_i18n"
 
 
 def row_to_object(row):
@@ -17,8 +22,38 @@ def row_to_object(row):
     }
 
 
+def save_i18n(response_text: str, json_out_path: str):
+    IGNORE_SYMBOL = "#"
+
+    file_like = io.StringIO(response_text)
+    reader = csv.DictReader(file_like, delimiter=",")
+    rows = [row for row in reader]
+
+    grouped = defaultdict(dict)
+
+    for row in rows:
+        keys = list(row.keys())
+        first, *languages = keys
+        key = row[first].strip()
+
+        if len(key) == 0 or key.startswith(IGNORE_SYMBOL):
+            continue
+
+        for lang in languages:
+            if lang.startswith(IGNORE_SYMBOL):
+                continue
+            inner = grouped[lang]
+            inner[key] = row[lang]
+
+    with open(json_out_path, "w", encoding="utf-8") as out_file:
+        json.dump(grouped, out_file, indent=2, ensure_ascii=False)
+
+    print("[+] save_i18n")
+
+
 def main():
     parser = argparse.ArgumentParser()
+    parser.add_argument(dest="command")
     parser.add_argument(
         "-c",
         "--config",
@@ -54,6 +89,7 @@ def main():
 
     args = parser.parse_args()
 
+    command = args.command
     config_path = args.config_path
     out_dir = args.out_dir
     csv_out = args.csv_out
@@ -70,16 +106,23 @@ def main():
     with open(config_path, "r") as config_json_file:
         json_config = json.load(config_json_file)
 
-    key = json_config["key"]
-    sheet_name = json_config["sheet_name"]
-
-    url = URL_FORMAT.format(key=key, sheet_name=sheet_name)
+    if command == CMD_SAVE_I18N:
+        url = URL_FORMAT_CSV.format(id=json_config["id"], gid=json_config["gid"])
+    else:
+        url = URL_FORMAT.format(
+            key=json_config["key"], sheet_name=json_config["sheet_name"]
+        )
 
     with urllib.request.urlopen(url) as response:
         response_bytes = response.read()
         response_text = response_bytes.decode("utf-8")
 
     print("[+] urllib.request.urlopen")
+
+    if command == CMD_SAVE_I18N:
+        if json_out_path != None:
+            save_i18n(response_text, json_out_path)
+        exit(0)
 
     if csv_out_path != None:
         with open(csv_out_path, "w") as csv_out_file:
