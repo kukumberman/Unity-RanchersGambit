@@ -12,8 +12,14 @@ namespace MayansBane
 {
     public sealed class MB_GameplayView : MonoBehaviour
     {
+        private static readonly int s_RedCardIndex = 0;
+        private static readonly int s_GreenCardIndex = 1;
+
         [SerializeField]
         private Image _imgSelectedCard;
+
+        [SerializeField]
+        private Text _txtSelectedCard;
 
         [SerializeField]
         private Text _txtDescription;
@@ -264,8 +270,10 @@ namespace MayansBane
             if (active)
             {
                 var staticCard = _currentItem.ModelRef.DynamicCard.StaticCard;
+                var staticCard_v2 = staticCard.GetComponent<MB_StaticCard>();
 
-                _imgSelectedCard.sprite = staticCard.Sprite;
+                _imgSelectedCard.sprite = staticCard_v2.Sprites[s_RedCardIndex];
+                _txtSelectedCard.text = staticCard.Name;
                 _txtDescription.text = staticCard.Id;
             }
         }
@@ -275,12 +283,13 @@ namespace MayansBane
             var card = _service.AddCard();
 
             var staticCard = card.StaticCard;
+            var staticCard_v2 = staticCard.GetComponent<MB_StaticCard>();
 
             var item = Instantiate(_cardPrefab, _cardsParent);
             item.Model = new MB_CardViewModel
             {
                 Index = _cards.Count,
-                Sprite = staticCard.Sprite,
+                Sprite = staticCard_v2.Sprites[s_RedCardIndex],
                 Name = staticCard.Name,
                 DynamicCard = card,
             };
