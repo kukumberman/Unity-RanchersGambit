@@ -265,6 +265,7 @@ namespace MayansBane
             var active = _currentItem != null;
 
             _imgSelectedCard.gameObject.SetActive(active);
+            _txtSelectedCard.gameObject.SetActive(active);
             _txtDescription.gameObject.SetActive(active);
 
             if (active)
