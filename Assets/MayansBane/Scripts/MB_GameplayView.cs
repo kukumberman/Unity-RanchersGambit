@@ -75,8 +75,14 @@ namespace MayansBane
         private MB_CellCollectionModel _cellCollectionModel;
         private MB_HistoryCollectionModel _historyCollectionModel;
 
+        private MB_AudioManager _audioManager;
+        private MB_SoundCollection _soundCollection;
+
         private void Start()
         {
+            _audioManager = FindFirstObjectByType<MB_AudioManager>();
+            _soundCollection = FindFirstObjectByType<MB_SoundCollection>();
+
             PrimeTweenConfig.SetTweensCapacity(1000);
 
             _camera = Camera.main;
@@ -258,6 +264,8 @@ namespace MayansBane
             UpdateSelection();
 
             UpdateCards();
+
+            _audioManager.PlayOneShot(_soundCollection.ShuffleCard);
         }
 
         private void UpdateSelection()
@@ -482,6 +490,8 @@ namespace MayansBane
             Destroy(cardView.gameObject);
 
             UpdateHistory();
+
+            _audioManager.PlayOneShot(_soundCollection.PlayCard);
         }
 
         private void UpdateCellHoverState(bool isHovering)
