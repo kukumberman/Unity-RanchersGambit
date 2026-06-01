@@ -126,6 +126,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a26cb7b4e49fcad45bbbf188de3f0629, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MB_CardView
+  _verticalOffsetPx: 150
   _arrowStartPoint: {fileID: 6123329685429729946}
   _img: {fileID: 958581959103085269}
   _txtName: {fileID: 4070014999012147143}
@@ -221,8 +222,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 18
+  m_fontSizeBase: 18
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

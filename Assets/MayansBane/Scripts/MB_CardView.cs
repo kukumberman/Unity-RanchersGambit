@@ -25,6 +25,9 @@ namespace MayansBane
     public sealed class MB_CardView : BehaviourWithModel<MB_CardViewModel>
     {
         [SerializeField]
+        private int _verticalOffsetPx = 50;
+
+        [SerializeField]
         private Transform _arrowStartPoint;
 
         [SerializeField]
@@ -94,7 +97,7 @@ namespace MayansBane
 
             if (isHovering)
             {
-                target += Vector3.up * 50;
+                target += Vector3.up * _verticalOffsetPx;
             }
 
             return Tween.Position(transform, target, 0.5f);
