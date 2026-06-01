@@ -658,6 +658,7 @@ GameObject:
   - component: {fileID: 253422475}
   - component: {fileID: 253422477}
   - component: {fileID: 253422478}
+  - component: {fileID: 253422479}
   m_Layer: 0
   m_Name: MB_GameplayView
   m_TagString: Untagged
@@ -680,36 +681,8 @@ MonoBehaviour:
   _imgSelectedCard: {fileID: 1348358032}
   _txtSelectedCard: {fileID: 1348358031}
   _txtDescription: {fileID: 131256520}
-  _splineContainer: {fileID: 431425733}
-  _cardsParent: {fileID: 559584261}
-  _cardPrefab: {fileID: 9095741782008245646, guid: 4326a4833b91d234996046fc9b7f958e, type: 3}
   _addAtStart: 5
-  _maxHandSize: 5
-  _cardHoverSpacingOffset: 0.1
-  _curve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: -2
-      outSlope: -2
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 0.5
-      value: 0
-      inSlope: -2
-      outSlope: -2
-      tangentMode: 34
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  _userCardsView: {fileID: 253422479}
   _arrowView: {fileID: 946299095}
   _cellCollectionView: {fileID: 253422477}
   _historyCollectionView: {fileID: 253422478}
@@ -808,6 +781,48 @@ MonoBehaviour:
   _itemPrefab: {fileID: 9050406731383801420, guid: a1ac3555fb57fe54ab7caa5d55715470, type: 3}
   _parent: {fileID: 1408879225}
   _maxCount: 3
+--- !u!114 &253422479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253422474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 872feb4612b8b46489a34297bcdbffa2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_CardFanView
+  _splineContainer: {fileID: 431425733}
+  _cardsParent: {fileID: 559584261}
+  _cardPrefab: {fileID: 9095741782008245646, guid: 4326a4833b91d234996046fc9b7f958e, type: 3}
+  _maxHandSize: 5
+  _cardHoverSpacingOffset: 0.1
+  _curve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: -2
+      outSlope: -2
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.5
+      value: 0
+      inSlope: -2
+      outSlope: -2
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  _expandHorizontalWhenHover: 0
 --- !u!1 &304374834
 GameObject:
   m_ObjectHideFlags: 0

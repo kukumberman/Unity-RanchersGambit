@@ -4,7 +4,6 @@ using PrimeTween;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.Splines;
 using UnityEngine.UI;
 using Text = TMPro.TextMeshProUGUI;
 
@@ -12,8 +11,8 @@ namespace MayansBane
 {
     public sealed class MB_GameplayView : MonoBehaviour
     {
-        private static readonly int s_RedCardIndex = 0;
-        private static readonly int s_GreenCardIndex = 1;
+        public static readonly int s_RedCardIndex = 0;
+        public static readonly int s_GreenCardIndex = 1;
 
         [SerializeField]
         private Image _imgSelectedCard;
@@ -25,25 +24,10 @@ namespace MayansBane
         private Text _txtDescription;
 
         [SerializeField]
-        private SplineContainer _splineContainer;
-
-        [SerializeField]
-        private Transform _cardsParent;
-
-        [SerializeField]
-        private MB_CardView _cardPrefab;
-
-        [SerializeField]
         private int _addAtStart;
 
         [SerializeField]
-        private int _maxHandSize;
-
-        [SerializeField]
-        private float _cardHoverSpacingOffset;
-
-        [SerializeField]
-        private AnimationCurve _curve;
+        private MB_CardFanView _userCardsView;
 
         [SerializeField]
         private MB_ArrowView _arrowView;
@@ -59,9 +43,6 @@ namespace MayansBane
 
         private MB_GameTableService _service;
 
-        private List<MB_CardView> _cards = new();
-
-        private Camera _camera;
         private Vector2 _currentMousePosition;
         private PointerEventData _pointerEventData;
 
@@ -85,22 +66,21 @@ namespace MayansBane
 
             PrimeTweenConfig.SetTweensCapacity(1000);
 
-            _camera = Camera.main;
-
             _cardsCollection.Setup();
 
             _service = new MB_GameTableService(_cardsCollection);
 
             _pointerEventData = new PointerEventData(EventSystem.current);
 
-            _cardsParent.DestroyChildrens();
-
+            var userStarterCards = new List<MB_DynamicCard>();
             for (int i = 0; i < _addAtStart; i++)
             {
-                AddCard(false);
+                var card = _service.AddCard();
+                userStarterCards.Add(card);
             }
+            _userCardsView.AddStarterCards(userStarterCards);
 
-            UpdateCards();
+            _userCardsView.UpdateCards();
 
             UpdateSelection();
 
@@ -263,7 +243,9 @@ namespace MayansBane
         {
             UpdateSelection();
 
-            UpdateCards();
+            _userCardsView.CurrentItem = _currentItem;
+
+            _userCardsView.UpdateCards();
 
             _audioManager.PlayOneShot(_soundCollection.ShuffleCard);
         }
@@ -291,113 +273,12 @@ namespace MayansBane
         {
             var card = _service.AddCard();
 
-            var staticCard = card.StaticCard;
-            var staticCard_v2 = staticCard.GetComponent<MB_StaticCard>();
-
-            var item = Instantiate(_cardPrefab, _cardsParent);
-            item.Model = new MB_CardViewModel
-            {
-                Index = _cards.Count,
-                Sprite = staticCard_v2.Sprites[s_RedCardIndex],
-                Name = staticCard.Name,
-                DynamicCard = card,
-            };
-
-            _cards.Add(item);
+            _userCardsView.AddCard(card);
 
             if (update)
             {
-                UpdateCards();
+                _userCardsView.UpdateCards();
             }
-        }
-
-        private void UpdateCardIndices()
-        {
-            for (int i = 0; i < _cards.Count; i++)
-            {
-                var card = _cards[i];
-                card.ModelRef.Index = i;
-            }
-        }
-
-        private void UpdateCards()
-        {
-            var childCount = _cards.Count;
-            var cardSpacing = 1f / _maxHandSize;
-            var firstCardPosition = 0.5f - (childCount - 1) * cardSpacing * 0.5f;
-
-            var hoverIndex = _currentItem != null ? _currentItem.ModelRef.Index : -1;
-
-            var isHovering = hoverIndex != -1;
-
-            var epsilon = 0.1f;
-
-            if (isHovering)
-            {
-                epsilon = 0.01f;
-            }
-
-            var min = epsilon;
-            var max = 1f - epsilon;
-
-            for (int i = 0; i < childCount; i++)
-            {
-                var time = firstCardPosition + i * cardSpacing;
-
-                if (childCount > _maxHandSize)
-                {
-                    time = (float)i / (childCount - 1);
-                }
-
-                if (isHovering)
-                {
-                    if (hoverIndex != i)
-                    {
-                        var diff = Mathf.Abs(hoverIndex - i);
-                        var diff01 = (float)diff / _cards.Count;
-
-                        var offsetMultiplier = _curve.Evaluate(diff01);
-
-                        var offset = _cardHoverSpacingOffset * offsetMultiplier;
-
-                        if (i > hoverIndex)
-                        {
-                            time += offset;
-                        }
-                        else
-                        {
-                            time -= offset;
-                        }
-                    }
-                }
-
-                time = Mathf.Lerp(min, max, time);
-
-                var card = _cards[i];
-
-                card.ModelRef.Spline = EvaluateSpline(time);
-
-                card.MoveOnSpline();
-            }
-        }
-
-        private MB_CardViewModel.SplineTransform EvaluateSpline(float time)
-        {
-            var position = _splineContainer.EvaluatePosition(time);
-            position = _camera.WorldToScreenPoint(position);
-
-            var tangent = _splineContainer.EvaluateTangent(time);
-
-            var rotation = Quaternion.LookRotation(
-                Vector3.forward,
-                Vector3.Cross(Vector3.forward, tangent).normalized
-            );
-
-            return new MB_CardViewModel.SplineTransform
-            {
-                Position = position,
-                Rotation = rotation
-            };
         }
 
         private void SetSelectedCard(MB_CardView card)
@@ -453,12 +334,12 @@ namespace MayansBane
 
             UpdateCells();
 
-            UpdateCardIndices();
+            _userCardsView.UpdateCardIndices();
 
             SetCurrentInteraction(null);
             SetSelectedCard(null);
 
-            UpdateCards();
+            _userCardsView.UpdateCards();
         }
 
         private void CellCollectionView_OnCellMouseEnter(MB_CellItemView cell)
@@ -483,9 +364,11 @@ namespace MayansBane
 
         private void Service_OnCardUsed(MB_DynamicCard dynamicCard)
         {
-            var cardView = _cards.Find(x => x.ModelRef.DynamicCard.Guid == dynamicCard.Guid);
+            var cards = _userCardsView.Cards;
 
-            _cards.Remove(cardView);
+            var cardView = cards.Find(x => x.ModelRef.DynamicCard.Guid == dynamicCard.Guid);
+
+            cards.Remove(cardView);
 
             Destroy(cardView.gameObject);
 
