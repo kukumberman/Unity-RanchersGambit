@@ -659,6 +659,7 @@ GameObject:
   - component: {fileID: 253422477}
   - component: {fileID: 253422478}
   - component: {fileID: 253422479}
+  - component: {fileID: 253422480}
   m_Layer: 0
   m_Name: MB_GameplayView
   m_TagString: Untagged
@@ -678,9 +679,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: eac89ac9711665543bb80e7026dfba2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_GameplayView
-  _imgSelectedCard: {fileID: 1348358032}
-  _txtSelectedCard: {fileID: 1348358031}
-  _txtDescription: {fileID: 131256520}
+  _cardSelectionView: {fileID: 253422480}
   _addAtStart: 5
   _userCardsView: {fileID: 253422479}
   _arrowView: {fileID: 946299095}
@@ -823,6 +822,24 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _expandHorizontalWhenHover: 0
+--- !u!114 &253422480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253422474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c54f66a7f113c44479b3c944d7c602c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MB_CardSelectionView
+  _img: {fileID: 1348358032}
+  _txtName: {fileID: 1348358031}
+  _txtDescription: {fileID: 131256520}
+  _active:
+  - {fileID: 2104820483}
+  - {fileID: 487173393}
 --- !u!1 &304374834
 GameObject:
   m_ObjectHideFlags: 0
@@ -8139,6 +8156,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2094743831}
   m_CullTransparentMesh: 1
+--- !u!1 &2104820483 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3563525410803035152, guid: 4326a4833b91d234996046fc9b7f958e, type: 3}
+  m_PrefabInstance: {fileID: 1348358029}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2135637388
 GameObject:
   m_ObjectHideFlags: 0

@@ -4,8 +4,6 @@ using PrimeTween;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using UnityEngine.UI;
-using Text = TMPro.TextMeshProUGUI;
 
 namespace MayansBane
 {
@@ -15,13 +13,7 @@ namespace MayansBane
         public static readonly int s_GreenCardIndex = 1;
 
         [SerializeField]
-        private Image _imgSelectedCard;
-
-        [SerializeField]
-        private Text _txtSelectedCard;
-
-        [SerializeField]
-        private Text _txtDescription;
+        private MB_CardSelectionView _cardSelectionView;
 
         [SerializeField]
         private int _addAtStart;
@@ -252,21 +244,25 @@ namespace MayansBane
 
         private void UpdateSelection()
         {
-            var active = _currentItem != null;
+            var model = new MB_CardSelectionModel
+            {
+                IsVisible = _currentItem != null,
+                Sprite = null,
+                Name = null,
+                Description = null,
+            };
 
-            _imgSelectedCard.gameObject.SetActive(active);
-            _txtSelectedCard.gameObject.SetActive(active);
-            _txtDescription.gameObject.SetActive(active);
-
-            if (active)
+            if (model.IsVisible)
             {
                 var staticCard = _currentItem.ModelRef.DynamicCard.StaticCard;
                 var staticCard_v2 = staticCard.GetComponent<MB_StaticCard>();
 
-                _imgSelectedCard.sprite = staticCard_v2.Sprites[s_RedCardIndex];
-                _txtSelectedCard.text = staticCard.Name;
-                _txtDescription.text = staticCard.Id;
+                model.Sprite = staticCard_v2.Sprites[s_RedCardIndex];
+                model.Name = staticCard.Name;
+                model.Description = staticCard.Id;
             }
+
+            _cardSelectionView.Model = model;
         }
 
         private void AddCard(bool update = true)
