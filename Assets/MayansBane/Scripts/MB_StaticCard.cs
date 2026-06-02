@@ -6,5 +6,9 @@ namespace MayansBane
     {
         public Sprite CellSprite;
         public Sprite[] Sprites = new Sprite[2];
+        public int Points;
+
+        [TextArea(5, 10)]
+        public string Description;
     }
 }

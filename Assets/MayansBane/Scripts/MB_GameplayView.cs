@@ -250,6 +250,7 @@ namespace MayansBane
                 Sprite = null,
                 Name = null,
                 Description = null,
+                Points = 0,
             };
 
             if (model.IsVisible)
@@ -259,7 +260,8 @@ namespace MayansBane
 
                 model.Sprite = staticCard_v2.Sprites[s_RedCardIndex];
                 model.Name = staticCard.Name;
-                model.Description = staticCard.Id;
+                model.Description = staticCard_v2.Description;
+                model.Points = staticCard_v2.Points;
             }
 
             _cardSelectionView.Model = model;

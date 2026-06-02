@@ -11,6 +11,7 @@ namespace MayansBane
         public Sprite Sprite;
         public string Name;
         public string Description;
+        public int Points;
     }
 
     public sealed class MB_CardSelectionView : BehaviourWithModel<MB_CardSelectionModel>
@@ -25,6 +26,9 @@ namespace MayansBane
         private Text _txtDescription;
 
         [SerializeField]
+        private Text _txtPoints;
+
+        [SerializeField]
         private GameObject[] _active;
 
         protected override void OnModelChanged(MB_CardSelectionModel model)
@@ -32,6 +36,7 @@ namespace MayansBane
             _img.sprite = model.Sprite;
             _txtName.text = model.Name;
             _txtDescription.text = model.Description;
+            _txtPoints.text = string.Format("{0}", model.Points);
 
             for (int i = 0; i < _active.Length; i++)
             {
