@@ -7612,7 +7612,7 @@ MonoBehaviour:
   m_text: 5
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d803ea259adc75444a38c35531443cf3, type: 2}
-  m_sharedMaterial: {fileID: -8818752253823323873, guid: d803ea259adc75444a38c35531443cf3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: b19321c153f88e54680f84af124992b6, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -9446,7 +9446,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7415548087833303452, guid: c18de352a8e23784c8e605eda4195b57, type: 3}
       propertyPath: m_fontSize
-      value: 41.45
+      value: 45.9
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
