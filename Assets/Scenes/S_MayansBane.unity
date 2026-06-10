@@ -660,7 +660,9 @@ GameObject:
   - component: {fileID: 253422478}
   - component: {fileID: 253422479}
   - component: {fileID: 253422480}
+  - component: {fileID: 253422483}
   - component: {fileID: 253422481}
+  - component: {fileID: 253422482}
   m_Layer: 0
   m_Name: MB_GameplayView
   m_TagString: Untagged
@@ -688,7 +690,9 @@ MonoBehaviour:
   _historyCollectionView: {fileID: 253422478}
   _playerTitle: {fileID: 1119964040}
   _enemyTitle: {fileID: 2000062180}
+  _timerView: {fileID: 253422483}
   _cardsCollection: {fileID: 488807388}
+  _turnDurationSeconds: 10
 --- !u!4 &253422476
 Transform:
   m_ObjectHideFlags: 0
@@ -782,7 +786,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MB_HistoryCollectionView
   _itemPrefab: {fileID: 9050406731383801420, guid: a1ac3555fb57fe54ab7caa5d55715470, type: 3}
   _parent: {fileID: 1408879225}
-  _maxCount: 3
+  _maxCount: 11
 --- !u!114 &253422479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -863,6 +867,35 @@ MonoBehaviour:
   Enemy:
     Name: Cucumba
     Color: {r: 0.6627451, g: 0.039215688, b: 0, a: 1}
+--- !u!114 &253422482
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253422474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 495453b207fc9a445aa79d5ed89a6f48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_GameplayLoop
+  _enemyBot:
+    WaitBeforeCardUse: 1
+    WaitAfterCardUse: 1
+--- !u!114 &253422483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 253422474}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 55dbd8d40091bae498beb6da1498ff00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_TimerView
+  _txtTimer: {fileID: 2000800382}
+  _btnEndTurn: {fileID: 1513997255}
 --- !u!1 &304374834
 GameObject:
   m_ObjectHideFlags: 0
@@ -6579,7 +6612,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1513997254
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8513,7 +8546,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2000800381
 RectTransform:
   m_ObjectHideFlags: 0

@@ -34,7 +34,13 @@ namespace MayansBane
         private MB_PlayerTitleView _enemyTitle;
 
         [SerializeField]
+        private MB_TimerView _timerView;
+
+        [SerializeField]
         private StaticCardsCollection _cardsCollection;
+
+        [SerializeField]
+        private int _turnDurationSeconds = 10;
 
         private MB_GameTableService _service;
 
@@ -65,7 +71,7 @@ namespace MayansBane
 
             _cardsCollection.Setup();
 
-            _service = new MB_GameTableService(_cardsCollection);
+            _service = new MB_GameTableService(_cardsCollection, _turnDurationSeconds);
 
             _service.GetActor(MB_ActorType.Player).Name = _colorDefs.Player.Name;
             _service.GetActor(MB_ActorType.Enemy).Name = _colorDefs.Enemy.Name;
@@ -75,6 +81,10 @@ namespace MayansBane
             for (int i = 0; i < _addAtStart; i++)
             {
                 _service.AddCard(MB_ActorType.Player);
+            }
+            for (int i = 0; i < _addAtStart; i++)
+            {
+                _service.AddCard(MB_ActorType.Enemy);
             }
             var player = _service.GetActor(MB_ActorType.Player);
             _userCardsView.AddStarterCards(player.Cards);
@@ -117,6 +127,12 @@ namespace MayansBane
             UpdatePlayers();
 
             _service.OnCardUsed += Service_OnCardUsed;
+            _service.OnTimerTick += Service_OnTimerTick;
+
+            _timerView.OnEndTurnClicked += TimerView_OnEndTurnClicked;
+            UpdateTimer();
+
+            FindFirstObjectByType<MB_GameplayLoop>().Begin(_service);
         }
 
         private void Update()
@@ -258,6 +274,15 @@ namespace MayansBane
             model.SetChanged();
         }
 
+        private void UpdateTimer()
+        {
+            _timerView.Model = new MB_TimerModel
+            {
+                CurrentActor = _service.CurrentActor,
+                SecondsLeft = (int)_service.TimeCountdown
+            };
+        }
+
         private void SelectionChanged()
         {
             UpdateSelection();
@@ -371,8 +396,6 @@ namespace MayansBane
                 Debug.Log("`_service.UseCard` returned false");
             }
 
-            UpdateCells();
-
             _userCardsView.UpdateCardIndices();
 
             SetCurrentInteraction(null);
@@ -401,22 +424,36 @@ namespace MayansBane
             }
         }
 
+        private void TimerView_OnEndTurnClicked()
+        {
+            _service.EndTurn(MB_ActorType.Player);
+        }
+
         private void Service_OnCardUsed(MB_DynamicCard dynamicCard)
         {
-            // todo: properly handle card used by actor
-            var cards = _userCardsView.Cards;
+            if (dynamicCard.Actor == MB_ActorType.Player)
+            {
+                var cards = _userCardsView.Cards;
 
-            var cardView = cards.Find(x => x.ModelRef.DynamicCard.Guid == dynamicCard.Guid);
+                var cardView = cards.Find(x => x.ModelRef.DynamicCard.Guid == dynamicCard.Guid);
 
-            cards.Remove(cardView);
+                cards.Remove(cardView);
 
-            Destroy(cardView.gameObject);
+                Destroy(cardView.gameObject);
+            }
+
+            UpdateCells();
 
             UpdateHistory();
 
             _audioManager.PlayOneShot(_soundCollection.PlayCard);
 
             UpdatePlayers();
+        }
+
+        private void Service_OnTimerTick()
+        {
+            UpdateTimer();
         }
 
         private void UpdateCellHoverState(bool isHovering)

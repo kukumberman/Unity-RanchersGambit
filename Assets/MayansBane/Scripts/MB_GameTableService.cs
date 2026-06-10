@@ -7,19 +7,25 @@ namespace MayansBane
     {
         public event Action<MB_DynamicCard> OnCardAdded;
         public event Action<MB_DynamicCard> OnCardUsed;
+        public event Action OnTimerTick;
 
         private Cell[] _cells;
         private List<HistoryItem> _history;
 
         private readonly StaticCardsCollection _cardsCollection;
 
-        public MB_ActorType _currentActor;
-        public Dictionary<MB_ActorType, MB_ActorData> _playersMap;
+        private MB_ActorType _currentActor;
+        private Dictionary<MB_ActorType, MB_ActorData> _playersMap;
+
+        private float _timeCountdown;
+        private readonly int _turnDuration;
 
         public IReadOnlyList<Cell> Cells => _cells;
         public IReadOnlyList<HistoryItem> History => _history;
+        public float TimeCountdown => _timeCountdown;
+        public MB_ActorType CurrentActor => _currentActor;
 
-        public MB_GameTableService(StaticCardsCollection cardsCollection)
+        public MB_GameTableService(StaticCardsCollection cardsCollection, int turnDuration)
         {
             _cardsCollection = cardsCollection;
 
@@ -40,21 +46,24 @@ namespace MayansBane
                 { player.Actor, player },
                 { enemy.Actor, enemy },
             };
+
+            _turnDuration = turnDuration;
+            _timeCountdown = _turnDuration;
         }
 
         public MB_DynamicCard AddCard(MB_ActorType actorType)
         {
-            if (_currentActor != actorType)
-            {
-                throw new InvalidOperationException();
-            }
-
             var actor = _playersMap[actorType];
 
             var randomIndex = actor.Cards.Count % _cardsCollection.AllCards.Count;
             var staticCard = _cardsCollection.AllCards[randomIndex];
 
-            var card = new MB_DynamicCard { Guid = Guid.NewGuid(), StaticCard = staticCard, };
+            var card = new MB_DynamicCard
+            {
+                Guid = Guid.NewGuid(),
+                StaticCard = staticCard,
+                Actor = actorType
+            };
 
             actor.Cards.Add(card);
 
@@ -105,19 +114,61 @@ namespace MayansBane
             return true;
         }
 
+        public void EndTurn(MB_ActorType actorType)
+        {
+            if (_currentActor != actorType)
+            {
+                throw new InvalidOperationException();
+            }
+
+            if (_currentActor == MB_ActorType.Enemy)
+            {
+                _currentActor = MB_ActorType.Player;
+            }
+            else
+            {
+                _currentActor = MB_ActorType.Enemy;
+            }
+
+            _timeCountdown = _turnDuration;
+
+            OnTimerTick.SafeInvoke();
+        }
+
         public MB_ActorData GetActor(MB_ActorType actorType)
         {
             return _playersMap[actorType];
         }
 
-        public bool IsCellEmpty(int index)
+        public bool TickSecond()
         {
-            return _cells[index].Card == null;
+            return TickDelta(1f);
+        }
+
+        public bool TickDelta(float dt)
+        {
+            _timeCountdown -= dt;
+
+            OnTimerTick.SafeInvoke();
+
+            if (_timeCountdown <= 0)
+            {
+                EndTurn(_currentActor);
+
+                return true;
+            }
+
+            return false;
         }
 
         public class Cell
         {
             public MB_DynamicCard Card;
+
+            public bool IsEmpty()
+            {
+                return Card == null;
+            }
         }
 
         public class HistoryItem
