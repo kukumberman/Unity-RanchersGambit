@@ -10,9 +10,11 @@ namespace MayansBane
 
         private Cell[] _cells;
         private List<HistoryItem> _history;
-        private List<MB_DynamicCard> _cards;
 
         private readonly StaticCardsCollection _cardsCollection;
+
+        public MB_ActorType _currentActor;
+        public Dictionary<MB_ActorType, MB_ActorData> _playersMap;
 
         public IReadOnlyList<Cell> Cells => _cells;
         public IReadOnlyList<HistoryItem> History => _history;
@@ -30,25 +32,46 @@ namespace MayansBane
 
             _history = new List<HistoryItem>();
 
-            _cards = new List<MB_DynamicCard>();
+            var player = new MB_ActorData(MB_ActorType.Player);
+            var enemy = new MB_ActorData(MB_ActorType.Enemy);
+
+            _playersMap = new Dictionary<MB_ActorType, MB_ActorData>
+            {
+                { player.Actor, player },
+                { enemy.Actor, enemy },
+            };
         }
 
-        public MB_DynamicCard AddCard()
+        public MB_DynamicCard AddCard(MB_ActorType actorType)
         {
-            var randomIndex = _cards.Count % _cardsCollection.AllCards.Count;
+            if (_currentActor != actorType)
+            {
+                throw new InvalidOperationException();
+            }
+
+            var actor = _playersMap[actorType];
+
+            var randomIndex = actor.Cards.Count % _cardsCollection.AllCards.Count;
             var staticCard = _cardsCollection.AllCards[randomIndex];
 
             var card = new MB_DynamicCard { Guid = Guid.NewGuid(), StaticCard = staticCard, };
 
-            _cards.Add(card);
+            actor.Cards.Add(card);
 
             OnCardAdded.SafeInvoke(card);
 
             return card;
         }
 
-        public bool UseCard(Guid id, int cellIndex)
+        public bool UseCard(MB_ActorType actorType, Guid id, int cellIndex)
         {
+            if (_currentActor != actorType)
+            {
+                throw new InvalidOperationException();
+            }
+
+            var actor = _playersMap[actorType];
+
             if (!(cellIndex >= 0 && cellIndex < _cells.Length))
             {
                 throw new InvalidOperationException();
@@ -61,14 +84,17 @@ namespace MayansBane
                 return false;
             }
 
-            var card = _cards.Find(x => x.Guid == id);
+            var card = actor.Cards.Find(x => x.Guid == id);
 
             if (card == null)
             {
                 return false;
             }
 
-            _cards.Remove(card);
+            var staticCard_v2 = card.StaticCard.GetComponent<MB_StaticCard>();
+            actor.Points += staticCard_v2.Points;
+
+            actor.Cards.Remove(card);
 
             cell.Card = card;
 
@@ -77,6 +103,11 @@ namespace MayansBane
             OnCardUsed.SafeInvoke(card);
 
             return true;
+        }
+
+        public MB_ActorData GetActor(MB_ActorType actorType)
+        {
+            return _playersMap[actorType];
         }
 
         public bool IsCellEmpty(int index)
@@ -100,5 +131,28 @@ namespace MayansBane
     {
         public Guid Guid;
         public StaticCardMono StaticCard;
+        public MB_ActorType Actor;
+    }
+
+    public enum MB_ActorType
+    {
+        Player,
+        Enemy,
+    }
+
+    public class MB_ActorData
+    {
+        public MB_ActorType Actor;
+        public List<MB_DynamicCard> Cards;
+        public string Name;
+        public int Points;
+
+        public MB_ActorData(MB_ActorType actor)
+        {
+            Actor = actor;
+            Cards = new List<MB_DynamicCard>();
+            Name = "";
+            Points = 0;
+        }
     }
 }

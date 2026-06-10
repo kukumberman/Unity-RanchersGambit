@@ -17,6 +17,7 @@ namespace MayansBane
         public int Index;
         public Sprite Sprite;
         public string Name;
+        public Color NameTextColor;
         public MB_DynamicCard DynamicCard;
         public bool IsHovering;
         public SplineTransform Spline;
@@ -49,6 +50,7 @@ namespace MayansBane
         {
             _img.sprite = model.Sprite;
             _txtName.text = model.Name;
+            _txtName.color = model.NameTextColor;
         }
 
         public void MoveOnSpline()

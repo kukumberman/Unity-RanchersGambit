@@ -198,7 +198,7 @@ MonoBehaviour:
   m_text: AJAV
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d803ea259adc75444a38c35531443cf3, type: 2}
-  m_sharedMaterial: {fileID: -8818752253823323873, guid: d803ea259adc75444a38c35531443cf3, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: a7da797a7562f8b46ad34f15b75c9811, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

@@ -68,7 +68,7 @@ MonoBehaviour:
   m_text: Fabu
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d803ea259adc75444a38c35531443cf3, type: 2}
-  m_sharedMaterial: {fileID: 2100000, guid: b19321c153f88e54680f84af124992b6, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 18d43f207ec813046993f66ff03a93b2, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -283,6 +283,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2411929513872077743}
+  - component: {fileID: 4065273090470258672}
   m_Layer: 5
   m_Name: PlayerTitleUI
   m_TagString: Untagged
@@ -312,6 +313,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 400}
   m_SizeDelta: {x: 310, y: 100}
   m_Pivot: {x: 0, y: 0.5}
+--- !u!114 &4065273090470258672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3822063833568243444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26fbad2d18c580941aedd68d236662a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_PlayerTitleView
+  _txtName: {fileID: 7415548087833303452}
+  _txtPoints: {fileID: 2584915289951168129}
 --- !u!1 &5147448493797779774
 GameObject:
   m_ObjectHideFlags: 0

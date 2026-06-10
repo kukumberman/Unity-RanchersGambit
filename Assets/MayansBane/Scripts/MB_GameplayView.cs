@@ -9,9 +9,6 @@ namespace MayansBane
 {
     public sealed class MB_GameplayView : MonoBehaviour
     {
-        public static readonly int s_RedCardIndex = 0;
-        public static readonly int s_GreenCardIndex = 1;
-
         [SerializeField]
         private MB_CardSelectionView _cardSelectionView;
 
@@ -29,6 +26,12 @@ namespace MayansBane
 
         [SerializeField]
         private MB_HistoryCollectionView _historyCollectionView;
+
+        [SerializeField]
+        private MB_PlayerTitleView _playerTitle;
+
+        [SerializeField]
+        private MB_PlayerTitleView _enemyTitle;
 
         [SerializeField]
         private StaticCardsCollection _cardsCollection;
@@ -50,11 +53,13 @@ namespace MayansBane
 
         private MB_AudioManager _audioManager;
         private MB_SoundCollection _soundCollection;
+        private MB_ColorDefinitions _colorDefs;
 
         private void Start()
         {
             _audioManager = FindFirstObjectByType<MB_AudioManager>();
             _soundCollection = FindFirstObjectByType<MB_SoundCollection>();
+            _colorDefs = FindFirstObjectByType<MB_ColorDefinitions>();
 
             PrimeTweenConfig.SetTweensCapacity(1000);
 
@@ -62,15 +67,17 @@ namespace MayansBane
 
             _service = new MB_GameTableService(_cardsCollection);
 
+            _service.GetActor(MB_ActorType.Player).Name = _colorDefs.Player.Name;
+            _service.GetActor(MB_ActorType.Enemy).Name = _colorDefs.Enemy.Name;
+
             _pointerEventData = new PointerEventData(EventSystem.current);
 
-            var userStarterCards = new List<MB_DynamicCard>();
             for (int i = 0; i < _addAtStart; i++)
             {
-                var card = _service.AddCard();
-                userStarterCards.Add(card);
+                _service.AddCard(MB_ActorType.Player);
             }
-            _userCardsView.AddStarterCards(userStarterCards);
+            var player = _service.GetActor(MB_ActorType.Player);
+            _userCardsView.AddStarterCards(player.Cards);
 
             _userCardsView.UpdateCards();
 
@@ -104,6 +111,10 @@ namespace MayansBane
             };
 
             _historyCollectionView.Model = _historyCollectionModel;
+
+            _playerTitle.Model = new MB_PlayerTitleModel() { Actor = MB_ActorType.Player };
+            _enemyTitle.Model = new MB_PlayerTitleModel() { Actor = MB_ActorType.Enemy };
+            UpdatePlayers();
 
             _service.OnCardUsed += Service_OnCardUsed;
         }
@@ -231,6 +242,22 @@ namespace MayansBane
             item.OnPointerExit();
         }
 
+        private void UpdatePlayers()
+        {
+            UpdateActorTitle(_playerTitle.ModelRef);
+            UpdateActorTitle(_enemyTitle.ModelRef);
+        }
+
+        private void UpdateActorTitle(MB_PlayerTitleModel model)
+        {
+            var actor = _service.GetActor(model.Actor);
+
+            model.Name = actor.Name;
+            model.Points = actor.Points;
+
+            model.SetChanged();
+        }
+
         private void SelectionChanged()
         {
             UpdateSelection();
@@ -251,6 +278,7 @@ namespace MayansBane
                 Name = null,
                 Description = null,
                 Points = 0,
+                NameTextColor = _colorDefs.Player.Color,
             };
 
             if (model.IsVisible)
@@ -258,7 +286,7 @@ namespace MayansBane
                 var staticCard = _currentItem.ModelRef.DynamicCard.StaticCard;
                 var staticCard_v2 = staticCard.GetComponent<MB_StaticCard>();
 
-                model.Sprite = staticCard_v2.Sprites[s_RedCardIndex];
+                model.Sprite = staticCard_v2.GetPlayerSprite();
                 model.Name = staticCard.Name;
                 model.Description = staticCard_v2.Description;
                 model.Points = staticCard_v2.Points;
@@ -269,7 +297,7 @@ namespace MayansBane
 
         private void AddCard(bool update = true)
         {
-            var card = _service.AddCard();
+            var card = _service.AddCard(MB_ActorType.Player);
 
             _userCardsView.AddCard(card);
 
@@ -310,6 +338,15 @@ namespace MayansBane
         {
             var cell = _service.Cells[model.Index];
 
+            model.IconColor =
+                cell.Card != null
+                    ? (
+                        cell.Card.Actor == MB_ActorType.Player
+                            ? _colorDefs.Player.Color
+                            : _colorDefs.Enemy.Color
+                    )
+                    : Color.white;
+
             model.IconSprite =
                 cell.Card != null
                     ? cell.Card.StaticCard.GetComponent<MB_StaticCard>().CellSprite
@@ -323,7 +360,11 @@ namespace MayansBane
                 return;
             }
 
-            var success = _service.UseCard(_selectedCard.ModelRef.DynamicCard.Guid, cell.Index);
+            var success = _service.UseCard(
+                MB_ActorType.Player,
+                _selectedCard.ModelRef.DynamicCard.Guid,
+                cell.Index
+            );
 
             if (!success)
             {
@@ -362,6 +403,7 @@ namespace MayansBane
 
         private void Service_OnCardUsed(MB_DynamicCard dynamicCard)
         {
+            // todo: properly handle card used by actor
             var cards = _userCardsView.Cards;
 
             var cardView = cards.Find(x => x.ModelRef.DynamicCard.Guid == dynamicCard.Guid);
@@ -373,6 +415,8 @@ namespace MayansBane
             UpdateHistory();
 
             _audioManager.PlayOneShot(_soundCollection.PlayCard);
+
+            UpdatePlayers();
         }
 
         private void UpdateCellHoverState(bool isHovering)
@@ -392,10 +436,15 @@ namespace MayansBane
 
             for (int i = 0; i < items.Length; i++)
             {
-                var sprite = items[i].Card.StaticCard.GetComponent<MB_StaticCard>().CellSprite;
+                var item = items[i];
+                var sprite = item.Card.StaticCard.GetComponent<MB_StaticCard>().CellSprite;
+                var iconColor =
+                    item.Card.Actor == MB_ActorType.Player
+                        ? _colorDefs.Player.Color
+                        : _colorDefs.Enemy.Color;
 
                 _historyCollectionModel.ItemModels.Add(
-                    new MB_HistoryItemModel { IconSprite = sprite }
+                    new MB_HistoryItemModel { IconSprite = sprite, IconColor = iconColor }
                 );
             }
 

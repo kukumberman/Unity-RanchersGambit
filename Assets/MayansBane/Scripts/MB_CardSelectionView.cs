@@ -9,6 +9,7 @@ namespace MayansBane
     {
         public bool IsVisible;
         public Sprite Sprite;
+        public Color NameTextColor;
         public string Name;
         public string Description;
         public int Points;
@@ -35,6 +36,7 @@ namespace MayansBane
         {
             _img.sprite = model.Sprite;
             _txtName.text = model.Name;
+            _txtName.color = model.NameTextColor;
             _txtDescription.text = model.Description;
             _txtPoints.text = string.Format("{0}", model.Points);
 

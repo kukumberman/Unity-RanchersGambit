@@ -7,6 +7,7 @@ namespace MayansBane
     public sealed class MB_HistoryItemModel : Observable
     {
         public Sprite IconSprite;
+        public Color IconColor;
     }
 
     public sealed class MB_HistoryItemView : BehaviourWithModel<MB_HistoryItemModel>
@@ -19,6 +20,7 @@ namespace MayansBane
             _imgIcon.gameObject.SetActive(model.IconSprite != null);
 
             _imgIcon.sprite = model.IconSprite;
+            _imgIcon.color = model.IconColor;
         }
     }
 }

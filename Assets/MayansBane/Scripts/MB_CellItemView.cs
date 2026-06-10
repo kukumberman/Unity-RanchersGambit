@@ -13,6 +13,7 @@ namespace MayansBane
         public int Index;
         public Sprite CellSprite;
         public Sprite IconSprite;
+        public Color IconColor;
         public bool IsHovering;
     }
 
@@ -66,7 +67,7 @@ namespace MayansBane
 
             if (activeStateChanged && notEmpty)
             {
-                var color = _imgIcon.color;
+                var color = model.IconColor;
                 color.a = 0;
                 _imgIcon.color = color;
 

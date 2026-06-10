@@ -28,6 +28,7 @@ namespace MayansBane
         private bool _expandHorizontalWhenHover;
 
         private Camera _camera;
+        private MB_ColorDefinitions _colorDefs;
         private List<MB_CardView> _cards = new();
 
         public List<MB_CardView> Cards => _cards;
@@ -37,6 +38,8 @@ namespace MayansBane
         public void AddStarterCards(IList<MB_DynamicCard> cards)
         {
             _camera = Camera.main;
+
+            _colorDefs = FindFirstObjectByType<MB_ColorDefinitions>();
 
             _cardsParent.DestroyChildrens();
 
@@ -55,8 +58,9 @@ namespace MayansBane
             item.Model = new MB_CardViewModel
             {
                 Index = _cards.Count,
-                Sprite = staticCard_v2.Sprites[MB_GameplayView.s_RedCardIndex],
+                Sprite = staticCard_v2.GetPlayerSprite(),
                 Name = staticCard.Name,
+                NameTextColor = _colorDefs.Player.Color,
                 DynamicCard = card,
             };
 
