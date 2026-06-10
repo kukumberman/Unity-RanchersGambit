@@ -33,7 +33,7 @@ namespace MayansBane
 
             for (int i = 0; i < _cells.Length; i++)
             {
-                _cells[i] = new Cell { Card = null };
+                _cells[i] = new Cell { Index = i, Card = null };
             }
 
             _history = new List<HistoryItem>();
@@ -163,6 +163,7 @@ namespace MayansBane
 
         public class Cell
         {
+            public int Index;
             public MB_DynamicCard Card;
 
             public bool IsEmpty()

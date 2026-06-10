@@ -51,8 +51,9 @@ namespace MayansBane
 
                     var emptyCells = _service.Cells.Where(x => x.IsEmpty()).ToArray();
                     var cellIndex = random.Next(0, emptyCells.Length);
+                    var randomCell = emptyCells[cellIndex];
 
-                    _service.UseCard(ENEMY, card.Guid, cellIndex);
+                    _service.UseCard(ENEMY, card.Guid, randomCell.Index);
 
                     yield return new WaitForSeconds(_enemyBot.WaitAfterCardUse);
 
