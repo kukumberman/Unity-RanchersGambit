@@ -376,6 +376,8 @@ namespace MayansBane
                 cell.Card != null
                     ? cell.Card.StaticCard.GetComponent<MB_StaticCard>().CellSprite
                     : null;
+
+            model.State = cell.CurrentState;
         }
 
         private void CellCollectionView_OnCellClicked(MB_CellItemView cell)

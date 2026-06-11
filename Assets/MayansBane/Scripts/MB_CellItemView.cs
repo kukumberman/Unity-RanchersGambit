@@ -15,6 +15,7 @@ namespace MayansBane
         public Sprite IconSprite;
         public Color IconColor;
         public bool IsHovering;
+        public MB_GameTableService.Cell.State State;
     }
 
     public sealed class MB_CellItemView
@@ -86,16 +87,31 @@ namespace MayansBane
 
         private void ButtonClickHandler()
         {
+            if (!IsDynamic())
+            {
+                return;
+            }
+
             OnClick.SafeInvoke(this);
         }
 
         void IPointerEnterHandler.OnPointerEnter(PointerEventData eventData)
         {
+            if (!IsDynamic())
+            {
+                return;
+            }
+
             OnMouseEnter.SafeInvoke(this);
         }
 
         void IPointerExitHandler.OnPointerExit(PointerEventData eventData)
         {
+            if (!IsDynamic())
+            {
+                return;
+            }
+
             OnMouseExit.SafeInvoke(this);
         }
 
@@ -106,6 +122,11 @@ namespace MayansBane
             Destroy(instance, 2f);
 
             yield return null;
+        }
+
+        private bool IsDynamic()
+        {
+            return Model.State == MB_GameTableService.Cell.State.Default;
         }
     }
 }

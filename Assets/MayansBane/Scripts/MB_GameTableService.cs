@@ -33,8 +33,15 @@ namespace MayansBane
 
             for (int i = 0; i < _cells.Length; i++)
             {
-                _cells[i] = new Cell { Index = i, Card = null };
+                _cells[i] = new Cell
+                {
+                    Index = i,
+                    Card = null,
+                    CurrentState = Cell.State.Default
+                };
             }
+
+            _cells[24].CurrentState = Cell.State.Locked;
 
             _history = new List<HistoryItem>();
 
@@ -88,7 +95,7 @@ namespace MayansBane
 
             var cell = _cells[cellIndex];
 
-            if (cell.Card != null)
+            if (!cell.IsEmpty())
             {
                 return false;
             }
@@ -163,12 +170,19 @@ namespace MayansBane
 
         public class Cell
         {
+            public enum State
+            {
+                Default,
+                Locked,
+            }
+
             public int Index;
+            public State CurrentState;
             public MB_DynamicCard Card;
 
             public bool IsEmpty()
             {
-                return Card == null;
+                return Card == null && CurrentState == State.Default;
             }
         }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Linq;
+using MayansBane.Cards.Components;
 using UnityEngine;
 
 namespace MayansBane
@@ -46,10 +47,25 @@ namespace MayansBane
                     yield return new WaitForSeconds(_enemyBot.WaitBeforeCardUse);
 
                     var enemy = _service.GetActor(ENEMY);
-                    var cardIndex = random.Next(0, enemy.Cards.Count);
-                    var card = enemy.Cards[cardIndex];
+                    var playableCards = enemy.Cards.Where(IsCardUsedByBot).ToArray();
+
+                    if (playableCards.Length == 0)
+                    {
+                        Debug.LogError("playableCards.Length == 0");
+                        yield break;
+                    }
+
+                    var cardIndex = random.Next(0, playableCards.Length);
+                    var card = playableCards[cardIndex];
 
                     var emptyCells = _service.Cells.Where(x => x.IsEmpty()).ToArray();
+
+                    if (emptyCells.Length == 0)
+                    {
+                        Debug.LogError("playableCards.Length == 0");
+                        yield break;
+                    }
+
                     var cellIndex = random.Next(0, emptyCells.Length);
                     var randomCell = emptyCells[cellIndex];
 
@@ -60,6 +76,13 @@ namespace MayansBane
                     _service.EndTurn(ENEMY);
                 }
             }
+        }
+
+        private bool IsCardUsedByBot(MB_DynamicCard card)
+        {
+            var component = card.StaticCard.GetComponent<MB_CardUsedByBot>();
+
+            return component != null;
         }
 
         [Serializable]
