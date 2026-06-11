@@ -62,7 +62,7 @@ namespace MayansBane
 
                     if (emptyCells.Length == 0)
                     {
-                        Debug.LogError("playableCards.Length == 0");
+                        Debug.LogError("emptyCells.Length == 0");
                         yield break;
                     }
 
