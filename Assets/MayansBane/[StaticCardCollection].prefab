@@ -61,6 +61,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 92c52216be35da74d8ba52a7202312d5, type: 3}
+  IconShadowSprite: {fileID: -1206625032, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: e168dfa422f436d4a9ae1dfac230962b, type: 3}
   - {fileID: 21300000, guid: ef8bdd074e0bf7548ae369cb75617bfb, type: 3}
@@ -128,6 +129,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: ddd6b5def8a29a04aa220c23f39eca9a, type: 3}
+  IconShadowSprite: {fileID: 730731934, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: caaf06a01d04fcb4b9edfcbdffb0f128, type: 3}
   - {fileID: 21300000, guid: 56979342e01c29c409f2fe9abfa8a2cc, type: 3}
@@ -197,6 +199,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: acab2f9548ea8de42b785a440ab70205, type: 3}
+  IconShadowSprite: {fileID: -1117819053, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: cdf37a069c8cfbb4f85c291e82f39586, type: 3}
   - {fileID: 21300000, guid: 621af74de3982cb4ab61acba653c1374, type: 3}
@@ -276,6 +279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 6ae6781b32a48374ab4de896dbb2731f, type: 3}
+  IconShadowSprite: {fileID: -1122737519, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 64fd9b5cbca09534bb0d92c9711dccf2, type: 3}
   - {fileID: 21300000, guid: bc40980f1099aea4f90af51cdb53abc3, type: 3}
@@ -414,6 +418,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 75d1530b80632b54b9f18c0e27555029, type: 3}
+  IconShadowSprite: {fileID: 1948838599, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 032890fa8af27f2469905bf6b9e31b3a, type: 3}
   - {fileID: 21300000, guid: fbf2b93bad7cfed4894601bb065753f2, type: 3}
@@ -485,6 +490,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 58d9c0830f41c5343b1a67d29db68f57, type: 3}
+  IconShadowSprite: {fileID: 733435277, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 03815722ee4e5c24eac7b766ec1ce766, type: 3}
   - {fileID: 21300000, guid: c0a3199392521d04299c8751cea4ca71, type: 3}
@@ -555,6 +561,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 197ad4fe50b0b8f42bcd19c114b9f32b, type: 3}
+  IconShadowSprite: {fileID: -968305440, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: f5127802a971f2748a98329dbcc7ac20, type: 3}
   - {fileID: 21300000, guid: 46d83c8a1a6e77e43a43cdfe01e0a960, type: 3}
@@ -634,6 +641,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 957cc931ba4fdc04584ddb2c31b76c24, type: 3}
+  IconShadowSprite: {fileID: 1763590057, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 979f8c27265a9f74d9aa86aff70592d8, type: 3}
   - {fileID: 21300000, guid: 47cfbd675a9d2ea41927c2e7631a4909, type: 3}
@@ -713,6 +721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 495f5b7a2cab58c46b63767dc4d50d6e, type: 3}
+  IconShadowSprite: {fileID: 100419650, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 49d0bb84c5ebc8a488cfe65873ce7b2b, type: 3}
   - {fileID: 21300000, guid: 3f89482fcafc6334c8612e564eb91881, type: 3}
@@ -791,6 +800,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: ac338bbc2d4a9b8468f54cd662b75e0f, type: 3}
+  IconShadowSprite: {fileID: -182396485, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 94bf561a6c4def942aa9343d3edbd8d3, type: 3}
   - {fileID: 21300000, guid: 668a703d6d4dfb94c94949231d136ece, type: 3}
@@ -858,6 +868,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 4e2662ae98062344b89d23b0f9aa3b50, type: 3}
+  IconShadowSprite: {fileID: -568045859, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 01b25e7201ce4f0459c6d5629b62568d, type: 3}
   - {fileID: 21300000, guid: a4e4b8fe2826bb040bfe6e55331ff371, type: 3}
@@ -926,6 +937,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: a81434adef38b3f4794afda1515f9c91, type: 3}
+  IconShadowSprite: {fileID: -1118708938, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: ae192ac482bfed049bb89996b7275b7a, type: 3}
   - {fileID: 21300000, guid: e8c45ec3750491d4497a22bcdb1ca3c9, type: 3}
@@ -1005,6 +1017,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 3717b68775018b547ae850d6b4f358b7, type: 3}
+  IconShadowSprite: {fileID: 1499445366, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: b790a9190ee8b2d40b6d2a94bb5628d0, type: 3}
   - {fileID: 21300000, guid: e7a616a35a768e746b1ff29c0d925c86, type: 3}
@@ -1084,6 +1097,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 60be0a345a74ef84db6ef9be6f065ac0, type: 3}
+  IconShadowSprite: {fileID: -338767088, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 72fc7e1a96df7c549ba21510d10e35ac, type: 3}
   - {fileID: 21300000, guid: 58594f7348b7f8c42a4a0806306227b6, type: 3}
@@ -1163,6 +1177,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 7e6015fc268ae684d951ee23883db341, type: 3}
+  IconShadowSprite: {fileID: 1793682003, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 53b305ea7b158de41b92ea6c8d394d89, type: 3}
   - {fileID: 21300000, guid: 9e3848da96536f747905ff4377d8520f, type: 3}
@@ -1242,6 +1257,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
   CellSprite: {fileID: 21300000, guid: 3236422b507366548b1af97c1d3346c9, type: 3}
+  IconShadowSprite: {fileID: -526766325, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 6d73b0f2ceddb7449a5518dde21654da, type: 3}
   - {fileID: 21300000, guid: 163b543e10ca464449f90884bbac8ee4, type: 3}

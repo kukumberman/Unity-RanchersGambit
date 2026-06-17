@@ -376,10 +376,11 @@ namespace MayansBane
                     )
                     : Color.white;
 
-            model.IconSprite =
-                cell.Card != null
-                    ? cell.Card.StaticCard.GetComponent<MB_StaticCard>().CellSprite
-                    : null;
+            var staticCard_v2 =
+                cell.Card != null ? cell.Card.StaticCard.GetComponent<MB_StaticCard>() : null;
+
+            model.IconSprite = cell.Card != null ? staticCard_v2.CellSprite : null;
+            model.IconShadowSprite = cell.Card != null ? staticCard_v2.IconShadowSprite : null;
 
             model.State = cell.CurrentState;
         }

@@ -13,6 +13,7 @@ namespace MayansBane
         public int Index;
         public Sprite CellSprite;
         public Sprite IconSprite;
+        public Sprite IconShadowSprite;
         public Color IconColor;
         public bool IsHovering;
         public MB_GameTableService.Cell.State State;
@@ -35,6 +36,12 @@ namespace MayansBane
 
         [SerializeField]
         private Image _imgIcon;
+
+        [SerializeField]
+        private Image _imgIconShadow;
+
+        [SerializeField]
+        private CanvasGroup _canvasGroup;
 
         [SerializeField]
         private TweenSettings _tweenSettings;
@@ -68,20 +75,22 @@ namespace MayansBane
 
             if (activeStateChanged && notEmpty)
             {
-                var color = model.IconColor;
-                color.a = 0;
-                _imgIcon.color = color;
+                _imgIcon.color = model.IconColor;
 
-                Tween.Alpha(_imgIcon, new TweenSettings<float>(0, 1, _tweenSettings));
+                _canvasGroup.alpha = 0;
+
+                Tween.Alpha(_canvasGroup, new TweenSettings<float>(0, 1, _tweenSettings));
 
                 StartCoroutine(SpawnParticleCoroutine());
             }
 
             _imgIcon.gameObject.SetActive(notEmpty);
+            _imgIconShadow.gameObject.SetActive(notEmpty);
 
             if (notEmpty)
             {
                 _imgIcon.sprite = model.IconSprite;
+                _imgIconShadow.sprite = model.IconShadowSprite;
             }
         }
 

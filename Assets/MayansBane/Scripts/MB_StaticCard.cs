@@ -8,6 +8,8 @@ namespace MayansBane
         public static readonly int s_GreenCardIndex = 1;
 
         public Sprite CellSprite;
+        public Sprite IconShadowSprite;
+
         public Sprite[] Sprites = new Sprite[2];
         public int Points;
 
