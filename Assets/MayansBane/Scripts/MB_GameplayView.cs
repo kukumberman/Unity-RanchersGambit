@@ -57,6 +57,8 @@ namespace MayansBane
         private MB_CellCollectionModel _cellCollectionModel;
         private MB_HistoryCollectionModel _historyCollectionModel;
 
+        private bool _isPlayerUsedCard = false;
+
         private MB_AudioManager _audioManager;
         private MB_SoundCollection _soundCollection;
         private MB_ColorDefinitions _colorDefs;
@@ -128,6 +130,7 @@ namespace MayansBane
 
             _service.OnCardUsed += Service_OnCardUsed;
             _service.OnTimerTick += Service_OnTimerTick;
+            _service.OnTurnStarted += Service_OnTurnStarted;
 
             _timerView.OnEndTurnClicked += TimerView_OnEndTurnClicked;
             UpdateTimer();
@@ -278,6 +281,7 @@ namespace MayansBane
         {
             _timerView.Model = new MB_TimerModel
             {
+                IsPlayedUsedCard = _isPlayerUsedCard,
                 CurrentActor = _service.CurrentActor,
                 SecondsLeft = (int)_service.TimeCountdown
             };
@@ -442,7 +446,11 @@ namespace MayansBane
                 cards.Remove(cardView);
 
                 Destroy(cardView.gameObject);
+
+                _isPlayerUsedCard = true;
             }
+
+            UpdateTimer();
 
             UpdateCells();
 
@@ -456,6 +464,11 @@ namespace MayansBane
         private void Service_OnTimerTick()
         {
             UpdateTimer();
+        }
+
+        private void Service_OnTurnStarted()
+        {
+            _isPlayerUsedCard = false;
         }
 
         private void UpdateCellHoverState(bool isHovering)

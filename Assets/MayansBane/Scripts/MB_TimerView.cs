@@ -8,6 +8,7 @@ namespace MayansBane
 {
     public sealed class MB_TimerModel : Observable
     {
+        public bool IsPlayedUsedCard;
         public MB_ActorType CurrentActor;
         public int SecondsLeft;
     }
@@ -15,6 +16,9 @@ namespace MayansBane
     public sealed class MB_TimerView : BehaviourWithModel<MB_TimerModel>
     {
         public event Action OnEndTurnClicked;
+
+        [SerializeField]
+        private bool _useSimpleFormat;
 
         [SerializeField]
         private Text _txtTimer;
@@ -38,9 +42,14 @@ namespace MayansBane
         {
             var ts = TimeSpan.FromSeconds(model.SecondsLeft);
             var formatted = ts.ToString(@"mm\:ss");
-            _txtTimer.text = formatted;
 
-            _btnEndTurn.gameObject.SetActive(model.CurrentActor == MB_ActorType.Player);
+            var simpleText = string.Format("{0}", model.SecondsLeft);
+            _txtTimer.text = _useSimpleFormat ? simpleText : formatted;
+
+            var btnVisible = model.CurrentActor == MB_ActorType.Player;
+            btnVisible &= model.IsPlayedUsedCard;
+
+            _btnEndTurn.gameObject.SetActive(btnVisible);
         }
 
         private void EndTurnButtonClickHandler()

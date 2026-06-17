@@ -7,6 +7,7 @@ namespace MayansBane
     {
         public event Action<MB_DynamicCard> OnCardAdded;
         public event Action<MB_DynamicCard> OnCardUsed;
+        public event Action OnTurnStarted;
         public event Action OnTimerTick;
 
         private Cell[] _cells;
@@ -140,6 +141,8 @@ namespace MayansBane
             _timeCountdown = _turnDuration;
 
             OnTimerTick.SafeInvoke();
+
+            OnTurnStarted.SafeInvoke();
         }
 
         public MB_ActorData GetActor(MB_ActorType actorType)
