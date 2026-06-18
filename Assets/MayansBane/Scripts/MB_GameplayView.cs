@@ -482,6 +482,11 @@ namespace MayansBane
 
         private void UpdateCellHoverState(bool isHovering)
         {
+            if (_cellUnderMouseCursor == null)
+            {
+                return;
+            }
+
             var itemModel = _cellCollectionModel.ItemModels[_cellUnderMouseCursor.Index];
 
             itemModel.IsHovering = isHovering;
