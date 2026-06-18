@@ -55,11 +55,10 @@ namespace MayansBane
             _txtTimer.text = _useSimpleFormat ? simpleText : formatted;
 
             var btnVisible = model.CurrentActor == MB_ActorType.Player;
-            btnVisible &= model.IsPlayedUsedCard;
 
             _imgHighlight.sprite = GetHighlightSprite();
 
-            _btnEndTurn.enabled = btnVisible;
+            _btnEndTurn.gameObject.SetActive(btnVisible);
         }
 
         private void EndTurnButtonClickHandler()
