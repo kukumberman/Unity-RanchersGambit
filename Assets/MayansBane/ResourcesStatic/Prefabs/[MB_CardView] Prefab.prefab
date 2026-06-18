@@ -126,7 +126,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a26cb7b4e49fcad45bbbf188de3f0629, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MB_CardView
-  _verticalOffsetPx: 150
+  _verticalOffsetPx: 110
+  _verticalOffsetPxWhenSelected: -20
   _arrowStartPoint: {fileID: 6123329685429729946}
   _img: {fileID: 958581959103085269}
   _txtName: {fileID: 4070014999012147143}

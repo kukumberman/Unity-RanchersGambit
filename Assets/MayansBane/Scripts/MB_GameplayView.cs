@@ -335,6 +335,17 @@ namespace MayansBane
 
         private void SetSelectedCard(MB_CardView card)
         {
+            if (card != null)
+            {
+                card.ModelRef.IsSelected = true;
+                card.OnPointerEnter();
+            }
+
+            if (card == null && _selectedCard != null)
+            {
+                _selectedCard.ModelRef.IsSelected = false;
+            }
+
             _selectedCard = card;
 
             UpdateArrowVisibility();

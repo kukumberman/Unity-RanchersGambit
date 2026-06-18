@@ -20,6 +20,7 @@ namespace MayansBane
         public Color NameTextColor;
         public MB_DynamicCard DynamicCard;
         public bool IsHovering;
+        public bool IsSelected;
         public SplineTransform Spline;
     }
 
@@ -27,6 +28,9 @@ namespace MayansBane
     {
         [SerializeField]
         private int _verticalOffsetPx = 50;
+
+        [SerializeField]
+        private int _verticalOffsetPxWhenSelected = 50;
 
         [SerializeField]
         private Transform _arrowStartPoint;
@@ -99,7 +103,8 @@ namespace MayansBane
 
             if (isHovering)
             {
-                target += Vector3.up * _verticalOffsetPx;
+                var amount = Model.IsSelected ? _verticalOffsetPxWhenSelected : _verticalOffsetPx;
+                target += Vector3.up * amount;
             }
 
             return Tween.Position(transform, target, 0.5f);
