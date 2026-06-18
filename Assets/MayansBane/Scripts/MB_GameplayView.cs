@@ -13,9 +13,6 @@ namespace MayansBane
         private MB_CardSelectionView _cardSelectionView;
 
         [SerializeField]
-        private int _addAtStart;
-
-        [SerializeField]
         private MB_CardFanView _userCardsView;
 
         [SerializeField]
@@ -40,7 +37,7 @@ namespace MayansBane
         private StaticCardsCollection _cardsCollection;
 
         [SerializeField]
-        private int _turnDurationSeconds = 10;
+        private MB_GameTableService.Config _config;
 
         private MB_GameTableService _service;
 
@@ -73,18 +70,18 @@ namespace MayansBane
 
             _cardsCollection.Setup();
 
-            _service = new MB_GameTableService(_cardsCollection, _turnDurationSeconds);
+            _service = new MB_GameTableService(_cardsCollection, _config);
 
             _service.GetActor(MB_ActorType.Player).Name = _colorDefs.Player.Name;
             _service.GetActor(MB_ActorType.Enemy).Name = _colorDefs.Enemy.Name;
 
             _pointerEventData = new PointerEventData(EventSystem.current);
 
-            for (int i = 0; i < _addAtStart; i++)
+            for (int i = 0; i < _config.PlayerCardsAmount; i++)
             {
                 _service.AddCard(MB_ActorType.Player);
             }
-            for (int i = 0; i < _addAtStart; i++)
+            for (int i = 0; i < _config.BotCardsAmount; i++)
             {
                 _service.AddCard(MB_ActorType.Enemy);
             }

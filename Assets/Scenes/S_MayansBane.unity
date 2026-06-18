@@ -684,7 +684,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_GameplayView
   _cardSelectionView: {fileID: 253422480}
-  _addAtStart: 16
   _userCardsView: {fileID: 253422479}
   _arrowView: {fileID: 946299095}
   _cellCollectionView: {fileID: 253422477}
@@ -693,7 +692,14 @@ MonoBehaviour:
   _enemyTitle: {fileID: 2000062180}
   _timerView: {fileID: 253422483}
   _cardsCollection: {fileID: 488807388}
-  _turnDurationSeconds: 30
+  _config:
+    TurnDuration: 30
+    UsePlayerSeed: 1
+    PlayerCardsSeed: 0
+    PlayerCardsAmount: 5
+    UseBotSeed: 1
+    BotCardsSeed: 1
+    BotCardsAmount: 16
 --- !u!4 &253422476
 Transform:
   m_ObjectHideFlags: 0
@@ -773,6 +779,57 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2cd669840779878488e898ad5f7cd4cf, type: 3}
   - {fileID: 21300000, guid: f2f893121c731c742898cf0bf8b20ae2, type: 3}
   - {fileID: 21300000, guid: 1693e95fab0661449a686003aab38301, type: 3}
+  _cellSpritesNew:
+  - {fileID: 1139927414, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 2102201716, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 1912383509, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 506248065, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -714462318, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 1442233020, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1542343871, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 1155546102, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 1057385239, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1076243809, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 2085938773, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -681163935, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 54083108, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -886478021, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 695103591, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1758027974, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1571826460, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 1866771589, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 110441813, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 158366166, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -354838188, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 1507205225, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1468551248, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1145120353, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -176123880, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 592211971, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1914036334, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -255415592, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 371403617, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -746802726, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1889221380, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 1143221505, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1871855833, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 26739188, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 1525922456, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1517445375, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1191800526, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 97751051, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1682419259, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 882369285, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1159231241, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1361900734, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1730616651, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 612311886, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1499159208, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1047258311, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1228094182, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: 224960658, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  - {fileID: -1074353113, guid: 6087b1125ab727d40bbe4c2d1460ddd3, type: 3}
+  _useNewSprites: 1
 --- !u!114 &253422478
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -883,6 +940,7 @@ MonoBehaviour:
   _enemyBot:
     WaitBeforeCardUse: 1
     WaitAfterCardUse: 1
+  _seed: 0
 --- !u!114 &253422483
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -898,6 +956,10 @@ MonoBehaviour:
   _useSimpleFormat: 1
   _txtTimer: {fileID: 2000800382}
   _btnEndTurn: {fileID: 2019337932}
+  _imgHighlight: {fileID: 2019337930}
+  _spriteRed: {fileID: 21300000, guid: 2f309e01a4653d242b2b0f7d7142a6f6, type: 3}
+  _spriteYellow: {fileID: 21300000, guid: 517e5d930823ff9468c70c0050385881, type: 3}
+  _spriteGreen: {fileID: 21300000, guid: 12d7934e48e4f7b46ac6f15c0cb891b9, type: 3}
 --- !u!114 &253422484
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8831,7 +8893,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 00:59
+  m_text: 32
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: d803ea259adc75444a38c35531443cf3, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 6d04200ba05d1eb40871dcf548736b81, type: 2}
@@ -8858,8 +8920,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 40
-  m_fontSizeBase: 40
+  m_fontSize: 60
+  m_fontSizeBase: 60
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

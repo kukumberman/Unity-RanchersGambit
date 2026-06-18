@@ -24,14 +24,22 @@ namespace MayansBane
         [SerializeField]
         private Sprite[] _cellSprites;
 
+        [SerializeField]
+        private Sprite[] _cellSpritesNew;
+
+        [SerializeField]
+        private bool _useNewSprites;
+
         protected override void OnModelChanged(MB_CellCollectionModel model)
         {
             _parent.DestroyChildrens();
 
+            var array = _useNewSprites ? _cellSpritesNew : _cellSprites;
+
             for (int i = 0; i < model.ItemModels.Length; i++)
             {
                 var itemModel = model.ItemModels[i];
-                itemModel.CellSprite = _cellSprites[itemModel.Index];
+                itemModel.CellSprite = array[itemModel.Index];
 
                 var item = Instantiate(_prefab, _parent);
 

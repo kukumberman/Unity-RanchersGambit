@@ -66,8 +66,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e168dfa422f436d4a9ae1dfac230962b, type: 3}
   - {fileID: 21300000, guid: ef8bdd074e0bf7548ae369cb75617bfb, type: 3}
   Points: 5
-  Description: After being played, you may swap positions with any adjacent opponent
-    card.
+  Description: <b>Swaps</b> positions with an adjacent opponent's card. Cannot <b>swap</b>
+    through walls.
 --- !u!1 &698105230987927687
 GameObject:
   m_ObjectHideFlags: 0
@@ -134,9 +134,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: caaf06a01d04fcb4b9edfcbdffb0f128, type: 3}
   - {fileID: 21300000, guid: 56979342e01c29c409f2fe9abfa8a2cc, type: 3}
   Points: 5
-  Description: "Choose one: \r\n<b>(1)</b> Look at the top 3 cards of your deck and
-    reorder them.\r\n<b>(2)</b> Look at the top 3 cards of your opponent\u2019s deck
-    and reorder them."
+  Description: <b>Choose:</b> look at the top 3 cards of your deck <b>OR</b> the
+    opponent's deck, then return them in any order.
 --- !u!1 &986257803057336721
 GameObject:
   m_ObjectHideFlags: 0
@@ -204,7 +203,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: cdf37a069c8cfbb4f85c291e82f39586, type: 3}
   - {fileID: 21300000, guid: 621af74de3982cb4ab61acba653c1374, type: 3}
   Points: 6
-  Description: No effect
+  Description: 
 --- !u!114 &8124171232756319616
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -284,7 +283,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 64fd9b5cbca09534bb0d92c9711dccf2, type: 3}
   - {fileID: 21300000, guid: bc40980f1099aea4f90af51cdb53abc3, type: 3}
   Points: 10
-  Description: No effect
+  Description: 
 --- !u!114 &6402402092656650359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423,12 +422,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 032890fa8af27f2469905bf6b9e31b3a, type: 3}
   - {fileID: 21300000, guid: fbf2b93bad7cfed4894601bb065753f2, type: 3}
   Points: 5
-  Description: 'Choose one:
-
-    <b>(1)</b> Draw 1 extra card from your deck.
-
-    <b>(2)</b>
-    Play 1 additional card this turn.'
+  Description: <b>Choose:</b> <b>draw</b> 1 card from the deck <b>OR</b> play an
+    additional card.
 --- !u!1 &3049825612159564350
 GameObject:
   m_ObjectHideFlags: 0
@@ -495,10 +490,12 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 03815722ee4e5c24eac7b766ec1ce766, type: 3}
   - {fileID: 21300000, guid: c0a3199392521d04299c8751cea4ca71, type: 3}
   Points: 5
-  Description: After being played, the <b>Idol</b> may jump to an adjacent <b>Holcan</b>.
-    The <b>Holcan</b> is discarded. The <b>Idol</b> occupies its cell. <b>Idol</b>
-    Points = 5 + power of the devoured card. Also an <b>Idol</b> may devour another
-    <b>Idol</b>, after that both are discarded.
+  Description: '<b>Jumps</b> to <b>devour</b> an adjacent Holcan and claims its position.
+
+    <b>Devouring</b>
+    an enemy <b>Idol</b> discards both.
+
+    Cannot <b>jump</b> through walls.'
 --- !u!1 &3125172377086580920
 GameObject:
   m_ObjectHideFlags: 0
@@ -566,7 +563,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: f5127802a971f2748a98329dbcc7ac20, type: 3}
   - {fileID: 21300000, guid: 46d83c8a1a6e77e43a43cdfe01e0a960, type: 3}
   Points: 2
-  Description: No effect
+  Description: 
 --- !u!114 &8503445028150523680
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -646,7 +643,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 979f8c27265a9f74d9aa86aff70592d8, type: 3}
   - {fileID: 21300000, guid: 47cfbd675a9d2ea41927c2e7631a4909, type: 3}
   Points: 5
-  Description: No effect
+  Description: 
 --- !u!114 &2999840521614133555
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -726,7 +723,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 49d0bb84c5ebc8a488cfe65873ce7b2b, type: 3}
   - {fileID: 21300000, guid: 3f89482fcafc6334c8612e564eb91881, type: 3}
   Points: 9
-  Description: No effect
+  Description: 
 --- !u!114 &4027927149967383358
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -805,8 +802,8 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 94bf561a6c4def942aa9343d3edbd8d3, type: 3}
   - {fileID: 21300000, guid: 668a703d6d4dfb94c94949231d136ece, type: 3}
   Points: 0
-  Description: "<b>Stella's</b> score = 15 \xD7 the number of default combinations
-    it participates in."
+  Description: <b>Yields</b> 15 points multiplied by the number of <b>Formations</b>
+    it participates in.
 --- !u!1 &5440118574131904486
 GameObject:
   m_ObjectHideFlags: 0
@@ -873,8 +870,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 01b25e7201ce4f0459c6d5629b62568d, type: 3}
   - {fileID: 21300000, guid: a4e4b8fe2826bb040bfe6e55331ff371, type: 3}
   Points: 5
-  Description: "After being played, you may destroy 1 of your adjacent cards and
-    then 1 opponent\u2019s card. Destroyed cards need to be discarded."
+  Description: <b>Sacrifice</b> adjacent friendly card and then opponent's card.
 --- !u!1 &5534979819775139831
 GameObject:
   m_ObjectHideFlags: 0
@@ -942,7 +938,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ae192ac482bfed049bb89996b7275b7a, type: 3}
   - {fileID: 21300000, guid: e8c45ec3750491d4497a22bcdb1ca3c9, type: 3}
   Points: 3
-  Description: No effect
+  Description: 
 --- !u!114 &8846671991571928124
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1022,7 +1018,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b790a9190ee8b2d40b6d2a94bb5628d0, type: 3}
   - {fileID: 21300000, guid: e7a616a35a768e746b1ff29c0d925c86, type: 3}
   Points: 7
-  Description: No effect
+  Description: 
 --- !u!114 &7205653545507744101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1102,7 +1098,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 72fc7e1a96df7c549ba21510d10e35ac, type: 3}
   - {fileID: 21300000, guid: 58594f7348b7f8c42a4a0806306227b6, type: 3}
   Points: 8
-  Description: No effect
+  Description: 
 --- !u!114 &8424210524341492366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1126,7 +1122,6 @@ GameObject:
   - component: {fileID: 7762655789754325635}
   - component: {fileID: 1429274325166318501}
   - component: {fileID: 5830610754946369459}
-  - component: {fileID: 1881781270795061836}
   m_Layer: 0
   m_Name: holcan 4
   m_TagString: Untagged
@@ -1176,25 +1171,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0824e15cc9affab46afb018d034e8245, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StaticCard
-  CellSprite: {fileID: 21300000, guid: 7e6015fc268ae684d951ee23883db341, type: 3}
+  CellSprite: {fileID: 21300000, guid: faa0dfb838fd2324f94a41cd989ad6a9, type: 3}
   IconShadowSprite: {fileID: 1793682003, guid: 4bb4d2cb84c0a6944b264c0eac3eb8c6, type: 3}
   Sprites:
   - {fileID: 21300000, guid: 53b305ea7b158de41b92ea6c8d394d89, type: 3}
   - {fileID: 21300000, guid: 9e3848da96536f747905ff4377d8520f, type: 3}
   Points: 4
-  Description: No effect
---- !u!114 &1881781270795061836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8787337403591650129}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bc0033c203216041a61875b998d3deb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MayansBane.Cards.Components.MB_CardUsedByBot
+  Description: 
 --- !u!1 &8801767025108681863
 GameObject:
   m_ObjectHideFlags: 0
@@ -1262,7 +1245,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6d73b0f2ceddb7449a5518dde21654da, type: 3}
   - {fileID: 21300000, guid: 163b543e10ca464449f90884bbac8ee4, type: 3}
   Points: 1
-  Description: No effect
+  Description: 
 --- !u!114 &480258134699630856
 MonoBehaviour:
   m_ObjectHideFlags: 0

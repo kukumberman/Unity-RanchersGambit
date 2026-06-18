@@ -3,6 +3,7 @@ using System.Collections;
 using System.Linq;
 using MayansBane.Cards.Components;
 using UnityEngine;
+using Random = System.Random;
 
 namespace MayansBane
 {
@@ -11,11 +12,18 @@ namespace MayansBane
         [SerializeField]
         private EnemyBotParams _enemyBot;
 
+        [SerializeField]
+        private int _seed;
+
         private MB_GameTableService _service;
+
+        private Random _random;
 
         public void Begin(MB_GameTableService service)
         {
             _service = service;
+
+            _random = new Random(_seed);
 
             StartCoroutine(TimerTick());
             StartCoroutine(EnemyBrain());
@@ -36,8 +44,6 @@ namespace MayansBane
         {
             const MB_ActorType ENEMY = MB_ActorType.Enemy;
 
-            var random = new System.Random(0);
-
             while (true)
             {
                 yield return null;
@@ -55,7 +61,7 @@ namespace MayansBane
                         yield break;
                     }
 
-                    var cardIndex = random.Next(0, playableCards.Length);
+                    var cardIndex = _random.Next(0, playableCards.Length);
                     var card = playableCards[cardIndex];
 
                     var emptyCells = _service.Cells.Where(x => x.IsEmpty()).ToArray();
@@ -66,7 +72,7 @@ namespace MayansBane
                         yield break;
                     }
 
-                    var cellIndex = random.Next(0, emptyCells.Length);
+                    var cellIndex = _random.Next(0, emptyCells.Length);
                     var randomCell = emptyCells[cellIndex];
 
                     _service.UseCard(ENEMY, card.Guid, randomCell.Index);

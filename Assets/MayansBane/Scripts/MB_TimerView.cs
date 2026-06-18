@@ -26,6 +26,14 @@ namespace MayansBane
         [SerializeField]
         private Button _btnEndTurn;
 
+        [SerializeField]
+        private Image _imgHighlight;
+
+        [SerializeField]
+        private Sprite _spriteRed,
+            _spriteYellow,
+            _spriteGreen;
+
         public MB_TimerModel ModelRef => Model;
 
         protected override void OnEnable()
@@ -49,12 +57,26 @@ namespace MayansBane
             var btnVisible = model.CurrentActor == MB_ActorType.Player;
             btnVisible &= model.IsPlayedUsedCard;
 
-            _btnEndTurn.gameObject.SetActive(btnVisible);
+            _imgHighlight.sprite = GetHighlightSprite();
+
+            _btnEndTurn.enabled = btnVisible;
         }
 
         private void EndTurnButtonClickHandler()
         {
             OnEndTurnClicked.SafeInvoke();
+        }
+
+        private Sprite GetHighlightSprite()
+        {
+            if (Model.CurrentActor == MB_ActorType.Player)
+            {
+                return Model.IsPlayedUsedCard ? _spriteGreen : _spriteYellow;
+            }
+            else
+            {
+                return _spriteRed;
+            }
         }
     }
 }

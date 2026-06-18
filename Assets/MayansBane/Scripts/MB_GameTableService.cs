@@ -14,21 +14,22 @@ namespace MayansBane
         private List<HistoryItem> _history;
 
         private readonly StaticCardsCollection _cardsCollection;
+        private readonly Config _config;
 
         private MB_ActorType _currentActor;
         private Dictionary<MB_ActorType, MB_ActorData> _playersMap;
 
         private float _timeCountdown;
-        private readonly int _turnDuration;
 
         public IReadOnlyList<Cell> Cells => _cells;
         public IReadOnlyList<HistoryItem> History => _history;
         public float TimeCountdown => _timeCountdown;
         public MB_ActorType CurrentActor => _currentActor;
 
-        public MB_GameTableService(StaticCardsCollection cardsCollection, int turnDuration)
+        public MB_GameTableService(StaticCardsCollection cardsCollection, Config config)
         {
             _cardsCollection = cardsCollection;
+            _config = config;
 
             _cells = new Cell[7 * 7];
 
@@ -46,8 +47,8 @@ namespace MayansBane
 
             _history = new List<HistoryItem>();
 
-            var player = new MB_ActorData(MB_ActorType.Player);
-            var enemy = new MB_ActorData(MB_ActorType.Enemy);
+            var player = new MB_ActorData(MB_ActorType.Player, _config.PlayerCardsSeed);
+            var enemy = new MB_ActorData(MB_ActorType.Enemy, _config.BotCardsSeed);
 
             _playersMap = new Dictionary<MB_ActorType, MB_ActorData>
             {
@@ -55,15 +56,27 @@ namespace MayansBane
                 { enemy.Actor, enemy },
             };
 
-            _turnDuration = turnDuration;
-            _timeCountdown = _turnDuration;
+            _timeCountdown = _config.TurnDuration;
         }
 
         public MB_DynamicCard AddCard(MB_ActorType actorType)
         {
             var actor = _playersMap[actorType];
 
-            var randomIndex = actor.Cards.Count % _cardsCollection.AllCards.Count;
+            var useSeed =
+                actorType == MB_ActorType.Player ? _config.UsePlayerSeed : _config.UseBotSeed;
+
+            int randomIndex;
+
+            if (useSeed)
+            {
+                randomIndex = actor.Random.Next(0, _cardsCollection.AllCards.Count);
+            }
+            else
+            {
+                randomIndex = actor.Cards.Count % _cardsCollection.AllCards.Count;
+            }
+
             var staticCard = _cardsCollection.AllCards[randomIndex];
 
             var card = new MB_DynamicCard
@@ -138,7 +151,7 @@ namespace MayansBane
                 _currentActor = MB_ActorType.Enemy;
             }
 
-            _timeCountdown = _turnDuration;
+            _timeCountdown = _config.TurnDuration;
 
             OnTimerTick.SafeInvoke();
 
@@ -169,6 +182,18 @@ namespace MayansBane
             }
 
             return false;
+        }
+
+        [Serializable]
+        public sealed class Config
+        {
+            public int TurnDuration;
+            public bool UsePlayerSeed;
+            public int PlayerCardsSeed;
+            public int PlayerCardsAmount;
+            public bool UseBotSeed;
+            public int BotCardsSeed;
+            public int BotCardsAmount;
         }
 
         public class Cell
@@ -215,13 +240,15 @@ namespace MayansBane
         public List<MB_DynamicCard> Cards;
         public string Name;
         public int Points;
+        public Random Random;
 
-        public MB_ActorData(MB_ActorType actor)
+        public MB_ActorData(MB_ActorType actor, int seed)
         {
             Actor = actor;
             Cards = new List<MB_DynamicCard>();
             Name = "";
             Points = 0;
+            Random = new Random(seed);
         }
     }
 }
