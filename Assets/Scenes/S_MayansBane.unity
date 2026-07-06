@@ -1058,7 +1058,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StartBehaviour
   _gameStart: {fileID: 1845915233}
   _overrideInitialState: 1
-  _initialState: 1
+  _initialState: 0
 --- !u!114 &1845915233
 MonoBehaviour:
   m_ObjectHideFlags: 0
