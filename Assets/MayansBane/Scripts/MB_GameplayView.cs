@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Injection;
 using PrimeTween;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -34,10 +35,9 @@ namespace MayansBane
         private MB_TimerView _timerView;
 
         [SerializeField]
-        private StaticCardsCollection _cardsCollection;
-
-        [SerializeField]
         private MB_GameTableService.Config _config;
+
+        private StaticCardsCollection _cardsCollection;
 
         private MB_GameTableService _service;
 
@@ -65,6 +65,11 @@ namespace MayansBane
             _audioManager = FindFirstObjectByType<MB_AudioManager>();
             _soundCollection = FindFirstObjectByType<MB_SoundCollection>();
             _colorDefs = FindFirstObjectByType<MB_ColorDefinitions>();
+
+            var gameView = Context.Current.Get<MB_GameView>();
+
+            _cardsCollection = gameView.StaticCardsCollection;
+            _userCardsView.Init(gameView.SplinePlayerCards);
 
             PrimeTweenConfig.SetTweensCapacity(1000);
 

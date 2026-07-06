@@ -1,3 +1,4 @@
+using Injection;
 using UnityEngine;
 using UnityEngine.Splines;
 
@@ -5,7 +6,6 @@ namespace MayansBane
 {
     public sealed class MB_ArrowView : MonoBehaviour
     {
-        [SerializeField]
         private SplineContainer _splineContainer;
 
         [SerializeField]
@@ -48,6 +48,11 @@ namespace MayansBane
             }
 
             Instantiate(_arrowHeadPrefab, _parent);
+        }
+
+        private void Start()
+        {
+            _splineContainer = Context.Current.Get<MB_GameView>().SplineArrow;
         }
 
         public void HandleUpdate(Vector2 from, Vector2 to)

@@ -6,7 +6,6 @@ namespace MayansBane
 {
     public sealed class MB_CardFanView : MonoBehaviour
     {
-        [SerializeField]
         private SplineContainer _splineContainer;
 
         [SerializeField]
@@ -34,6 +33,11 @@ namespace MayansBane
         public List<MB_CardView> Cards => _cards;
 
         public MB_CardView CurrentItem { get; set; }
+
+        public void Init(SplineContainer spline)
+        {
+            _splineContainer = spline;
+        }
 
         public void AddStarterCards(IList<MB_DynamicCard> cards)
         {
