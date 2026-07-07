@@ -11,6 +11,8 @@ namespace MayansBane.UI
 {
     public sealed class MainMenuHudModel : Observable
     {
+        public SettingsHudModel SettingsModel;
+
         public sealed class Localization
         {
             //
@@ -23,6 +25,7 @@ namespace MayansBane.UI
     {
         event Action OnPlayClicked;
         event Action OnExitClicked;
+        event Action OnSettingsChanged;
     }
 
     public sealed class MB_MainMenuHudMediator : Mediator<IMainMenuHudView>
@@ -39,6 +42,9 @@ namespace MayansBane.UI
         [Inject]
         private MB_GameModel _gameModel;
 
+        [Inject]
+        private MB_SettingsManager _settingsManager;
+
         private MainMenuHudModel _viewModel;
 
         protected override void Show()
@@ -47,10 +53,15 @@ namespace MayansBane.UI
 
             _view.OnPlayClicked += View_OnPlayClicked;
             _view.OnExitClicked += View_OnExitClicked;
+            _view.OnSettingsChanged += View_OnSettingsChanged;
 
             _viewModel = new MainMenuHudModel
             {
-                //
+                SettingsModel = new SettingsHudModel
+                {
+                    IsWebPlatform = _settingsManager.IsWebPlatform(),
+                    Settings = _gameModel.Settings,
+                },
                 I18N = new MainMenuHudModel.Localization(),
             };
 
@@ -65,6 +76,7 @@ namespace MayansBane.UI
 
             _view.OnPlayClicked -= View_OnPlayClicked;
             _view.OnExitClicked -= View_OnExitClicked;
+            _view.OnSettingsChanged -= View_OnSettingsChanged;
         }
 
         private void LocalizationManager_OnLanguageChanged()
@@ -84,6 +96,13 @@ namespace MayansBane.UI
 #else
             UnityEngine.Application.Quit();
 #endif
+        }
+
+        private void View_OnSettingsChanged()
+        {
+            _settingsManager.Apply();
+
+            _gameModel.Save();
         }
 
         private void PopulateLocalizedText()

@@ -11,6 +11,8 @@ namespace MayansBane.UI
         [SerializeField]
         private Slider _slider;
 
+        public float Value => _slider.value;
+
         private void OnEnable()
         {
             _slider.onValueChanged.AddListener(SliderOnValueChanged);

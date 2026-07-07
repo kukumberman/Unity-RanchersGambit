@@ -1,14 +1,24 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Core;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace MayansBane.UI
 {
-    public sealed class SettingsHudViewUGUI : MonoBehaviour
+    public sealed class SettingsHudModel : Observable
     {
+        public bool IsWebPlatform;
+        public MB_Settings Settings;
+    }
+
+    public sealed class SettingsHudViewUGUI : BehaviourWithModel<SettingsHudModel>
+    {
+        private static readonly string[] s_OptionNotAvailable = new string[] { "Not available" };
+
         public event Action OnCloseClicked;
+        public event Action OnChanged;
 
         [SerializeField]
         private Button _btnClose;
@@ -40,7 +50,35 @@ namespace MayansBane.UI
         private ScreenModeData[] _displayValues;
         private string[] _monitorValues;
 
-        private void Start()
+        protected override void OnEnable()
+        {
+            _btnClose.onClick.AddListener(OnCloseButtonClicked);
+
+            _resolution.OnValueChanged += Resolution_OnValueChanged;
+            _displayMode.OnValueChanged += DisplayMode_OnValueChanged;
+            _monitor.OnValueChanged += Monitor_OnValueChanged;
+            _language.OnValueChanged += Language_OnValueChanged;
+
+            _masterVolume.OnValueChanged += MasterVolume_OnValueChanged;
+            _musicVolume.OnValueChanged += MusicVolume_OnValueChanged;
+            _effectVolume.OnValueChanged += EffectVolume_OnValueChanged;
+        }
+
+        protected override void OnDisable()
+        {
+            _btnClose.onClick.RemoveListener(OnCloseButtonClicked);
+
+            _resolution.OnValueChanged -= Resolution_OnValueChanged;
+            _displayMode.OnValueChanged -= DisplayMode_OnValueChanged;
+            _monitor.OnValueChanged -= Monitor_OnValueChanged;
+            _language.OnValueChanged -= Language_OnValueChanged;
+
+            _masterVolume.OnValueChanged -= MasterVolume_OnValueChanged;
+            _musicVolume.OnValueChanged -= MusicVolume_OnValueChanged;
+            _effectVolume.OnValueChanged -= EffectVolume_OnValueChanged;
+        }
+
+        protected override void OnApplyModel(SettingsHudModel model)
         {
             GatherSystemValues();
 
@@ -49,22 +87,9 @@ namespace MayansBane.UI
             UpdateInitialValue();
         }
 
-        private void OnEnable()
+        protected override void OnModelChanged(SettingsHudModel model)
         {
-            _btnClose.onClick.AddListener(OnCloseButtonClicked);
-
-            _resolution.OnValueChanged += Resolution_OnValueChanged;
-            _displayMode.OnValueChanged += DisplayMode_OnValueChanged;
-            _monitor.OnValueChanged += Monitor_OnValueChanged;
-        }
-
-        private void OnDisable()
-        {
-            _btnClose.onClick.RemoveListener(OnCloseButtonClicked);
-
-            _resolution.OnValueChanged -= Resolution_OnValueChanged;
-            _displayMode.OnValueChanged -= DisplayMode_OnValueChanged;
-            _monitor.OnValueChanged -= Monitor_OnValueChanged;
+            UpdateText();
         }
 
         private void OnCloseButtonClicked()
@@ -74,24 +99,55 @@ namespace MayansBane.UI
 
         private void Resolution_OnValueChanged(SettingsWidgetCarousel sender)
         {
-            UpdateScreen();
+            Model.Settings.ResolutionSize = _resolutionValues[sender.Value];
+
+            OnChanged.SafeInvoke();
         }
 
         private void DisplayMode_OnValueChanged(SettingsWidgetCarousel sender)
         {
-            UpdateScreen();
+            Model.Settings.ScreenMode = _displayValues[sender.Value].Mode;
+
+            OnChanged.SafeInvoke();
         }
 
         private void Monitor_OnValueChanged(SettingsWidgetCarousel sender)
         {
-            Display.displays[sender.Value].Activate();
+            Model.Settings.Monitor = sender.Value;
+
+            OnChanged.SafeInvoke();
+        }
+
+        private void Language_OnValueChanged(SettingsWidgetCarousel sender)
+        {
+            Model.Settings.PreferredLanguage = _languages[sender.Value];
+
+            OnChanged.SafeInvoke();
+        }
+
+        private void MasterVolume_OnValueChanged(SettingsWidgetSlider sender)
+        {
+            Model.Settings.MasterVolume01 = sender.Value;
+
+            OnChanged.SafeInvoke();
+        }
+
+        private void MusicVolume_OnValueChanged(SettingsWidgetSlider sender)
+        {
+            Model.Settings.MusicVolume01 = sender.Value;
+
+            OnChanged.SafeInvoke();
+        }
+
+        private void EffectVolume_OnValueChanged(SettingsWidgetSlider sender)
+        {
+            Model.Settings.EffectsVolume01 = sender.Value;
+
+            OnChanged.SafeInvoke();
         }
 
         private void GatherSystemValues()
         {
-            var displays = new List<DisplayInfo>();
-            Screen.GetDisplayLayout(displays);
-
             Resolution[] resolutions = Screen.resolutions;
 
             _resolutionValues = resolutions
@@ -109,9 +165,19 @@ namespace MayansBane.UI
                 new("Windowed", FullScreenMode.Windowed),
             };
 
-            _monitorValues = displays
-                .Select((x, idx) => string.Format("{0}: {1}", idx, x.name))
-                .ToArray();
+            if (!Model.IsWebPlatform)
+            {
+                var displays = new List<DisplayInfo>();
+                Screen.GetDisplayLayout(displays);
+
+                _monitorValues = displays
+                    .Select((x, idx) => string.Format("{0}: {1}", idx, x.name))
+                    .ToArray();
+            }
+            else
+            {
+                _monitorValues = s_OptionNotAvailable;
+            }
         }
 
         private void UpdateText()
@@ -129,43 +195,66 @@ namespace MayansBane.UI
             _musicVolume.SetMinMax(0f, 1f);
             _effectVolume.SetMinMax(0f, 1f);
 
+            _language.SetItems(_languages.Select(x => x.ToString()).ToArray());
+
+            if (Model.IsWebPlatform)
+            {
+                _resolution.SetItems(s_OptionNotAvailable);
+                _displayMode.SetItems(s_OptionNotAvailable);
+                _monitor.SetItems(s_OptionNotAvailable);
+
+                return;
+            }
+
             _resolution.SetItems(
                 _resolutionValues.Select(vec => string.Format("{0}x{1}", vec.x, vec.y)).ToArray()
             );
             _displayMode.SetItems(_displayValues.Select(x => x.Name).ToArray());
             _monitor.SetItems(_monitorValues);
-            _language.SetItems(_languages.Select(x => x.ToString()).ToArray());
         }
 
         private void UpdateInitialValue()
         {
-            var currentResolution = Screen.currentResolution;
+            var settings = Model.Settings;
 
-            var resolutionIndex = Array.FindIndex(
-                _resolutionValues,
-                (vec) => vec.x == currentResolution.width && vec.y == currentResolution.height
+            var currentResolution = Screen.currentResolution;
+            var currentResolutionSize = new Vector2Int(
+                currentResolution.width,
+                currentResolution.height
             );
 
-            if (resolutionIndex == -1)
+            var screenSizes = new Vector2Int[] { settings.ResolutionSize, currentResolutionSize, };
+
+            var resolutionIndex = -1;
+
+            foreach (var item in screenSizes)
             {
-                resolutionIndex = 0;
+                resolutionIndex = Array.FindIndex(
+                    _resolutionValues,
+                    (vec) => vec == currentResolutionSize
+                );
+
+                if (resolutionIndex != -1)
+                {
+                    break;
+                }
             }
 
+            var displayModeIndex = Array.FindIndex(
+                _displayValues,
+                (x) => x.Mode == settings.ScreenMode
+            );
+            var monitorIndex = settings.Monitor;
+            var languageIndex = Array.FindIndex(_languages, (x) => x == settings.PreferredLanguage);
+
             _resolution.SetValueWithoutNotify(resolutionIndex);
-            _displayMode.SetValueWithoutNotify(0);
-            _monitor.SetValueWithoutNotify(0);
-            _language.SetValueWithoutNotify(0);
+            _displayMode.SetValueWithoutNotify(displayModeIndex);
+            _monitor.SetValueWithoutNotify(monitorIndex);
+            _language.SetValueWithoutNotify(languageIndex);
 
-            _masterVolume.SetValueWithoutNotify(0);
-            _musicVolume.SetValueWithoutNotify(0);
-            _effectVolume.SetValueWithoutNotify(0);
-        }
-
-        private void UpdateScreen()
-        {
-            var vec = _resolutionValues[_resolution.Value];
-            var mode = _displayValues[_displayMode.Value].Mode;
-            Screen.SetResolution(vec.x, vec.y, mode, Screen.currentResolution.refreshRateRatio);
+            _masterVolume.SetValueWithoutNotify(settings.MasterVolume01);
+            _musicVolume.SetValueWithoutNotify(settings.MusicVolume01);
+            _effectVolume.SetValueWithoutNotify(settings.EffectsVolume01);
         }
 
         private sealed class ScreenModeData

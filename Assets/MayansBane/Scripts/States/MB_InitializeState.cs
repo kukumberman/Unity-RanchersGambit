@@ -28,6 +28,7 @@ namespace MayansBane.States
             var gameModel = GameModel.Load<MB_GameModel>(_gameConfig);
             _context.Install(gameModel);
             _context.Install(_gameConfig);
+            _context.Install(new MB_SettingsManager());
 
             // todo
             _context.Install(new LocalizationManager(null).CreateFromJson("{}"));
@@ -46,6 +47,8 @@ namespace MayansBane.States
             _context.Install(hudManagerContainer.Active);
 
             _context.ApplyInstall();
+
+            _context.Get<MB_SettingsManager>().Apply();
 
             var nextState = GetNextState();
             _gameStateManager.SwitchToState(nextState);

@@ -9,6 +9,7 @@ namespace MayansBane.UI
     {
         public event Action OnPlayClicked;
         public event Action OnExitClicked;
+        public event Action OnSettingsChanged;
 
         [Header("Buttons")]
         [SerializeField]
@@ -36,6 +37,7 @@ namespace MayansBane.UI
             _btnExit.onClick.AddListener(OnExitButtonClicked);
 
             _settingsView.OnCloseClicked += SettingsView_OnCloseClicked;
+            _settingsView.OnChanged += SettingsView_OnChanged;
         }
 
         protected override void OnDisable()
@@ -45,6 +47,12 @@ namespace MayansBane.UI
             _btnExit.onClick.RemoveListener(OnExitButtonClicked);
 
             _settingsView.OnCloseClicked -= SettingsView_OnCloseClicked;
+            _settingsView.OnChanged -= SettingsView_OnChanged;
+        }
+
+        protected override void OnApplyModel(MainMenuHudModel model)
+        {
+            _settingsView.Model = model.SettingsModel;
         }
 
         protected override void OnModelChanged(MainMenuHudModel model)
@@ -70,6 +78,11 @@ namespace MayansBane.UI
         private void SettingsView_OnCloseClicked()
         {
             _settingsView.gameObject.SetActive(false);
+        }
+
+        private void SettingsView_OnChanged()
+        {
+            OnSettingsChanged.SafeInvoke();
         }
     }
 }

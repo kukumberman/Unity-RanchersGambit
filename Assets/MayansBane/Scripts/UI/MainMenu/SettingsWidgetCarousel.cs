@@ -56,6 +56,8 @@ namespace MayansBane.UI
         {
             _selectedIndex = value;
 
+            _selectedIndex = Mathf.Clamp(_selectedIndex, 0, _items.Length - 1);
+
             UpdateSelectedText();
         }
 
