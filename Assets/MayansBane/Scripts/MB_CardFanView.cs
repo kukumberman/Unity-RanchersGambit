@@ -1,10 +1,18 @@
 using System.Collections.Generic;
+using Core;
 using UnityEngine;
 using UnityEngine.Splines;
+using Text = TMPro.TextMeshProUGUI;
 
 namespace MayansBane
 {
-    public sealed class MB_CardFanView : MonoBehaviour
+    public sealed class CardFanModel : Observable
+    {
+        public MB_ActorType Actor;
+        public int RemainingCardAmount;
+    }
+
+    public sealed class MB_CardFanView : BehaviourWithModel<CardFanModel>
     {
         private SplineContainer _splineContainer;
 
@@ -13,6 +21,12 @@ namespace MayansBane
 
         [SerializeField]
         private MB_CardView _cardPrefab;
+
+        [SerializeField]
+        private Transform _spawnPoint;
+
+        [SerializeField]
+        private Text _txtRemainingAmount;
 
         [SerializeField]
         private int _maxHandSize;
@@ -33,6 +47,38 @@ namespace MayansBane
         public List<MB_CardView> Cards => _cards;
 
         public MB_CardView CurrentItem { get; set; }
+
+        public CardFanModel ModelRef => Model;
+
+        protected override void OnModelChanged(CardFanModel model)
+        {
+            _txtRemainingAmount.text = string.Format("{0}", model.RemainingCardAmount);
+        }
+
+#if UNITY_EDITOR
+        private void OnDrawGizmos()
+        {
+            if (_splineContainer == null)
+            {
+                return;
+            }
+
+            var resolution = 10;
+
+            Vector3 previous = EvaluatePosition(0f);
+
+            for (int i = 1; i <= resolution; i++)
+            {
+                float t = i / (float)resolution;
+
+                Vector3 current = EvaluatePosition(t);
+
+                Gizmos.DrawLine(previous, current);
+
+                previous = current;
+            }
+        }
+#endif
 
         public void Init(SplineContainer spline)
         {
@@ -58,9 +104,16 @@ namespace MayansBane
             var staticCard = card.StaticCard;
             var staticCard_v2 = staticCard.GetComponent<MB_StaticCard>();
 
-            var item = Instantiate(_cardPrefab, _cardsParent);
+            var item = Instantiate(
+                _cardPrefab,
+                _spawnPoint.position,
+                _spawnPoint.rotation,
+                _cardsParent
+            );
+
             item.Model = new MB_CardViewModel
             {
+                Actor = Model.Actor,
                 Index = _cards.Count,
                 Sprite = staticCard_v2.GetPlayerSprite(),
                 Name = staticCard.Name,
@@ -143,14 +196,15 @@ namespace MayansBane
 
         private MB_CardViewModel.SplineTransform EvaluateSpline(float time)
         {
-            var position = _splineContainer.EvaluatePosition(time);
-            position = _camera.WorldToScreenPoint(position);
+            var position = EvaluatePosition(time);
 
             var tangent = _splineContainer.EvaluateTangent(time);
 
+            var dir = Model.Actor == MB_ActorType.Player ? Vector3.forward : Vector3.back;
+
             var rotation = Quaternion.LookRotation(
                 Vector3.forward,
-                Vector3.Cross(Vector3.forward, tangent).normalized
+                Vector3.Cross(dir, tangent).normalized
             );
 
             return new MB_CardViewModel.SplineTransform
@@ -158,6 +212,13 @@ namespace MayansBane
                 Position = position,
                 Rotation = rotation
             };
+        }
+
+        private Vector3 EvaluatePosition(float time)
+        {
+            var position = _splineContainer.EvaluatePosition(time);
+            position = _camera.WorldToScreenPoint(position);
+            return position;
         }
     }
 }

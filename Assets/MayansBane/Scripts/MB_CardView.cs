@@ -1,3 +1,4 @@
+using System;
 using Core;
 using PrimeTween;
 using UnityEngine;
@@ -14,6 +15,7 @@ namespace MayansBane
             public Quaternion Rotation;
         }
 
+        public MB_ActorType Actor;
         public int Index;
         public Sprite Sprite;
         public string Name;
@@ -44,11 +46,18 @@ namespace MayansBane
         private Sequence _enterTween;
         private Sequence _exitTween;
 
+        private TweenSettings _tweenSettings;
+
         public int Index => Model.Index;
 
         public MB_CardViewModel ModelRef => Model;
 
         public Vector3 ArrowStartPosition => _arrowStartPoint.position;
+
+        private void Awake()
+        {
+            _tweenSettings = FindFirstObjectByType<MB_GameplayView>()._cardTweenSettings;
+        }
 
         protected override void OnModelChanged(MB_CardViewModel model)
         {
@@ -78,7 +87,7 @@ namespace MayansBane
                 .Create()
                 .Group(TweenPosition(true))
                 .Group(TweenRotation(true))
-                .Group(Tween.Scale(transform, 1.25f, 0.5f));
+                .Group(TweenScale(true));
         }
 
         public void OnPointerExit()
@@ -94,7 +103,7 @@ namespace MayansBane
                 .Create()
                 .Group(TweenPosition(false))
                 .Group(TweenRotation(false))
-                .Group(Tween.Scale(transform, 1f, 0.5f));
+                .Group(TweenScale(false));
         }
 
         private Tween TweenPosition(bool isHovering)
@@ -103,18 +112,45 @@ namespace MayansBane
 
             if (isHovering)
             {
+                var axis = Model.Actor == MB_ActorType.Player ? Vector3.up : Vector3.down;
                 var amount = Model.IsSelected ? _verticalOffsetPxWhenSelected : _verticalOffsetPx;
-                target += Vector3.up * amount;
+                target += axis * amount;
             }
 
-            return Tween.Position(transform, target, 0.5f);
+            return Tween.Position(transform, target, _tweenSettings.Duration, _tweenSettings.Ease);
         }
 
         private Tween TweenRotation(bool isHovering)
         {
-            var target = isHovering ? Quaternion.identity : Model.Spline.Rotation;
+            var rotatation =
+                Model.Actor == MB_ActorType.Player
+                    ? Quaternion.identity
+                    : Quaternion.AngleAxis(180, Vector3.forward);
 
-            return Tween.Rotation(transform, target, 0.5f);
+            var target = isHovering ? rotatation : Model.Spline.Rotation;
+
+            return Tween.Rotation(
+                transform,
+                transform.eulerAngles,
+                target.eulerAngles,
+                _tweenSettings.Duration,
+                _tweenSettings.Ease
+            );
+        }
+
+        private Tween TweenScale(bool isHovering)
+        {
+            var target = isHovering ? _tweenSettings.ScaleMultiplier : 1f;
+
+            return Tween.Scale(transform, target, _tweenSettings.Duration, _tweenSettings.Ease);
+        }
+
+        [Serializable]
+        public sealed class TweenSettings
+        {
+            public float Duration;
+            public float ScaleMultiplier;
+            public Ease Ease;
         }
     }
 }

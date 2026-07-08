@@ -601,6 +601,138 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d36e9d80c8a1be4ca72368928d0e8d7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StaticCardsCollection
+--- !u!1 &845774450
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 845774451}
+  - component: {fileID: 845774452}
+  m_Layer: 0
+  m_Name: '[Spline] Enemy cards'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &845774451
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845774450}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 2.43, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1787402151}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &845774452
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 845774450}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: -2
+        y: 0
+        z: 0
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.20006248
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.20006248
+      Rotation:
+        value:
+          x: 0.7070515
+          y: -0.0088367965
+          z: 0.7070515
+          w: 0.008836733
+    - Position:
+        x: 0
+        y: -0.05
+        z: 0
+      TangentIn:
+        x: 0
+        y: 0
+        z: -1
+      TangentOut:
+        x: 0
+        y: 0
+        z: 1
+      Rotation:
+        value:
+          x: 0.70710653
+          y: -0.000000067787106
+          z: 0.70710695
+          w: 0.000000005969859
+    - Position:
+        x: 2
+        y: 0
+        z: 0
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.20006248
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.20006248
+      Rotation:
+        value:
+          x: 0.7070515
+          y: 0.008836733
+          z: 0.7070515
+          w: -0.0088367965
+    m_MetaData:
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 2
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
 --- !u!1 &965312970
 GameObject:
   m_ObjectHideFlags: 0
@@ -886,6 +1018,138 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1 &1289721740
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1289721742}
+  - component: {fileID: 1289721741}
+  m_Layer: 0
+  m_Name: Spline
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1289721741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289721740}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dab5c7d4c32e743048dfca98e2d5914f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Splines::UnityEngine.Splines.SplineContainer
+  m_Spline:
+    m_EditModeType: 1
+    m_Knots: []
+    m_MetaData: []
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Splines:
+  - m_EditModeType: 1
+    m_Knots:
+    - Position:
+        x: 0
+        y: 0
+        z: 0
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.22687487
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.22687487
+      Rotation:
+        value:
+          x: -0.000000005884561
+          y: 0.9711132
+          z: -0.000000023948504
+          w: -0.23861928
+    - Position:
+        x: -1.0514576
+        y: -0.00000011189867
+        z: -2.0103874
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.5075717
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.6661618
+      Rotation:
+        value:
+          x: 0.0000000050637143
+          y: 0.97409034
+          z: -0.000000012907894
+          w: 0.22615908
+    - Position:
+        x: 2.7958817
+        y: -0.000000045949506
+        z: -2.6960974
+      TangentIn:
+        x: -0
+        y: -0
+        z: -0.39079687
+      TangentOut:
+        x: 0
+        y: 0
+        z: 0.39079687
+      Rotation:
+        value:
+          x: -0.000000005417737
+          y: 0.76663697
+          z: 0.000000006468715
+          w: 0.6420808
+    m_MetaData:
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    - Mode: 0
+      Tension: 0.5
+    m_Closed: 0
+    m_IntData:
+      m_Data: []
+    m_FloatData:
+      m_Data: []
+    m_Float4Data:
+      m_Data: []
+    m_ObjectData:
+      m_Data: []
+  m_Knots:
+    m_KnotsLink: []
+--- !u!4 &1289721742
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1289721740}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.8440896, y: 0.000000040018577, z: -10.117972}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1787402148
 GameObject:
   m_ObjectHideFlags: 0
@@ -978,6 +1242,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 431425732}
+  - {fileID: 845774451}
   - {fileID: 965312972}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -1059,7 +1324,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MayansBane.MB_StartBehaviour
   _gameStart: {fileID: 1845915233}
   _overrideInitialState: 1
-  _initialState: 0
+  _initialState: 1
 --- !u!114 &1845915233
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1121,7 +1386,7 @@ MonoBehaviour:
   StaticCardsCollection: {fileID: 488807388}
   SplineArrow: {fileID: 965312971}
   SplinePlayerCards: {fileID: 431425733}
-  SplineEnemyCards: {fileID: 0}
+  SplineEnemyCards: {fileID: 845774452}
 --- !u!1 &1948820029
 GameObject:
   m_ObjectHideFlags: 0
@@ -1293,3 +1558,4 @@ SceneRoots:
   - {fileID: 463532327}
   - {fileID: 980622004}
   - {fileID: 1845915235}
+  - {fileID: 1289721742}

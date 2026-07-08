@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Game.Utilities;
 
 namespace MayansBane
 {
@@ -59,32 +60,45 @@ namespace MayansBane
             _timeCountdown = _config.TurnDuration;
         }
 
-        public MB_DynamicCard AddCard(MB_ActorType actorType)
+        public void CreateDeck(MB_ActorType actorType)
         {
             var actor = _playersMap[actorType];
 
-            var useSeed =
-                actorType == MB_ActorType.Player ? _config.UsePlayerSeed : _config.UseBotSeed;
-
-            int randomIndex;
-
-            if (useSeed)
+            for (int i = 0; i < _cardsCollection.AllCards.Count; i++)
             {
-                randomIndex = actor.Random.Next(0, _cardsCollection.AllCards.Count);
+                var staticCard = _cardsCollection.AllCards[i];
+
+                for (int j = 0; j < 2; j++)
+                {
+                    var card = new MB_DynamicCard
+                    {
+                        Guid = Guid.NewGuid(),
+                        StaticCard = staticCard,
+                        Actor = actorType
+                    };
+
+                    actor.Deck.Add(card);
+                }
             }
-            else
+
+            var seed =
+                actorType == MB_ActorType.Player ? _config.PlayerCardsSeed : _config.BotCardsSeed;
+
+            actor.Deck.Shuffle(new Random(seed));
+
+            for (int i = 0; i < 5; i++)
             {
-                randomIndex = actor.Cards.Count % _cardsCollection.AllCards.Count;
+                DrawCard(actorType);
             }
+        }
 
-            var staticCard = _cardsCollection.AllCards[randomIndex];
+        public MB_DynamicCard DrawCard(MB_ActorType actorType)
+        {
+            var actor = _playersMap[actorType];
 
-            var card = new MB_DynamicCard
-            {
-                Guid = Guid.NewGuid(),
-                StaticCard = staticCard,
-                Actor = actorType
-            };
+            var lastIndex = actor.Deck.Count - 1;
+            var card = actor.Deck[lastIndex];
+            actor.Deck.RemoveAt(lastIndex);
 
             actor.Cards.Add(card);
 
@@ -142,6 +156,8 @@ namespace MayansBane
                 throw new InvalidOperationException();
             }
 
+            DrawCard(actorType);
+
             if (_currentActor == MB_ActorType.Enemy)
             {
                 _currentActor = MB_ActorType.Player;
@@ -188,12 +204,8 @@ namespace MayansBane
         public sealed class Config
         {
             public int TurnDuration;
-            public bool UsePlayerSeed;
             public int PlayerCardsSeed;
-            public int PlayerCardsAmount;
-            public bool UseBotSeed;
             public int BotCardsSeed;
-            public int BotCardsAmount;
         }
 
         public class Cell
@@ -238,6 +250,7 @@ namespace MayansBane
     {
         public MB_ActorType Actor;
         public List<MB_DynamicCard> Cards;
+        public List<MB_DynamicCard> Deck;
         public string Name;
         public int Points;
         public Random Random;
@@ -246,6 +259,7 @@ namespace MayansBane
         {
             Actor = actor;
             Cards = new List<MB_DynamicCard>();
+            Deck = new List<MB_DynamicCard>();
             Name = "";
             Points = 0;
             Random = new Random(seed);

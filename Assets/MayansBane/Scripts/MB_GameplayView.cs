@@ -17,6 +17,9 @@ namespace MayansBane
         private MB_CardFanView _userCardsView;
 
         [SerializeField]
+        private MB_CardFanView _enemyCardsView;
+
+        [SerializeField]
         private MB_ArrowView _arrowView;
 
         [SerializeField]
@@ -36,6 +39,8 @@ namespace MayansBane
 
         [SerializeField]
         private MB_GameTableService.Config _config;
+
+        public MB_CardView.TweenSettings _cardTweenSettings;
 
         private StaticCardsCollection _cardsCollection;
 
@@ -70,8 +75,10 @@ namespace MayansBane
 
             _cardsCollection = gameView.StaticCardsCollection;
             _userCardsView.Init(gameView.SplinePlayerCards);
+            _enemyCardsView.Init(gameView.SplineEnemyCards);
 
             PrimeTweenConfig.SetTweensCapacity(1000);
+            PrimeTweenConfig.warnEndValueEqualsCurrent = false;
 
             _cardsCollection.Setup();
 
@@ -80,20 +87,10 @@ namespace MayansBane
             _service.GetActor(MB_ActorType.Player).Name = _colorDefs.Player.Name;
             _service.GetActor(MB_ActorType.Enemy).Name = _colorDefs.Enemy.Name;
 
+            _service.CreateDeck(MB_ActorType.Player);
+            _service.CreateDeck(MB_ActorType.Enemy);
+
             _pointerEventData = new PointerEventData(EventSystem.current);
-
-            for (int i = 0; i < _config.PlayerCardsAmount; i++)
-            {
-                _service.AddCard(MB_ActorType.Player);
-            }
-            for (int i = 0; i < _config.BotCardsAmount; i++)
-            {
-                _service.AddCard(MB_ActorType.Enemy);
-            }
-            var player = _service.GetActor(MB_ActorType.Player);
-            _userCardsView.AddStarterCards(player.Cards);
-
-            _userCardsView.UpdateCards();
 
             UpdateSelection();
 
@@ -128,8 +125,29 @@ namespace MayansBane
 
             _playerTitle.Model = new MB_PlayerTitleModel() { Actor = MB_ActorType.Player };
             _enemyTitle.Model = new MB_PlayerTitleModel() { Actor = MB_ActorType.Enemy };
+            _userCardsView.Model = new CardFanModel
+            {
+                RemainingCardAmount = 0,
+                Actor = MB_ActorType.Player
+            };
+            _enemyCardsView.Model = new CardFanModel()
+            {
+                RemainingCardAmount = 0,
+                Actor = MB_ActorType.Enemy
+            };
+
+            var player = _service.GetActor(MB_ActorType.Player);
+            _userCardsView.AddStarterCards(player.Cards);
+
+            var enemy = _service.GetActor(MB_ActorType.Enemy);
+            _enemyCardsView.AddStarterCards(enemy.Cards);
+
+            _userCardsView.UpdateCards();
+            _enemyCardsView.UpdateCards();
+
             UpdatePlayers();
 
+            _service.OnCardAdded += Service_OnCardAdded;
             _service.OnCardUsed += Service_OnCardUsed;
             _service.OnTimerTick += Service_OnTimerTick;
             _service.OnTurnStarted += Service_OnTurnStarted;
@@ -142,11 +160,6 @@ namespace MayansBane
 
         private void Update()
         {
-            if (Keyboard.current[Key.Z].wasPressedThisFrame)
-            {
-                AddCard();
-            }
-
             var position = Mouse.current.position.value;
 
             var distance = Vector2.Distance(position, _currentMousePosition);
@@ -202,6 +215,11 @@ namespace MayansBane
             {
                 if (IsCardView(result, out var temp))
                 {
+                    if (temp.ModelRef.Actor == MB_ActorType.Enemy)
+                    {
+                        continue;
+                    }
+
                     if (temp.enabled)
                     {
                         component = temp;
@@ -267,6 +285,9 @@ namespace MayansBane
         {
             UpdateActorTitle(_playerTitle.ModelRef);
             UpdateActorTitle(_enemyTitle.ModelRef);
+
+            UpdateActorRemaningCards(MB_ActorType.Player);
+            UpdateActorRemaningCards(MB_ActorType.Enemy);
         }
 
         private void UpdateActorTitle(MB_PlayerTitleModel model)
@@ -275,6 +296,17 @@ namespace MayansBane
 
             model.Name = actor.Name;
             model.Points = actor.Points;
+
+            model.SetChanged();
+        }
+
+        private void UpdateActorRemaningCards(MB_ActorType actor)
+        {
+            var view = actor == MB_ActorType.Player ? _userCardsView : _enemyCardsView;
+
+            var model = view.ModelRef;
+
+            model.RemainingCardAmount = _service.GetActor(actor).Deck.Count;
 
             model.SetChanged();
         }
@@ -324,18 +356,6 @@ namespace MayansBane
             }
 
             _cardSelectionView.Model = model;
-        }
-
-        private void AddCard(bool update = true)
-        {
-            var card = _service.AddCard(MB_ActorType.Player);
-
-            _userCardsView.AddCard(card);
-
-            if (update)
-            {
-                _userCardsView.UpdateCards();
-            }
         }
 
         private void SetSelectedCard(MB_CardView card)
@@ -416,12 +436,8 @@ namespace MayansBane
                 Debug.Log("`_service.UseCard` returned false");
             }
 
-            _userCardsView.UpdateCardIndices();
-
             SetCurrentInteraction(null);
             SetSelectedCard(null);
-
-            _userCardsView.UpdateCards();
         }
 
         private void CellCollectionView_OnCellMouseEnter(MB_CellItemView cell)
@@ -449,18 +465,34 @@ namespace MayansBane
             _service.EndTurn(MB_ActorType.Player);
         }
 
+        private void Service_OnCardAdded(MB_DynamicCard card)
+        {
+            var view =
+                _service.CurrentActor == MB_ActorType.Player ? _userCardsView : _enemyCardsView;
+
+            view.AddCard(card);
+            view.UpdateCards();
+
+            UpdatePlayers();
+        }
+
         private void Service_OnCardUsed(MB_DynamicCard dynamicCard)
         {
+            var view = dynamicCard.Actor == MB_ActorType.Player ? _userCardsView : _enemyCardsView;
+
+            var cards = view.Cards;
+
+            var cardView = cards.Find(x => x.ModelRef.DynamicCard.Guid == dynamicCard.Guid);
+
+            cards.Remove(cardView);
+
+            Destroy(cardView.gameObject);
+
+            view.UpdateCards();
+            view.UpdateCardIndices();
+
             if (dynamicCard.Actor == MB_ActorType.Player)
             {
-                var cards = _userCardsView.Cards;
-
-                var cardView = cards.Find(x => x.ModelRef.DynamicCard.Guid == dynamicCard.Guid);
-
-                cards.Remove(cardView);
-
-                Destroy(cardView.gameObject);
-
                 _isPlayerUsedCard = true;
             }
 
