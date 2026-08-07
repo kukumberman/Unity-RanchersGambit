@@ -38,9 +38,6 @@ namespace MayansBane
         private Image _imgIcon;
 
         [SerializeField]
-        private Image _imgIconShadow;
-
-        [SerializeField]
         private CanvasGroup _canvasGroup;
 
         [SerializeField]
@@ -85,12 +82,10 @@ namespace MayansBane
             }
 
             _imgIcon.gameObject.SetActive(notEmpty);
-            _imgIconShadow.gameObject.SetActive(notEmpty);
 
             if (notEmpty)
             {
                 _imgIcon.sprite = model.IconSprite;
-                _imgIconShadow.sprite = model.IconShadowSprite;
             }
         }
 
