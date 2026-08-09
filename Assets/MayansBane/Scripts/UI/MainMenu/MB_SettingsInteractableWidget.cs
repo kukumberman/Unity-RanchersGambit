@@ -1,0 +1,32 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+namespace MayansBane.UI
+{
+    public sealed class MB_SettingsInteractableWidget : MonoBehaviour
+    {
+        [SerializeField]
+        private Image _imgHighlight;
+
+        private void Awake()
+        {
+            SetActive(false);
+        }
+
+        public void OnPointerEnter(BaseEventData data)
+        {
+            SetActive(true);
+        }
+
+        public void OnPointerExit(BaseEventData data)
+        {
+            SetActive(false);
+        }
+
+        private void SetActive(bool active)
+        {
+            _imgHighlight.gameObject.SetActive(active);
+        }
+    }
+}

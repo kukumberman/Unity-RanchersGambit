@@ -15,7 +15,7 @@ namespace MayansBane.UI
 
     public sealed class SettingsHudViewUGUI : BehaviourWithModel<SettingsHudModel>
     {
-        private static readonly string[] s_OptionNotAvailable = new string[] { "Not available" };
+        private static readonly string[] s_OptionNotAvailable = new string[] { "N/A" };
 
         public event Action OnCloseClicked;
         public event Action OnChanged;
