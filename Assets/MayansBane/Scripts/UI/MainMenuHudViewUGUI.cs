@@ -25,6 +25,16 @@ namespace MayansBane.UI
         [SerializeField]
         private SettingsHudViewUGUI _settingsView;
 
+        [SerializeField]
+        private GameObject _menuPanel;
+
+        [SerializeField]
+        private Image _imgBlack;
+
+        public GameObject MenuPanel => _menuPanel;
+
+        public Image ImageBlack => _imgBlack;
+
         private void Awake()
         {
             _settingsView.gameObject.SetActive(false);

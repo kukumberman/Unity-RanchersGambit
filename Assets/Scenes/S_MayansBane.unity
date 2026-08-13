@@ -919,7 +919,7 @@ Light:
   m_Enabled: 1
   serializedVersion: 12
   m_Type: 1
-  m_Color: {r: 1, g: 0.95686275, b: 0.8392157, a: 1}
+  m_Color: {r: 0, g: 0.99068594, b: 1, a: 1}
   m_Intensity: 1
   m_Range: 10
   m_SpotAngle: 30
@@ -1516,6 +1516,43 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &631164647990959769
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 256629318452049487, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 315040211476565239, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
+      propertyPath: m_Name
+      value: MainMenu_Environment
+      objectReference: {fileID: 0}
+    - target: {fileID: 3285709702344888684, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3285709702344888684, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3285709702344888684, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3770314488882418494, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 78117fee7a0d2e04cb8a7a887bcef55a, type: 2}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
 --- !u!1001 &8500650252117063918
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1559,3 +1596,4 @@ SceneRoots:
   - {fileID: 980622004}
   - {fileID: 1845915235}
   - {fileID: 1289721742}
+  - {fileID: 631164647990959769}
