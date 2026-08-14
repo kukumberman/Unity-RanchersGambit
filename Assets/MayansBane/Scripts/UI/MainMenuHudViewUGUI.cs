@@ -31,9 +31,14 @@ namespace MayansBane.UI
         [SerializeField]
         private Image _imgBlack;
 
+        [SerializeField]
+        private GameObject[] _buttons;
+
         public GameObject MenuPanel => _menuPanel;
 
         public Image ImageBlack => _imgBlack;
+
+        public GameObject[] Buttons => _buttons;
 
         private void Awake()
         {

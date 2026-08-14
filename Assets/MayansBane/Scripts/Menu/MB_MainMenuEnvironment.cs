@@ -27,6 +27,10 @@ namespace MayansBane
         private MeshRenderer _meshRenderer;
 
         [SerializeField]
+        private Transform[] _fireItems;
+
+        [Header("Tween")]
+        [SerializeField]
         private TweenSettings _tweenSettingsBackgroundLerp;
 
         [SerializeField]
@@ -38,8 +42,24 @@ namespace MayansBane
         [SerializeField]
         private TweenSettings _tweenSettingsBlackColor;
 
+        [SerializeField]
+        private TweenSettings _tweenSettingsFireScale;
+
+        [Space]
+        [Range(0f, 1f)]
+        [SerializeField]
+        private float _panelInitialScale01 = 0.5f;
+
+        [SerializeField]
+        private float _menuButtonsStartDelay = 1f;
+
+        [SerializeField]
+        private float _menuButtonsStepDelay = 0.2f;
+
         private Material _dynamicMaterialDefault;
         private Material _dynamicMaterialAnimation;
+
+        private MainMenuHudViewUGUI _hud;
 
         private Sequence _sequence;
 
@@ -85,7 +105,7 @@ namespace MayansBane
                 _sequence.Stop();
             }
 
-            var hud = FindFirstObjectByType<MainMenuHudViewUGUI>();
+            _hud = FindFirstObjectByType<MainMenuHudViewUGUI>();
 
             // background
 
@@ -102,7 +122,7 @@ namespace MayansBane
 
             // panel
 
-            var menuPanel = hud.MenuPanel.GetComponent<CanvasGroup>();
+            var menuPanel = _hud.MenuPanel.GetComponent<CanvasGroup>();
 
             menuPanel.alpha = 0f;
 
@@ -111,16 +131,18 @@ namespace MayansBane
                 new TweenSettings<float>(0f, 1f, _tweenSettingsPanelAlpha)
             );
 
-            menuPanel.transform.localScale = Vector3.zero;
+            var initialScale = Vector3.one * _panelInitialScale01;
+
+            menuPanel.transform.localScale = initialScale;
 
             var panelScaleTween = Tween.Scale(
                 menuPanel.transform,
-                new TweenSettings<float>(0f, 1f, _tweenSettingsPanelScale)
+                new TweenSettings<float>(1f, _tweenSettingsPanelScale)
             );
 
             // black
 
-            var imgBlack = hud.ImageBlack;
+            var imgBlack = _hud.ImageBlack;
             imgBlack.color = Color.black;
             imgBlack.gameObject.SetActive(true);
 
@@ -131,6 +153,22 @@ namespace MayansBane
                     imgBlack.gameObject.SetActive(false);
                 });
 
+            // fire
+
+            var fireSequence = Sequence.Create();
+
+            foreach (var fire in _fireItems)
+            {
+                fire.localScale = Vector3.zero;
+
+                var fireTween = Tween.Scale(
+                    fire,
+                    new TweenSettings<float>(0f, 1f, _tweenSettingsFireScale)
+                );
+
+                fireSequence.Group(fireTween);
+            }
+
             // run them simultaneously
 
             _sequence = Sequence
@@ -138,7 +176,9 @@ namespace MayansBane
                 .Group(backgroundLerpTween)
                 .Group(panelAlphaTween)
                 .Group(panelScaleTween)
-                .Group(blackColorTween);
+                .Group(blackColorTween)
+                .Group(fireSequence)
+                .Group(MenuButtonsSequence());
         }
 
         private void ApplyBackgroundLerp(float time01)
@@ -151,6 +191,25 @@ namespace MayansBane
             _dynamicMaterialDefault.mainTexture = _textureLight;
 
             _meshRenderer.sharedMaterial = _dynamicMaterialDefault;
+        }
+
+        private Sequence MenuButtonsSequence()
+        {
+            var sequence = Sequence.Create();
+
+            for (int i = 0; i < _hud.Buttons.Length; i++)
+            {
+                var btn = _hud.Buttons[i];
+                btn.SetActive(false);
+
+                var delayDuration = _menuButtonsStartDelay + i * _menuButtonsStepDelay;
+
+                var tween = Tween.Delay(delayDuration, () => btn.SetActive(true));
+
+                sequence.Group(tween);
+            }
+
+            return sequence;
         }
     }
 }
