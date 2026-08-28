@@ -50,6 +50,10 @@ namespace MayansBane
         [SerializeField]
         private float _panelInitialScale01 = 0.5f;
 
+        [Header("Buttons")]
+        [SerializeField]
+        private bool _animateButtons = false;
+
         [SerializeField]
         private float _menuButtonsStartDelay = 1f;
 
@@ -196,6 +200,11 @@ namespace MayansBane
         private Sequence MenuButtonsSequence()
         {
             var sequence = Sequence.Create();
+
+            if (!_animateButtons)
+            {
+                return sequence;
+            }
 
             for (int i = 0; i < _hud.Buttons.Length; i++)
             {
