@@ -19,11 +19,20 @@ namespace MayansBane.UI
         private Button _btnSettings;
 
         [SerializeField]
+        private Button _btnRules;
+
+        [SerializeField]
+        private Button _btnCredits;
+
+        [SerializeField]
         private Button _btnExit;
 
         [Header("Other")]
         [SerializeField]
         private SettingsHudViewUGUI _settingsView;
+
+        [SerializeField]
+        private MB_MainMenuTabGroupView _tabGroup;
 
         [SerializeField]
         private GameObject _menuPanel;
@@ -42,16 +51,18 @@ namespace MayansBane.UI
 
         private void Awake()
         {
-            _settingsView.gameObject.SetActive(false);
+            HideTabs();
         }
 
         protected override void OnEnable()
         {
             _btnPlay.onClick.AddListener(OnPlayButtonClicked);
             _btnSettings.onClick.AddListener(OnSettingsButtonClicked);
+            _btnCredits.onClick.AddListener(OnCreditsButtonClicked);
+            _btnRules.onClick.AddListener(OnRulesButtonClicked);
             _btnExit.onClick.AddListener(OnExitButtonClicked);
 
-            _settingsView.OnCloseClicked += SettingsView_OnCloseClicked;
+            _tabGroup.OnCloseClicked += TabGroup_OnCloseClicked;
             _settingsView.OnChanged += SettingsView_OnChanged;
         }
 
@@ -59,9 +70,11 @@ namespace MayansBane.UI
         {
             _btnPlay.onClick.RemoveListener(OnPlayButtonClicked);
             _btnSettings.onClick.RemoveListener(OnSettingsButtonClicked);
+            _btnCredits.onClick.RemoveListener(OnCreditsButtonClicked);
+            _btnRules.onClick.RemoveListener(OnRulesButtonClicked);
             _btnExit.onClick.RemoveListener(OnExitButtonClicked);
 
-            _settingsView.OnCloseClicked -= SettingsView_OnCloseClicked;
+            _tabGroup.OnCloseClicked -= TabGroup_OnCloseClicked;
             _settingsView.OnChanged -= SettingsView_OnChanged;
         }
 
@@ -82,7 +95,17 @@ namespace MayansBane.UI
 
         private void OnSettingsButtonClicked()
         {
-            _settingsView.gameObject.SetActive(true);
+            ShowTab(MB_TabGroupType.Settings);
+        }
+
+        private void OnCreditsButtonClicked()
+        {
+            ShowTab(MB_TabGroupType.Credits);
+        }
+
+        private void OnRulesButtonClicked()
+        {
+            ShowTab(MB_TabGroupType.Rules);
         }
 
         private void OnExitButtonClicked()
@@ -90,14 +113,25 @@ namespace MayansBane.UI
             OnExitClicked.SafeInvoke();
         }
 
-        private void SettingsView_OnCloseClicked()
+        private void TabGroup_OnCloseClicked()
         {
-            _settingsView.gameObject.SetActive(false);
+            HideTabs();
         }
 
         private void SettingsView_OnChanged()
         {
             OnSettingsChanged.SafeInvoke();
+        }
+
+        private void ShowTab(MB_TabGroupType tabType)
+        {
+            _tabGroup.gameObject.SetActive(true);
+            _tabGroup.ShowTab(tabType);
+        }
+
+        private void HideTabs()
+        {
+            _tabGroup.gameObject.SetActive(false);
         }
     }
 }

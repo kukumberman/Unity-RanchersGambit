@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Core;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace MayansBane.UI
 {
@@ -17,11 +16,7 @@ namespace MayansBane.UI
     {
         private static readonly string[] s_OptionNotAvailable = new string[] { "N/A" };
 
-        public event Action OnCloseClicked;
         public event Action OnChanged;
-
-        [SerializeField]
-        private Button _btnClose;
 
         [Header("Widgets")]
         [SerializeField]
@@ -52,8 +47,6 @@ namespace MayansBane.UI
 
         protected override void OnEnable()
         {
-            _btnClose.onClick.AddListener(OnCloseButtonClicked);
-
             _resolution.OnValueChanged += Resolution_OnValueChanged;
             _displayMode.OnValueChanged += DisplayMode_OnValueChanged;
             _monitor.OnValueChanged += Monitor_OnValueChanged;
@@ -66,8 +59,6 @@ namespace MayansBane.UI
 
         protected override void OnDisable()
         {
-            _btnClose.onClick.RemoveListener(OnCloseButtonClicked);
-
             _resolution.OnValueChanged -= Resolution_OnValueChanged;
             _displayMode.OnValueChanged -= DisplayMode_OnValueChanged;
             _monitor.OnValueChanged -= Monitor_OnValueChanged;
@@ -90,11 +81,6 @@ namespace MayansBane.UI
         protected override void OnModelChanged(SettingsHudModel model)
         {
             UpdateText();
-        }
-
-        private void OnCloseButtonClicked()
-        {
-            OnCloseClicked.SafeInvoke();
         }
 
         private void Resolution_OnValueChanged(SettingsWidgetCarousel sender)
@@ -156,7 +142,7 @@ namespace MayansBane.UI
                 .OrderBy(vec => vec.x)
                 .ToArray();
 
-            _languages = new SystemLanguage[] { SystemLanguage.English, SystemLanguage.Ukrainian, };
+            _languages = new SystemLanguage[] { SystemLanguage.English, SystemLanguage.Ukrainian };
 
             _displayValues = new ScreenModeData[]
             {
@@ -223,7 +209,7 @@ namespace MayansBane.UI
                 currentResolution.height
             );
 
-            var screenSizes = new Vector2Int[] { settings.ResolutionSize, currentResolutionSize, };
+            var screenSizes = new Vector2Int[] { settings.ResolutionSize, currentResolutionSize };
 
             var resolutionIndex = -1;
 
