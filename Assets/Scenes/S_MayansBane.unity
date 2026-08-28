@@ -1532,14 +1532,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: MainMenu_Environment
       objectReference: {fileID: 0}
-    - target: {fileID: 527158497794581049, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
-      propertyPath: _menuButtonsStepDelay
-      value: 0.12
-      objectReference: {fileID: 0}
-    - target: {fileID: 527158497794581049, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
-      propertyPath: _menuButtonsStartDelay
-      value: 2.5
-      objectReference: {fileID: 0}
     - target: {fileID: 3285709702344888684, guid: 2ce2c2d3998b49e4ea265ad73cf68f7c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
